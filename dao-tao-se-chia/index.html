@@ -3,150 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Lịch sử các buổi Tuấn Đào tạo - Sẻ Chia, được lưu theo ngày, chủ đề và nội dung chia sẻ.">
-  <title>Tuấn Đào tạo - Sẻ Chia | TuanTuTe.life</title>
+  <meta name="description" content="Lịch sử đầy đủ toàn bộ các buổi Tuấn Đào tạo - Sẻ Chia từ 07/2026 đến 28/11/2026 trên TuanTuTe.life.">
+  <title>Tuấn Đào tạo - Sẻ Chia (Trọn Bộ 18 Bài Giảng & Bài Viết) | TuanTuTe.life</title>
   <style>
-    :root {
-      color-scheme: dark;
-      font-family: "Segoe UI", Arial, sans-serif;
-      background: #07111f;
-      color: #e2e8f0;
-    }
-
+    :root { color-scheme: dark; font-family: "Be Vietnam Pro", "Segoe UI", Arial, sans-serif; background: #07111f; color: #e2e8f0; }
     * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: radial-gradient(ellipse at top, #172554 0, #07111f 55%);
-      min-height: 100vh;
-    }
-
+    body { margin: 0; background: radial-gradient(ellipse at top, #172554 0, #07111f 55%); min-height: 100vh; }
     a { color: #67e8f9; }
-
-    .page {
-      width: min(980px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 36px 0 64px;
-    }
-
-    .home-link {
-      display: inline-block;
-      margin-bottom: 36px;
-      color: #a7f3d0;
-      text-decoration: none;
-      font-weight: 700;
-    }
-
-    .eyebrow {
-      color: #6ee7b7;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 10px 0;
-      color: #f8fafc;
-      font-size: clamp(2rem, 6vw, 3.5rem);
-      line-height: 1.08;
-    }
-
-    .intro {
-      max-width: 700px;
-      color: #cbd5e1;
-      font-size: 1.08rem;
-      line-height: 1.7;
-    }
-
-    h2 { margin: 42px 0 16px; color: #fde68a; }
-
-    .session {
-      padding: clamp(20px, 4vw, 34px);
-      border: 1px solid rgba(52, 211, 153, 0.45);
-      border-radius: 22px;
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(6, 78, 59, 0.36));
-      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.25);
-    }
-
-    .session-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      color: #a7f3d0;
-      font-weight: 800;
-    }
-
-    .session-meta time {
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: rgba(16, 185, 129, 0.16);
-    }
-
-    h3 {
-      margin: 22px 0 12px;
-      color: #fff;
-      font-size: clamp(1.35rem, 4vw, 2rem);
-      line-height: 1.25;
-    }
-
-    .session p, .session li {
-      color: #cbd5e1;
-      line-height: 1.7;
-    }
-
-    .session ul { padding-left: 1.3rem; }
-
-    .button {
-      display: inline-flex;
-      margin-top: 12px;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: #f59e0b;
-      color: #111827;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .next-note {
-      margin-top: 20px;
-      padding: 18px 20px;
-      border-left: 3px solid #38bdf8;
-      background: rgba(15, 23, 42, 0.7);
-      color: #cbd5e1;
-      line-height: 1.65;
-    }
+    .page { width: min(1020px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 64px; }
+    .home-link { display: inline-block; margin-bottom: 24px; color: #a7f3d0; text-decoration: none; font-weight: 700; padding: 8px 16px; border: 1px solid rgba(52,211,153,0.45); border-radius: 999px; }
+    .eyebrow { color: #6ee7b7; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; font-size: 0.85rem; }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin: 10px 0 12px; color: #fff; }
+    .intro { color: #cbd5e1; line-height: 1.7; max-width: 760px; }
+    .session { margin-top: 20px; padding: 24px; border-radius: 18px; border: 1px solid rgba(245,158,11,0.35); background: rgba(15,23,42,0.85); box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+    .session:first-of-type { border-color: #34d399; background: linear-gradient(135deg, rgba(6,78,59,0.55), rgba(15,23,42,0.95)); }
+    .session-meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 10px; font-size: 0.85rem; color: #93c5fd; font-weight: 700; }
+    .session-meta time { padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.2); color: #6ee7b7; }
+    .session h3 { margin: 0 0 10px; color: #ffe9ad; font-size: clamp(1.2rem, 2.8vw, 1.65rem); line-height: 1.3; }
+    .session p { color: #cbd5e1; line-height: 1.7; margin: 0 0 10px; }
+    .button { display: inline-flex; margin-top: 10px; padding: 11px 18px; border-radius: 12px; background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #111827; font-weight: 800; text-decoration: none; }
   </style>
 </head>
 <body>
   <main class="page">
     <a class="home-link" href="../">← Về trang chủ TuanTuTe.life</a>
     <header>
-      <div class="eyebrow">Chuyên mục đào tạo</div>
+      <div class="eyebrow">Kho Lưu Trữ Đầy Đủ • Trọn Bộ 18 Bài Giảng &amp; Bài Viết</div>
       <h1>Tuấn Đào tạo - Sẻ Chia</h1>
-      <p class="intro">Mỗi buổi đào tạo được lưu theo ngày, chủ đề và những nội dung đã chia sẻ để học viên dễ dàng xem lại.</p>
+      <p class="intro">Toàn bộ các bài giảng 4D tương tác và bài viết chuyên sâu từ Tháng 07/2026 đến nay (18 chuyên đề), được lưu trữ đầy đủ để học viên truy cập 1-chạm mọi lúc.</p>
     </header>
-
     <section aria-labelledby="sessions-title">
-      <h2 id="sessions-title">Các buổi đào tạo</h2>
+      <h2 id="sessions-title">Danh sách đầy đủ theo dòng thời gian</h2>
       <article class="session">
         <div class="session-meta">
-          <time datetime="2026-11-18">18/11/2026</time>
-          <span>Buổi chia sẻ hôm nay · 30 trang</span>
+          <time>28/11/2026</time>
+          <span>28/11/2026 • MỚI NHẤT HÔM NAY • 22 TRANG LỊCH SỬ & GOOGLE FLOW 4D CINEMA</span>
         </div>
-        <h3>Kiến Tạo Cuộc Sống xAI: Nền Tảng Giá Trị và Di Sản Vĩnh Cửu</h3>
-        <p><strong>Nội dung chia sẻ:</strong> Xây dựng cuộc sống có chủ đích trong kỷ nguyên AI, bắt đầu từ giá trị cốt lõi và hành trang Thân - Tâm - Trí.</p>
-        <ul>
-          <li>Nhận diện thông điệp cá nhân, giao tiếp có sức kết nối và di sản muốn để lại.</li>
-          <li>Rèn nội lực, nhìn nghịch cảnh như chất liệu trưởng thành và chuyển hóa bằng hành động bền bỉ.</li>
-          <li>Ứng dụng tư duy AI có bối cảnh, kết hợp phản biện và ba sàng lọc thông tin của Socrates.</li>
-        </ul>
-        <a class="button" href="../lessons/1118-bai-giang-ktcs-v01/">Mở bài giảng 4D</a>
+        <h3>KTCSxAI Mới Nhất (28/11): Từ Gốc Thân – Tâm Ngàn Năm Đến Đòn Bẩy xAI (22 Trang Tương Tác)</h3>
+        <p>Bộ bài giảng mới 100% với 22 ví dụ lịch sử có thật suốt hơn 2.500 năm (Trần Nhân Tông, Hải Thượng Lãn Ông, Viktor Frankl ở Auschwitz, Thiền sư Thích Nhất Hạnh Từ Tâm, Beethoven, Hồ Chí Minh, Ngô Quyền, Diên Hồng – Điện Biên Phủ), 22 video chuyển động 16:9 + 44 ảnh vẽ & điện ảnh Google Flow, pháo hoa/âm thanh theo trang, đổi vị trí từng thẻ 3D và Bàn cờ Canvas 4 Trụ Cột.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Đây đo đời, đếch để đời đo — Sức khỏe tốt không có sau một đêm, thái độ sống tự chủ mới tạo nên trật tự mới bền vững cùng xAI.”</p>
+        <a class="button" href="../ktcs-than-tam-tri-va-xai-22-trang-4d/" target="_blank">🚀 Mở Bài Giảng Mới Hôm Nay (28/11) →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>25/11/2026</time>
+          <span>25/11/2026 • LỚP ZOOM KTCSxAI • 25 TRANG 4D MASTER V18</span>
+        </div>
+        <h3>Nhà Lãnh Đạo Không Chức Danh • Thân – Tâm – Trí & Nghệ Thuật Kết Nối Nhân Sinh (25 Trang 4D)</h3>
+        <p>Khám phá hình mẫu Nhà Lãnh Đạo Không Chức Danh cho học viên trung niên 39–58 tuổi: từ đường chạy 42km bền bỉ, công thức 80/10/10, 22 bài học thấu hiểu nỗi đau và phép màu kỷ luật đến hệ sinh thái xAI cộng đồng.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Không cần chức danh trên danh thiếp mới có thể dẫn dắt — Chính sự tận tâm và kỷ luật tự thân làm nên ngọn hải đăng giữa đời thường.”</p>
+        <a class="button" href="../ktcs-nha-lanh-dao-khong-chuc-danh-25-trang-4d/" target="_blank">🏆 Mở Bài Giảng 25/11 (25 Trang) →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>23/11/2026</time>
+          <span>23/11/2026 • HỌP CƠ TRƯỞNG CƠ PHÓ • 7 CHƯƠNG 4D CINEMA</span>
+        </div>
+        <h3>Họp Cơ Trưởng – Cơ Phó 9 Chuyên Cơ: 7 Chương Chuyển Hóa & Đón Gió Vận Hội xAI</h3>
+        <p>Chương trình điều hành 9 Chuyên Cơ chia làm 7 Chương 4D Cinema chuyên sâu cùng Tổng Chỉ Huy Bay Tuấn Tử Tế: thống nhất la bàn tư duy, nâng cấp trải nghiệm giảng dạy và quy trình thực thi đồng bộ.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Cơ trưởng giữ tay lái vững vàng giữa tầng mây — Đồng đội hiệp lực thì chuyến bay nào cũng cán đích an toàn.”</p>
+        <a class="button" href="../ktcs-hop-co-truong-co-pho-7-chuong-4d/" target="_blank">✈️ Mở Bài Giảng 23/11 (7 Chương) →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>21/11/2026</time>
+          <span>21/11/2026 • THÁP 6 TẦNG LOGICAL LEVELS • 22 TRANG 4D</span>
+        </div>
+        <h3>Khai Phóng Người Thầy Bên Trong (Người Thầy Khai Sáng): Tháp 6 Tầng Tư Duy & Di Sản Số xAI</h3>
+        <p>Từ Câu Hỏi Chuyển Hóa trên Tháp 6 Tầng Logical Levels & Kỷ Luật Hành Động đến Di Sản Số xAI — tích hợp 18 video 16:9, 22 tranh minh họa 5 phong cách và giọng đọc song thanh.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Khai phóng người thầy minh triết bên trong chính mình để dẫn dắt gia đình, đội ngũ và để lại di sản số trường tồn.”</p>
+        <a class="button" href="../ktcs-khai-phong-nguoi-thay-22-trang-4d/ktcs-khai-phong-nguoi-thay-22-trang-4d.html" target="_blank">🔺 Mở Bài Giảng 21/11 (22 Trang) →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>18/11/2026</time>
+          <span>18/11/2026 • PHIM & BÀI GIẢNG 4D V09 • 30 TRANG HOÀN CHỈNH</span>
+        </div>
+        <h3>Kiến Tạo Cuộc Sống xAI: Thông Điệp Giá Trị Cốt Lõi & Di Sản Vĩnh Cửu (30 Trang 4D)</h3>
+        <p>Bộ bài giảng 30 trang 4D Cinema V09 tích hợp 3 phim điện ảnh 16:9 (Sông Nile & Biển Chết, Hiệu ứng cánh bướm, Di sản 180M), 3 sàng lọc Socrates, Hội Đồng Trí Tuệ AI và Bàn vẽ Whiteboard.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Từ người tiêu dùng thông tin thụ động trở thành kiến trúc sư di sản giá trị cho thế hệ mai sau.”</p>
+        <a class="button" href="../ktcs-thong-diep-gia-tri-di-san-4d.html" target="_blank">🏛️ Mở Bài Giảng 18/11 (30 Trang) →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>15/11/2026</time>
+          <span>15/11/2026 • KTCSxAI V06 MASTER</span>
+        </div>
+        <h3>KTCSxAI V06 Master: Liên Tục Phát Triển Trong Kỷ Nguyên Trí Tuệ Nhân Tạo AI</h3>
+        <p>Bài giảng nền tảng về quy luật liên tục phát triển Thân – Tâm – Trí trong thời đại AI, giúp người trưởng thành vượt qua sức ỳ thói quen cũ để làm chủ công cụ số.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Ngừng phát triển là bắt đầu tụt lại — Mỗi ngày tiến thêm 1% là đủ tạo nên kỳ tích sau một năm.”</p>
+        <a class="button" href="../ktcs-lien-tuc-phat-trien-v06.html" target="_blank">🌱 Mở Bài Giảng 15/11 (V06) →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>28/10/2026</time>
+          <span>28/10/2026 • LỚP ZOOM 20H00 THỨ TƯ & THỨ BẢY • KIẾN TẠO CUỘC SỐNG xAI</span>
+        </div>
+        <h3>Bác Sĩ Cunningham: Người Chạy Nhanh Nhất Thế Giới & Đôi Chân Thần Tốc AI (15 Trang Tương Tác)</h3>
+        <p>Huyền thoại Bác sĩ Glenn Cunningham từ đôi chân bỏng nặng đến Kỷ lục gia thế giới cự ly 1 dặm và Tiến sĩ Giáo dục. Bài học vượt ngưỡng phi thường dành cho người trung niên Việt Nam (tuổi 38 - 59+): Biến kinh nghiệm sống thành sức mạnh vô song khi kết hợp cùng đôi chân thần tốc Trí tuệ AI.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Con không chỉ đi lại được, mà con sẽ CHẠY! — Nghịch cảnh không định nghĩa bạn, phản ứng của bạn trước nghịch cảnh mới kiến tạo vận mệnh!”</p>
+        <a class="button" href="../Bác-sĩ-Cunningham-người-chạy-nhanh-nhất-thế-giới" target="_blank">🚀 Khám Phá Bài Giảng 4D →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>28/10/2026</time>
+          <span>28/10/2026 • LỚP ZOOM 20H00 THỨ TƯ & THỨ BẢY • KIẾN TẠO CUỘC SỐNG xAI</span>
+        </div>
+        <h3>Bí Mật Của May Mắn Thật Sự • Kiến Tạo Cuộc Sống xAI (15 Trang Tương Tác Đỉnh Cao)</h3>
+        <p>Bản thuyết trình 15 trang tương tác 4D đỉnh cao của Nhà đào tạo Nguyễn Anh Tuấn (Tuấn Tử Tế Từ Tâm). Tích hợp Bánh xe cuộc đời 6 múi tự cân bằng, 12 bài học tự tạo may mắn, mô phỏng Cây 4 lá đón mưa hạt giống cơ hội, công thức tạo Lệnh Vàng AI 4 bước, phòng thu giọng đọc Nam/Nữ Dual-Engine thông minh, tính năng Ẩn trang linh hoạt và tranh minh họa nghệ thuật 4 phong cách.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“May mắn là khi sự chuẩn bị gặp gỡ cơ hội — Bạn là kiến trúc sư, bạn là chủ công trình, AI là đội thợ giỏi!”</p>
+        <a class="button" href="../Bí-mật-của-may-mắn-thật-sự" target="_blank">🚀 Khám Phá Bài Giảng 4D →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>28/10/2026</time>
+          <span>28/10/2026 • LỚP ZOOM 20H00 THỨ TƯ & THỨ BẢY • KIẾN TẠO CUỘC SỐNG xAI</span>
+        </div>
+        <h3>V06 • Kiến Tạo Cuộc Sống xAI: Kỳ Quan Cuộc Đời & Đội Thợ AI (15 Trang Tương Tác)</h3>
+        <p>Phiên bản V06 tổng hợp tư duy Kiến Tạo Cuộc Sống Kỷ Nguyên Trí Tuệ AI: mỗi cá nhân là Kiến trúc sư trưởng thiết kế Kỳ Quan Cuộc Đời mình, điều phối đội thợ AI thực thi chính xác và nhân bản giá trị.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Bạn là kiến trúc sư, bạn là chủ công trình cuộc đời, và Trí tuệ AI là đội thợ giỏi ngày đêm phụng sự tầm nhìn của bạn!”</p>
+        <a class="button" href="../thuyet-trinh-bni-force-ktcs-xai-v06.html" target="_blank">🚀 Mở Bài Giảng V06 →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>27/10/2026</time>
+          <span>27/10/2026 • BNI FORCE CHAPTER • ĐÀO TẠO ĐỈNH CAO</span>
+        </div>
+        <h3>V03 • Kiến Tạo Cuộc Sống Kỷ Nguyên Trí Tuệ KTCSxAI: 15 Slide Thuyết Trình BNI Force</h3>
+        <p>Bản thuyết trình 15 slide đỉnh cao dành riêng cho các Chủ doanh nghiệp BNI Force Chapter ngày 27/10/2026. Tích hợp chuyển giọng đọc tức thì không đọc lại từ đầu trang, chiếu toàn màn hình chuẩn xác ngay tại trang hiện tại, 5 phong cách thị giác đồng bộ, hiệu ứng âm thanh & nhạc nền nhẹ tùy chỉnh và hệ sinh thái đào tạo KTCSxAI.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Phát triển bản thân quan trọng hơn và cần đi trước phát triển kinh doanh — Mỏ vàng trong tâm trí lớn gấp vạn lần trong lòng đất!”</p>
+        <a class="button" href="../thuyet-trinh-bni-force-ktcs-xai-v03.html" target="_blank">🚀 Mở Bài Giảng BNI Force →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>26/10/2026</time>
+          <span>26/10/2026 • BÀI GIẢNG ĐỈNH CAO A388</span>
+        </div>
+        <h3>Bản Chỉ Huy Tâm Thức Siêu Chuyên Cơ A388: 16 Chặng 4D & Tháp 6 Tầng Nhận Thức</h3>
+        <p>Khám phá 16 chặng chuyển hóa tâm thức cùng Siêu chuyên cơ hiện đại nhất thế giới A388. Tích hợp thanh trượt tốc độ mượt mà, công nghệ giọng đọc Nam/Nữ Dual-Engine thông minh, 4 phong cách nghệ thuật thị giác (Điện ảnh 4D, Vẽ tay nghệ thuật, Infographic, Hoạt hình 3D) và 5 khẩu quyết kim cương trao tay các Cơ trưởng!</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Thân thể ở trong lao, tinh thần ở ngoài lao — Muốn nên sự nghiệp lớn, tinh thần càng phải cao!”</p>
+        <a class="button" href="../bai-giang-6-tang-nhan-thuc-co-truong-v08.html" target="_blank">🚀 Mở Bài Giảng A388 →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>26/10/2026</time>
+          <span>26/10/2026 • QUẢN TRỊ & KẾT NỐI</span>
+        </div>
+        <h3>Ứng Dụng NotebookLM & Trí Tuệ Nhân Tạo Trong Đào Tạo Doanh Nghiệp Thực Chiến</h3>
+        <p>Trong kỷ nguyên số bùng nổ, việc biến những tập tài liệu, bài giảng dày cộp thành một hệ sinh thái tri thức thông minh là chìa khóa giúp doanh nghiệp bứt phá. Với NotebookLM, bạn không chỉ lưu trữ kiến thức mà còn có thể trò chuyện, đặt câu hỏi, sinh kịch bản bài giảng và biến từng ý tưởng thành các giải pháp tự động hóa phục vụ học viên 24/7.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Từ tài liệu lý thuyết nằm yên trong ngăn kéo trở thành di sản tri thức số tự vận hành — Sự rộng lượng là thước đo trình độ sống!”</p>
+        <a class="button" href="../bai-viet-ktcs.html#notebooklm" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>25/10/2026</time>
+          <span>25/10/2026 • HÀNH TRÌNH NGƯỜI HÙNG</span>
+        </div>
+        <h3>Đánh Thức Người Hùng Phi Thường Bên Trong Bạn Giữa Kỷ Nguyên Trí Tuệ Nhân Tạo AI</h3>
+        <p>Mỗi chúng ta sinh ra đều mang trong mình một người hùng đang say ngủ. Đừng để tuổi tác hay những thuật ngữ công nghệ làm chùn bước chân bạn. Khi Thân khỏe mạnh nhờ những bước chạy sớm mai, Tâm bình an trong lòng biết ơn và Trí mở rộng cùng sức mạnh của Kỷ nguyên trí tuệ nhân tạo AI, bạn chính là người kiến tạo vận mệnh rực rỡ nhất cho cuộc đời mình.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Từ người thường mang nỗi sợ công nghệ trở thành người hùng làm chủ thời đại — Từ bước chân đầu tiên rụt rè tạo nên hành trình vạn dặm huy hoàng!”</p>
+        <a class="button" href="../bai-viet-ktcs.html#nguoi-hung" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>25/10/2026</time>
+          <span>25/10/2026 • AI THỰC CHIẾN</span>
+        </div>
+        <h3>Nghệ Thuật Tạo Website Bằng Lời Nói: Từ Ý Tưởng Trong Tâm Trí Đến Cơ Ngơi Số 1-Chạm</h3>
+        <p>Qua rồi thời kỳ phải thức khuya gõ từng dòng mã lệnh phức tạp. Với phương pháp đào tạo thực chiến cùng Gemini Panel và GitHub Pages, mỗi học viên trung niên đều có thể biến giọng nói ấm áp và những câu chuyện đời mình thành một trang web sang trọng chỉ bằng thao tác kéo thả và trò chuyện tự nhiên.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Từ gõ phím nhọc nhằn thủ công sang tự do kiến tạo bằng lời nói — Từ ý tưởng lóe lên trong tâm trí trở thành di sản tỏa sáng giữa đời!”</p>
+        <a class="button" href="../bai-viet-ktcs.html#website-bang-loi-noi" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>25/10/2026</time>
+          <span>25/10/2026 • TỰ ĐỘNG HÓA TOÀN DIỆN</span>
+        </div>
+        <h3>Hệ Sinh Thái Tự Vận Hành 24/7: Kết Nối Website, Google Sheets Và Telegram Bot</h3>
+        <p>Làm sao để chăm sóc hàng trăm học viên mà vẫn thảnh thơi chạy bộ, bơi biển mỗi sáng? Bí quyết nằm ở cỗ máy tự động kết nối giữa Website trên GitHub, kho lưu trữ Google Sheets và trợ lý Telegram ngay trên điện thoại. Mọi câu hỏi của học viên đều được ghi nhận và báo về tức thì để bạn phản hồi bằng chính giọng nói yêu thương.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Từ làm việc quần quật một mình sang có trợ lý AI đồng hành sớm tối — Từ kết nối công nghệ thông minh tạo nên những mối nhân duyên tử tế!”</p>
+        <a class="button" href="../bai-viet-ktcs.html#he-sinh-thai-24-7" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>12/07/2026</time>
+          <span>12/07/2026 • LUYỆN THÂN • BÀI VIẾT NỀN TẢNG</span>
+        </div>
+        <h3>Luyện Thân: Khi Sức Khỏe Là Nền Tảng Của Mọi Ước Mơ</h3>
+        <p>Muốn khai tâm hay mở trí, trước hết ta cần một cơ thể tràn đầy sinh khí. Hãy cùng bắt đầu hành trình kỷ luật bản thân qua những thói quen rèn luyện thể chất đơn giản hằng ngày: lắng nghe cơ thể, vận động 30 phút và ngủ đủ 7–8 tiếng.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Hãy đối xử tử tế với cơ thể của bạn, vì đó là ngôi nhà duy nhất mà bạn bắt buộc phải sống trong suốt cuộc đời này.”</p>
+        <a class="button" href="../bai-viet-ktcs.html#luyen-than" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>10/07/2026</time>
+          <span>10/07/2026 • KHAI TÂM • BÀI VIẾT NỀN TẢNG</span>
+        </div>
+        <h3>Khai Tâm: Tìm Lại Sự Bình Yên Giữa Giông Bão Cuộc Đời</h3>
+        <p>Hạnh phúc thực sự không nằm ở những hào nhoáng bên ngoài, mà bắt đầu từ một trái tim biết bao dung, thực hành lòng biết ơn và một tâm hồn rộng mở để đón nhận và lan tỏa sự tử tế.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Bình yên không phải là nơi không có tiếng ồn, mà là ngay giữa giông bão ta vẫn giữ được sự tĩnh lặng trong tim.”</p>
+        <a class="button" href="../bai-viet-ktcs.html#khai-tam" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
+      </article>
+      <article class="session">
+        <div class="session-meta">
+          <time>08/07/2026</time>
+          <span>08/07/2026 • MỞ TRÍ • BÀI VIẾT NỀN TẢNG</span>
+        </div>
+        <h3>Mở Trí: Học Tập Suốt Đời Để Không Ngừng Nâng Cao Nhận Thức</h3>
+        <p>Nhận thức là giới hạn của thế giới mà bạn đang sống. Muốn kiến tạo một cuộc đời tự do và ý nghĩa, hãy nuôi dưỡng tư duy mở (Growth Mindset), kỷ luật đọc 30 phút và tự học suốt đời.</p>
+        <p style="color:#fde68a;font-style:italic;border-left:3px solid #f59e0b;padding-left:12px;">“Nhận thức của bạn tới đâu, thế giới của bạn rộng lớn tới đó.”</p>
+        <a class="button" href="../bai-viet-ktcs.html#mo-tri" target="_blank">📖 Đọc Bài Viết Chuyên Sâu →</a>
       </article>
     </section>
-
-    <p class="next-note">Các buổi tiếp theo sẽ được bổ sung tại đây theo cùng cấu trúc: ngày đào tạo, chủ đề, nội dung chia sẻ và liên kết tài liệu.</p>
   </main>
 </body>
 </html>

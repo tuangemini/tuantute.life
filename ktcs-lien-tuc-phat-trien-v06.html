@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTCSxAI V06 Master • Liên Tục Phát Triển Trong Kỷ Nguyên AI • Thân Tâm Trí & Hội Đồng Giác Ngộ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Lora:ital,wght@0,500;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --font-scale: 1.15;
+      --bg-deep: #030712;
+      --bg-navy: #0a1428;
+      --bg-card: rgba(9, 18, 38, 0.96);
+      --bg-panel: rgba(7, 14, 32, 0.94);
+      --crimson: #cf2030;
+      --gold-primary: #f5c451;
+      --gold-light: #ffe9ad;
+      --gold-dark: #c48a10;
+      --cyan-sky: #38bdf8;
+      --emerald-peace: #34d399;
+      --rose-warm: #fb7185;
+      --violet-enlighten: #c084fc;
+      --text-main: #ffffff;
+      --text-muted: #e2e8f0;
+      --border-glass: rgba(245, 196, 81, 0.48);
+      --shadow-elevated: 0 20px 55px rgba(0, 0, 0, 0.88);
+      --font-body: 'Be Vietnam Pro', sans-serif;
+      --font-heading: 'Lora', serif;
+      --card-radius: 20px;
+      --topbar-h: 64px;
+      --bottomdock-h: 60px;
+    }
+
+    /* 5 DẠNG XEM NGHỆ THUẬT (data-view) */
+    body[data-view="realistic"] {
+      --bg-deep: #07121c; --bg-navy: #0e2233; --bg-card: rgba(12, 28, 42, 0.96); --bg-panel: rgba(16, 36, 54, 0.94);
+      --gold-primary: #38bdf8; --gold-light: #e0f2fe; --gold-dark: #0284c7; --cyan-sky: #34d399; --emerald-peace: #fbbf24;
+      --border-glass: rgba(56, 189, 248, 0.52);
+    }
+    body[data-view="anime"] {
+      --bg-deep: #1a1033; --bg-navy: #2d1b54; --bg-card: rgba(34, 20, 66, 0.95); --bg-panel: rgba(46, 28, 86, 0.92);
+      --gold-primary: #facc15; --gold-light: #fef08a; --gold-dark: #eab308; --cyan-sky: #f472b6; --emerald-peace: #4ade80;
+      --border-glass: rgba(244, 114, 182, 0.6); --card-radius: 28px;
+    }
+    body[data-view="sketch"] {
+      --bg-deep: #f4ebd9; --bg-navy: #efe2c8; --bg-card: #fffdf7; --bg-panel: #faf3e3;
+      --gold-primary: #b45309; --gold-light: #991b1b; --gold-dark: #92400e; --cyan-sky: #0369a1; --emerald-peace: #15803d;
+      --rose-warm: #be123c; --text-main: #1e293b; --text-muted: #334155; --border-glass: #991b1b;
+      --shadow-elevated: 6px 8px 0px rgba(153, 27, 27, 0.22);
+      --font-body: 'Patrick Hand', 'Be Vietnam Pro', cursive;
+      --font-heading: 'Lora', serif;
+      background-image: radial-gradient(rgba(120, 53, 15, 0.14) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    body[data-view="handwritten"] {
+      --bg-deep: #1c1917; --bg-navy: #292524; --bg-card: rgba(38, 33, 30, 0.96); --bg-panel: rgba(48, 42, 38, 0.94);
+      --gold-primary: #fbbf24; --gold-light: #fef3c7; --gold-dark: #d97706; --cyan-sky: #fda4af; --emerald-peace: #6ee7b7;
+      --border-glass: rgba(251, 191, 36, 0.55);
+      --font-body: 'Lora', 'Be Vietnam Pro', serif;
+      --font-heading: 'Patrick Hand', cursive;
+    }
+
+    body[data-view="sketch"] .slide-inner { border: 3px dashed #991b1b; }
+    body[data-view="sketch"] .senior-panel { border: 2px solid #92400e; }
+    body[data-view="sketch"] .state-old-lg { color: #be123c; }
+    body[data-view="sketch"] .state-new-lg { color: #15803d; }
+    body[data-view="sketch"] .flip-front { background: #fff1f2; border-color: #be123c; }
+    body[data-view="sketch"] .flip-back { background: #f0fdf4; border-color: #15803d; }
+    body[data-view="sketch"] .flip-title { color: #991b1b; }
+    body[data-view="sketch"] .hud-topbar, body[data-view="sketch"] .bottom-studio-dock { background: rgba(244, 235, 217, 0.97); color: #1e293b; }
+    body[data-view="sketch"] .ws-tab-btn, body[data-view="sketch"] .pill-btn, body[data-view="sketch"] .btn-hud-action, body[data-view="sketch"] .nav-action-btn { color: #1e293b; }
+    body[data-view="sketch"] .teleprompter-text { color: #991b1b; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; background-color: var(--bg-deep); color: var(--text-main);
+      font-family: var(--font-body); overflow: hidden; transition: background-color 0.35s ease, color 0.35s ease;
+    }
+    body.mode-scroll, html.mode-scroll,
+    body.workspace-converter, html.workspace-converter,
+    body.workspace-livehub, html.workspace-livehub {
+      height: auto !important; overflow-y: auto !important; overflow-x: hidden !important;
+    }
+
+    #cosmosCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+    /* TOP HUD */
+    .hud-topbar {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+      background: rgba(4, 7, 17, 0.96); backdrop-filter: blur(22px);
+      border-bottom: 2px solid var(--border-glass);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 10px; z-index: 1000; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    }
+    .hud-topbar::-webkit-scrollbar { display: none; }
+
+    .workspace-tabs {
+      display: flex; align-items: center; gap: 4px; background: rgba(15, 29, 60, 0.95);
+      padding: 3px; border-radius: 999px; border: 1.5px solid rgba(245, 196, 81, 0.55); flex-shrink: 0;
+    }
+    .ws-tab-btn {
+      background: transparent; border: none; color: #cbd5e1; padding: 5px 10px; border-radius: 999px;
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+      white-space: nowrap; transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .ws-tab-btn.active {
+      background: linear-gradient(135deg, #cf2030, #f59e0b); color: #ffffff;
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+    }
+
+    .hud-group { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .slide-select-dropdown, .style-select-dropdown {
+      background: rgba(14, 29, 62, 0.96); color: #ffe9ad; border: 1px solid rgba(245, 196, 81, 0.45);
+      padding: 5px 8px; border-radius: 999px; font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.72rem; font-weight: 700; cursor: pointer; outline: none;
+    }
+    .slide-select-dropdown { max-width: 170px; }
+    .style-select-dropdown { border-color: rgba(56, 189, 248, 0.55); color: #38bdf8; max-width: 145px; }
+
+    .pill-switcher {
+      display: flex; align-items: center; gap: 2px; background: rgba(12, 27, 58, 0.95);
+      padding: 3px; border-radius: 999px; border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+    .pill-btn {
+      background: transparent; border: none; color: #cbd5e1; padding: 4px 8px; border-radius: 999px;
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.71rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill-btn.active { background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; }
+    .pill-btn.gold-active.active { background: linear-gradient(135deg, #f5c451, #c48a10); color: #030714; font-weight: 800; }
+
+    .speed-slider-pill {
+      display: flex; align-items: center; gap: 4px; background: rgba(12, 27, 58, 0.95);
+      padding: 4px 8px; border-radius: 999px; border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #fff; font-size: 0.71rem; font-weight: 700; white-space: nowrap;
+    }
+    .speed-step-btn { background: rgba(255,255,255,0.14); border: none; color: #ffe9ad; width: 18px; height: 18px; border-radius: 50%; font-weight: 800; cursor: pointer; }
+    .top-speed-range { width: 48px; accent-color: #34d399; cursor: pointer; }
+    .speed-val-badge { color: #34d399; font-weight: 800; min-width: 34px; text-align: center; }
+
+    .btn-hud-action {
+      background: rgba(245, 196, 81, 0.16); border: 1px solid rgba(245, 196, 81, 0.45);
+      color: #ffe9ad; padding: 5px 10px; border-radius: 999px; font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 0.71rem; font-weight: 800; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
+      transition: all 0.2s;
+    }
+    .btn-hud-action:hover, .btn-hud-action.active { background: #f5c451; color: #030714; }
+    .btn-hud-action.primary-speak { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border-color: rgba(255,255,255,0.4); }
+    .btn-hud-action.primary-speak.speaking { background: linear-gradient(135deg, #f59e0b, #dc2626); }
+    .btn-hud-action.invite-qr { background: linear-gradient(135deg, #cf2030, #f59e0b); color: #fff; border-color: #ffe9ad; }
+
+    .live-status-pill {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      font-size: 0.7rem; font-weight: 800; background: rgba(16, 185, 129, 0.18); border: 1px solid #34d399; color: #6ee7b7;
+      white-space: nowrap;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; animation: pulseDot 1.6s infinite; }
+    .live-status-pill.offline { background: rgba(148, 163, 184, 0.18); border-color: #94a3b8; color: #cbd5e1; }
+    .live-status-pill.offline .live-dot { background: #94a3b8; animation: none; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(1.3); } }
+
+    .hide-count-badge { display: inline-block; min-width: 16px; padding: 0 5px; border-radius: 999px; background: #fb7185; color: #1a0509; font-size: 0.67rem; text-align: center; }
+    .hide-count-badge.zero { background: rgba(255,255,255,0.22); color: #fff; }
+
+    .deck-progress {
+      position: fixed; left: 0; top: var(--topbar-h); height: 4px; width: 0; z-index: 1001;
+      background: linear-gradient(90deg, #cf2030, #f5c451, #38bdf8); transition: width 0.45s ease;
+    }
+
+    .voice-toast {
+      position: fixed; top: 72px; right: 18px; background: rgba(6, 19, 45, 0.96);
+      border: 2px solid #f5c451; color: #ffe9ad; padding: 8px 15px; border-radius: 14px;
+      font-size: 0.84rem; font-weight: 700; z-index: 3600; box-shadow: 0 10px 30px rgba(0,0,0,0.85);
+      opacity: 0; transform: translateY(-10px); pointer-events: none; transition: all 0.25s ease;
+    }
+    .voice-toast.show { opacity: 1; transform: translateY(0); }
+
+    /* VIEWPORT SLIDES */
+    .deck-viewport {
+      position: relative; width: 100vw; height: calc(100vh - var(--topbar-h) - var(--bottomdock-h));
+      margin-top: var(--topbar-h); z-index: 10; overflow: hidden;
+    }
+    body.mode-scroll .deck-viewport { height: auto !important; overflow: visible !important; margin-bottom: 78px; }
+    .slides-track { width: 100%; height: 100%; display: flex; transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1); }
+    body.mode-horizontal .slides-track { flex-direction: row; }
+    body.mode-vertical .slides-track { flex-direction: column; }
+    body.mode-scroll .slides-track { display: block !important; height: auto !important; transform: none !important; padding-bottom: 76px; }
+
+    .slide {
+      flex: 0 0 100%; width: 100vw; min-width: 100vw;
+      height: calc(100vh - var(--topbar-h) - var(--bottomdock-h));
+      padding: 6px 0.6vw; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+    }
+    body.mode-scroll .slide { height: auto !important; min-height: 85vh; padding: 14px 1vw; margin-bottom: 16px; }
+    body.mode-scroll .slide.is-hidden { display: none !important; }
+
+    .slide-inner {
+      width: 98.8vw; height: 100%; background: var(--bg-card); backdrop-filter: blur(22px);
+      border: 2px solid var(--border-glass); border-radius: var(--card-radius);
+      padding: 1vh 1.2vw 1.1vh; box-shadow: var(--shadow-elevated); position: relative;
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .slide-inner::before {
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #cf2030, var(--gold-primary), var(--cyan-sky), var(--gold-primary), #cf2030);
+    }
+    .slide-inner.narrating-glow { border-color: var(--gold-primary); box-shadow: 0 0 42px rgba(245, 196, 81, 0.42), var(--shadow-elevated); }
+
+    .slide-header {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.7vh;
+      padding-bottom: 0.5vh; border-bottom: 1px solid rgba(148, 163, 184, 0.18); gap: 10px; flex-shrink: 0;
+    }
+    .slide-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .slide-num-pill {
+      background: linear-gradient(135deg, #cf2030, #f59e0b); color: #fff; font-weight: 900;
+      font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .slide-title {
+      font-family: var(--font-heading); font-size: calc(clamp(1.1rem, 2.3vh, 1.75rem) * var(--font-scale));
+      font-weight: 800; color: var(--gold-light); line-height: 1.18; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .slide-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .header-hide-label {
+      display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(251, 113, 133, 0.14); border: 1px solid rgba(251, 113, 133, 0.5);
+      color: #ffe4e8; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-slide-voice {
+      background: rgba(52, 211, 153, 0.18); border: 1.5px solid rgba(52, 211, 153, 0.65);
+      color: var(--emerald-peace); padding: 5px 12px; border-radius: 999px; font-weight: 800; font-size: 0.76rem; cursor: pointer;
+    }
+    .btn-slide-voice:hover { background: var(--emerald-peace); color: #030714; }
+
+    .senior-stage {
+      flex: 1; min-height: 0; display: grid; grid-template-columns: 1.18fr 1.05fr; gap: 1vw; align-items: stretch;
+    }
+    body.stage-wide-16x9 .senior-stage { grid-template-columns: 1fr; grid-template-rows: auto auto; overflow-y: auto; gap: 10px; }
+    body.stage-wide-16x9 .flip-cards-grid { grid-template-columns: repeat(4, 1fr); }
+
+    .senior-panel {
+      background: var(--bg-panel); border: 1px solid rgba(148, 163, 184, 0.22); border-radius: 16px;
+      padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 0; overflow-y: auto; scrollbar-width: thin; position: relative; gap: 8px;
+    }
+    .senior-panel.visual-panel-16x9 {
+      padding: 10px; overflow: hidden; align-items: center;
+      background: radial-gradient(circle at 50% 50%, #0d1f3d 0%, #020611 100%);
+    }
+
+    .giant-art-frame {
+      position: relative; width: 100%; aspect-ratio: 16 / 9;
+      max-height: calc(100vh - var(--topbar-h) - var(--bottomdock-h) - 145px);
+      margin: 0 auto; border-radius: 14px; overflow: hidden; border: 2px solid var(--border-glass);
+      background: radial-gradient(circle at 50% 45%, #0b1c38 0%, #02050d 100%);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 12px 38px rgba(0, 0, 0, 0.75), 0 0 25px rgba(56, 189, 248, 0.18);
+    }
+    .giant-art-frame img.bg-photo { width: 100%; height: 100%; object-fit: contain !important; display: block; }
+    .visual-svg-stage { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; position: relative; }
+    .visual-svg-stage svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+    .anim-float { animation: float4D 4.2s ease-in-out infinite; }
+    .anim-pulse { animation: pulse4D 2.8s ease-in-out infinite; transform-origin: center; }
+    .anim-spin { animation: spin4D 18s linear infinite; transform-origin: center; }
+    .anim-spin-rev { animation: spinRev4D 24s linear infinite; transform-origin: center; }
+    .anim-dash { stroke-dasharray: 12 8; animation: dashFlow 1.8s linear infinite; }
+    @keyframes float4D { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-9px); } }
+    @keyframes pulse4D { 0%, 100% { transform: scale(0.96); opacity: 0.82; } 50% { transform: scale(1.05); opacity: 1; } }
+    @keyframes spin4D { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinRev4D { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes dashFlow { to { stroke-dashoffset: -40; } }
+
+    .photo-tools {
+      position: absolute; top: 8px; right: 8px; display: flex; flex-wrap: wrap; gap: 5px; z-index: 9; opacity: 0.4; transition: opacity 0.25s;
+    }
+    .giant-art-frame:hover .photo-tools { opacity: 1; }
+    .photo-tools label, .photo-tools button {
+      background: rgba(4, 7, 17, 0.88); color: #ffe9ad; border: 1px solid rgba(245, 196, 81, 0.65);
+      border-radius: 999px; padding: 4px 9px; font-size: 0.69rem; font-weight: 800; cursor: pointer;
+    }
+
+    /* FLIP CARDS */
+    .right-panel-header { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .slide-tag { font-size: calc(0.72rem * var(--font-scale)); font-weight: 900; color: var(--gold-primary); letter-spacing: 0.4px; }
+    .btn-flip-all {
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.55);
+      color: var(--cyan-sky); padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .flip-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.65vw; flex: 1; }
+    .flip-card-3d { cursor: pointer; user-select: none; display: flex; flex-direction: column; min-height: 0; }
+    .flip-card-inner { width: 100%; flex: 1; display: flex; flex-direction: column; }
+    .flip-face {
+      position: relative; width: 100%; flex: 1; border-radius: 13px; padding: 9px 11px;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 4px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45); word-break: break-word;
+    }
+    .flip-front { background: linear-gradient(145deg, rgba(207, 32, 48, 0.24), rgba(15, 23, 42, 0.96)); border: 1.5px solid rgba(251, 113, 133, 0.55); }
+    .flip-back { display: none; background: linear-gradient(145deg, rgba(16, 185, 129, 0.28), rgba(12, 32, 54, 0.96)); border: 2px solid var(--emerald-peace); }
+    .flip-card-3d.flipped .flip-front { display: none; }
+    .flip-card-3d.flipped .flip-back { display: flex; }
+
+    .flip-badge { display: flex; width: 100%; align-items: center; justify-content: space-between; font-size: 0.68rem; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
+    .flip-front .flip-badge { background: rgba(251, 113, 133, 0.2); color: #fda4af; }
+    .flip-back .flip-badge { background: rgba(52, 211, 153, 0.24); color: #6ee7b7; }
+    .flip-title { font-size: calc(clamp(0.82rem, 1.45vh, 1.02rem) * var(--font-scale)); font-weight: 800; color: var(--gold-light); line-height: 1.24; }
+    .flip-desc { font-size: calc(clamp(0.75rem, 1.32vh, 0.92rem) * var(--font-scale)); line-height: 1.38; color: var(--text-muted); }
+
+    .transform-row-large {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(148, 163, 184, 0.1); border: 2px solid rgba(245, 196, 81, 0.45);
+      padding: 6px 12px; border-radius: 13px; cursor: pointer;
+    }
+    .state-old-lg { color: #fecdd3; font-weight: 700; font-size: calc(clamp(0.76rem, 1.45vh, 1.02rem) * var(--font-scale)); flex: 1; }
+    .verb-bridge-lg {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #030714;
+      font-weight: 900; font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+    .state-new-lg { color: var(--emerald-peace); font-weight: 800; font-size: calc(clamp(0.76rem, 1.45vh, 1.02rem) * var(--font-scale)); flex: 1; text-align: right; }
+
+    .widget-box-4d {
+      padding: 8px 11px; border-radius: 12px; background: rgba(4, 12, 28, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+
+    /* ENLIGHTENED AI COUNCIL DOCK */
+    .ai-enlightenment-dock {
+      position: fixed; right: 16px; bottom: 70px; z-index: 1800;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+    }
+    .ai-orbs-strip {
+      display: flex; align-items: center; gap: 8px; background: rgba(5, 12, 28, 0.94);
+      backdrop-filter: blur(18px); border: 1.5px solid rgba(245, 196, 81, 0.7);
+      padding: 6px 12px; border-radius: 999px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85), 0 0 24px rgba(245, 196, 81, 0.25);
+    }
+    .ai-orbs-label { font-size: 0.73rem; font-weight: 900; color: #ffe9ad; padding-right: 4px; white-space: nowrap; }
+    .ai-wisdom-orb {
+      position: relative; width: 42px; height: 42px; border-radius: 50%; border: 2px solid #fff;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;
+      transition: transform 0.22s; background: linear-gradient(135deg, #0f172a, #1e293b);
+      box-shadow: 0 0 12px rgba(245, 196, 81, 0.45);
+    }
+    .ai-wisdom-orb:hover, .ai-wisdom-orb.active-orb { transform: scale(1.2) translateY(-4px); border-color: #f5c451; box-shadow: 0 0 22px rgba(245, 196, 81, 0.9); }
+    .ai-orb-tooltip {
+      position: absolute; bottom: 50px; right: 0; background: rgba(4, 10, 26, 0.96);
+      color: #ffe9ad; border: 1px solid #f5c451; padding: 4px 10px; border-radius: 8px;
+      font-size: 0.72rem; font-weight: 800; white-space: nowrap; opacity: 0; pointer-events: none; transition: all 0.2s;
+    }
+    .ai-wisdom-orb:hover .ai-orb-tooltip { opacity: 1; }
+
+    .ai-wisdom-dialog {
+      width: 480px; max-width: 94vw; max-height: 75vh; background: rgba(6, 14, 34, 0.98);
+      backdrop-filter: blur(24px); border: 2px solid #f5c451; border-radius: 22px;
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.95); display: none; flex-direction: column; overflow: hidden;
+    }
+    .ai-wisdom-dialog.open { display: flex; }
+    .ai-dialog-header {
+      padding: 11px 14px; background: linear-gradient(135deg, rgba(207, 32, 48, 0.35), rgba(15, 34, 68, 0.95));
+      border-bottom: 1px solid rgba(245, 196, 81, 0.4); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .ai-dialog-messages {
+      flex: 1; min-height: 220px; max-height: 360px; overflow-y: auto; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px; font-size: calc(0.84rem * var(--font-scale)); line-height: 1.5;
+    }
+    .ai-msg-bubble { padding: 10px 13px; border-radius: 14px; max-width: 92%; word-break: break-word; }
+    .ai-msg-bubble.bot { align-self: flex-start; background: rgba(15, 31, 64, 0.95); border: 1px solid rgba(56, 189, 248, 0.45); color: #f1f5f9; }
+    .ai-msg-bubble.user { align-self: flex-end; background: linear-gradient(135deg, #cf2030, #d97706); color: #fff; font-weight: 600; }
+    .ai-msg-actions { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+    .ai-msg-actions button {
+      background: rgba(245, 196, 81, 0.18); border: 1px solid rgba(245, 196, 81, 0.5);
+      color: #ffe9ad; padding: 3px 9px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; cursor: pointer;
+    }
+    .ai-quick-chips {
+      padding: 6px 12px; display: flex; gap: 6px; overflow-x: auto; border-top: 1px solid rgba(148, 163, 184, 0.16); scrollbar-width: none;
+    }
+    .ai-quick-chips button {
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd; padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; cursor: pointer;
+    }
+    .ai-dialog-input-row {
+      padding: 10px 12px; background: rgba(3, 8, 20, 0.95); border-top: 1px solid rgba(245, 196, 81, 0.35);
+      display: flex; gap: 6px; align-items: center;
+    }
+    .ai-dialog-input-row input {
+      flex: 1; background: #0b1834; border: 1px solid rgba(245, 196, 81, 0.5); color: #fff;
+      padding: 8px 12px; border-radius: 999px; font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.85rem; outline: none;
+    }
+
+    /* LIVE HUB WORKSPACE & CONVERTER WORKSPACE */
+    .studio-workspace {
+      display: none; margin-top: var(--topbar-h); padding: 18px 2vw 86px;
+      max-width: 1680px; margin-left: auto; margin-right: auto; position: relative; z-index: 20;
+    }
+    body.workspace-converter #converterWorkspace { display: block; }
+    body.workspace-livehub #livehubWorkspace { display: block; }
+    body.workspace-converter #deckViewport,
+    body.workspace-livehub #deckViewport { display: none !important; }
+
+    .studio-banner {
+      background: linear-gradient(135deg, rgba(15, 29, 62, 0.96), rgba(30, 20, 56, 0.95));
+      border: 2px solid var(--gold-primary); border-radius: 20px; padding: 16px 22px; margin-bottom: 16px;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.65); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .hub-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+    .hub-card {
+      background: var(--bg-panel); border: 1.5px solid var(--border-glass); border-radius: 18px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .gems-stage {
+      min-height: 220px; max-height: 360px; overflow-y: auto; position: relative;
+      background: radial-gradient(circle at 50% 80%, rgba(245, 196, 81, 0.12), rgba(4, 10, 24, 0.92));
+      border: 1.5px solid rgba(56, 189, 248, 0.45); border-radius: 14px; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .gem-item {
+      background: rgba(15, 32, 68, 0.92); border-left: 4px solid #f5c451; border-radius: 10px;
+      padding: 8px 12px; animation: gemFloatIn 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes gemFloatIn { from { opacity: 0; transform: translateY(26px) scale(0.92); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+    .dropzone-card {
+      background: rgba(10, 22, 48, 0.92); border: 3px dashed #38bdf8; border-radius: 20px;
+      padding: 24px 20px; text-align: center; cursor: pointer; margin-bottom: 18px;
+    }
+    .interactive-btn-lg {
+      background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark)); color: #030714;
+      border: none; padding: 8px 16px; border-radius: 999px; font-weight: 800; font-size: 0.84rem;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* BOTTOM DOCK */
+    .bottom-studio-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottomdock-h);
+      background: rgba(4, 7, 17, 0.96); backdrop-filter: blur(20px); border-top: 2px solid var(--border-glass);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 14px; gap: 10px; z-index: 1000;
+    }
+    .dock-nav-cluster { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .nav-action-btn {
+      background: rgba(245, 196, 81, 0.18); border: 1px solid rgba(245, 196, 81, 0.48);
+      color: #ffe9ad; padding: 6px 13px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+    }
+    .nav-action-btn:hover { background: #f5c451; color: #030714; }
+    .dots-wrapper { display: flex; align-items: center; gap: 4px; }
+    .slide-dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255,255,255,0.28); cursor: pointer; }
+    .slide-dot.active { width: 20px; background: #f5c451; }
+    .slide-dot.is-hidden { display: none; }
+
+    .dock-teleprompter-stage {
+      flex: 1; height: 40px; background: rgba(12, 27, 58, 0.92); border: 1.5px solid rgba(245, 196, 81, 0.42);
+      border-radius: 999px; padding: 0 14px; display: flex; align-items: center; gap: 10px; overflow: hidden;
+    }
+    .teleprompter-text { flex: 1; font-size: 0.88rem; font-weight: 700; color: #ffe9ad; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dock-hide-check {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+      border: 1px solid rgba(251, 113, 133, 0.55); background: rgba(251, 113, 133, 0.14);
+      color: #ffe4e8; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+    }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(16px);
+      z-index: 2800; display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 780px; max-height: 88vh; overflow-y: auto; background: #081530;
+      border: 2px solid #f5c451; border-radius: 24px; padding: 22px 26px; color: #fff;
+    }
+
+    @media (max-width: 1100px) {
+      .senior-stage { grid-template-columns: 1fr; overflow-y: auto; }
+      .dots-wrapper { display: none; }
+      .ai-enlightenment-dock { right: 8px; bottom: 66px; }
+      .ai-orbs-label { display: none; }
+    }
+  </style>
+</head>
+<body class="mode-horizontal workspace-deck" data-view="cinematic">
+
+  <canvas id="cosmosCanvas"></canvas>
+  <div class="voice-toast" id="voiceToast">🪷 KTCSxAI V06 Master • Lấy Người Học Làm Trung Tâm</div>
+  <div class="deck-progress" id="deckProgress"></div>
+
+  <!-- TOP HUD CONTROL BAR -->
+  <header class="hud-topbar">
+    <div class="workspace-tabs" role="tablist">
+      <button class="ws-tab-btn active" id="tabBtnDeck" onclick="switchWorkspace('deck')">
+        🎬 Bài Giảng (<span id="totalSlidesBadge">15</span>)
+      </button>
+      <button class="ws-tab-btn" id="tabBtnLivehub" onclick="switchWorkspace('livehub')">
+        🌟 Phòng Cộng Hưởng (<span id="hubStudentBadge">0</span>)
+      </button>
+      <button class="ws-tab-btn" id="tabBtnConverter" onclick="switchWorkspace('converter')">
+        🔗 Khớp Ảnh PDF
+      </button>
+    </div>
+
+    <div class="hud-group">
+      <select class="slide-select-dropdown" id="slideJumpSelect" onchange="goToSlide(parseInt(this.value, 10), true)"></select>
+      <select class="style-select-dropdown" id="artStyleSelect" onchange="setVisualArtStyle(this.value)">
+        <option value="cinematic">🎬 Điện Ảnh</option>
+        <option value="realistic">📸 Chân Thực</option>
+        <option value="anime">🌸 Hoạt Hình</option>
+        <option value="sketch">✏️ Bản Vẽ Tay</option>
+        <option value="handwritten">🖋️ Thư Pháp</option>
+      </select>
+    </div>
+
+    <!-- CỠ CHỮ CỰC ĐẠI CHO HỌC VIÊN TRUNG NIÊN -->
+    <div class="pill-switcher" title="Phóng to / Thu nhỏ cỡ chữ toàn bài">
+      <button class="pill-btn" onclick="setFontScale(1.0)">A-</button>
+      <button class="pill-btn active" id="btnFontNormal" onclick="setFontScale(1.15)">A+</button>
+      <button class="pill-btn" id="btnFontLarge" onclick="setFontScale(1.32)">A++</button>
+    </div>
+
+    <div class="pill-switcher">
+      <button class="pill-btn active" id="btnModeHorizontal" onclick="setDeckMode('horizontal')">↔</button>
+      <button class="pill-btn" id="btnModeVertical" onclick="setDeckMode('vertical')">↕</button>
+      <button class="pill-btn" id="btnModeScroll" onclick="setDeckMode('scroll')">☰</button>
+    </div>
+
+    <div class="pill-switcher">
+      <button class="pill-btn gold-active active" id="btnVoiceMale" onclick="setVoiceGender('male', true)">👨 Nam</button>
+      <button class="pill-btn gold-active" id="btnVoiceFemale" onclick="setVoiceGender('female', true)">👩 Nữ</button>
+    </div>
+
+    <div class="speed-slider-pill">
+      <button class="speed-step-btn" onclick="stepSpeechSpeed(-0.1)">-</button>
+      <input type="range" class="top-speed-range" id="topSpeedSlider" min="0.5" max="1.8" step="0.05" value="1.0" oninput="onTopSpeedInput(this.value)" onchange="onTopSpeedCommit(this.value)" />
+      <button class="speed-step-btn" onclick="stepSpeechSpeed(0.1)">+</button>
+      <span class="speed-val-badge" id="topSpeedVal">1.00x</span>
+    </div>
+
+    <div class="hud-group">
+      <button class="btn-hud-action primary-speak" id="btnMasterSpeak" onclick="toggleAutoLecture()">
+        <span id="speakIcon">🔊</span>
+        <span id="speakLabel">Đọc Trang</span>
+      </button>
+      <button class="btn-hud-action" onclick="openHealingAudioModal()" title="Âm thanh chữa lành 528Hz, Chuông Himalaya, Sóng Alpha 10Hz, Thở 432Hz">🎵 Thiền</button>
+      <button class="btn-hud-action invite-qr" onclick="openInviteModal()">📲 Mời Học Viên</button>
+      <button class="btn-hud-action" onclick="exportMyJourney()" title="Tải về Sổ Tay Tâm Thức cá nhân">📥 Hành Trình</button>
+      <button class="btn-hud-action" onclick="openHideModal()">👁 Ẩn <span class="hide-count-badge zero" id="hideCountBadge">0</span></button>
+      <div class="live-status-pill offline" id="liveSyncBadge"><span class="live-dot"></span><span id="liveSyncText">Offline</span></div>
+      <button class="btn-hud-action" onclick="toggleFullScreen()">⛶</button>
+    </div>
+  </header>
+
+  <!-- TAB 1: TRÌNH CHIẾU 4D -->
+  <main class="deck-viewport" id="deckViewport">
+    <div class="slides-track" id="slidesTrack"></div>
+  </main>
+
+  <!-- TAB 2: PHÒNG THỰC HÀNH CỘNG HƯỞNG 2 CHIỀU (GIÁO VIÊN <-> HỌC VIÊN) -->
+  <section class="studio-workspace" id="livehubWorkspace">
+    <div class="studio-banner">
+      <div>
+        <span class="slide-tag">🌟 PHÒNG THỰC HÀNH CỘNG HƯỞNG 2 CHIỀU • LẤY NGƯỜI HỌC LÀM TRUNG TÂM</span>
+        <h2 style="font-size:1.5rem; font-weight:900; color:#ffe9ad; margin-top:4px;">
+          Bánh Xe Thân - Tâm - Trí - AI &amp; Chiếc Lọ Ánh Sáng Biết Ơn Thời Gian Thực
+        </h2>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; align-items:center;">
+          <input type="text" id="studentNameInput" placeholder="Nhập tên của bạn (VD: Chị Lan - Hải Phòng)" style="background:#040d21; color:#fff; border:1px solid #38bdf8; padding:6px 12px; border-radius:999px; font-size:0.85rem; min-width:240px;" onchange="saveStudentName(this.value)" />
+          <label style="font-size:0.82rem; color:#6ee7b7; font-weight:700; display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+            <input type="checkbox" id="chkAutoFollowTrainer" checked /> Tự động lật trang theo Thầy Tuấn
+          </label>
+          <span id="roleModeBadge" style="font-size:0.78rem; padding:4px 10px; border-radius:999px; background:rgba(245,196,81,0.2); color:#ffe9ad; font-weight:800;">Chế độ: Tự Học / Học Viên</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="interactive-btn-lg" onclick="openInviteModal()">📲 Hiện Mã QR Lớp Học</button>
+        <button class="interactive-btn-lg" style="background:linear-gradient(135deg,#10b981,#059669); color:#fff;" onclick="exportMyJourney()">📥 Xuất Hành Trình Của Tôi</button>
+      </div>
+    </div>
+
+    <div class="hub-grid-2">
+      <!-- CỘT 1: BÁNH XE THÂN TÂM TRÍ AI + RADAR LỚP HỌC -->
+      <div class="hub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="slide-tag">☸️ BÁNH XE THÂN - TÂM - TRÍ - AI</span>
+          <span id="classRadarCountBadge" style="font-size:0.78rem; color:#34d399; font-weight:800;">Trung bình lớp: 0 học viên</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:center;">
+          <div id="wheelSlidersBox" style="display:flex; flex-direction:column; gap:7px; font-size:0.84rem;">
+            <label>💪 Thân (Vận động): <strong id="wVal_body">8</strong><input type="range" min="1" max="10" value="8" style="width:100%; accent-color:#f5c451;" oninput="onWheelSliderChange('body', this.value)" /></label>
+            <label>🪷 Tâm (Bình an): <strong id="wVal_mind">8</strong><input type="range" min="1" max="10" value="8" style="width:100%; accent-color:#34d399;" oninput="onWheelSliderChange('mind', this.value)" /></label>
+            <label>🧠 Trí (Học suốt đời): <strong id="wVal_wisdom">8</strong><input type="range" min="1" max="10" value="8" style="width:100%; accent-color:#38bdf8;" oninput="onWheelSliderChange('wisdom', this.value)" /></label>
+            <label>🤖 Làm chủ AI: <strong id="wVal_ai">7</strong><input type="range" min="1" max="10" value="7" style="width:100%; accent-color:#c084fc;" oninput="onWheelSliderChange('ai', this.value)" /></label>
+            <label>❤️ Kết nối Harvard: <strong id="wVal_connection">9</strong><input type="range" min="1" max="10" value="9" style="width:100%; accent-color:#fb7185;" oninput="onWheelSliderChange('connection', this.value)" /></label>
+            <label>🔥 Kỷ luật 4h-5h: <strong id="wVal_discipline">7</strong><input type="range" min="1" max="10" value="7" style="width:100%; accent-color:#f59e0b;" oninput="onWheelSliderChange('discipline', this.value)" /></label>
+          </div>
+          <div style="display:flex; flex-direction:column; align-items:center;">
+            <svg id="classRadarSvg" viewBox="0 0 260 260" style="width:100%; max-width:250px;"></svg>
+            <span style="font-size:0.74rem; color:#94a3b8; text-align:center;">Vàng: Điểm của bạn • Xanh ngọc: Trung bình cả lớp</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT 2: CHIẾC LỌ ÁNH SÁNG BIẾT ƠN & TRĂN TRỞ -->
+      <div class="hub-card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span class="slide-tag">✨ CHIẾC LỌ ÁNH SÁNG BIẾT ƠN &amp; CÂU HỎI TÂM THỨC</span>
+          <button class="btn-hud-action" onclick="sendTrainerBreathCue()" id="btnTrainerCue" style="display:none;">🔔 Mời Cả Lớp Thở 5s</button>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <select id="gemKindSelect" style="background:#040d21; color:#ffe9ad; border:1px solid #f5c451; border-radius:999px; padding:6px 10px; font-size:0.8rem;">
+            <option value="gratitude">🌸 Biết ơn</option>
+            <option value="question">❓ Trăn trở</option>
+            <option value="commit">🔥 Cam kết</option>
+          </select>
+          <input type="text" id="gemTextInput" placeholder="Gõ hoặc bấm Mic nói điều bạn biết ơn / trăn trở..." style="flex:1; background:#040d21; color:#fff; border:1px solid #38bdf8; border-radius:999px; padding:7px 12px; font-size:0.84rem;" />
+          <button class="btn-hud-action" onclick="startVoiceToInput('gemTextInput')">🎙️</button>
+          <button class="interactive-btn-lg" onclick="submitGratitudeGem()">✨ Thả Ngọc</button>
+        </div>
+        <div class="gems-stage" id="gemsFeedStage">
+          <div style="color:#94a3b8; font-size:0.84rem; text-align:center; margin-top:40px;">
+            ✨ Hãy thả viên ngọc biết ơn hoặc câu hỏi đầu tiên — viên ngọc sẽ bay lên màn hình Giáo viên kèm tiếng chuông Kalimba!
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT 3: CHIA SẺ TÂM ĐẮC TỪ HỘI ĐỒNG AI -->
+      <div class="hub-card">
+        <span class="slide-tag">🔮 GÓC CHIA SẺ TỪ HỘI ĐỒNG AI CÁC BẬC GIÁC NGỘ</span>
+        <div class="gems-stage" id="sharedInsightsStage" style="min-height:170px;">
+          <div style="color:#94a3b8; font-size:0.84rem; text-align:center; margin-top:30px;">
+            Khi học viên hỏi Hội Đồng AI và bấm "🌟 Chia sẻ lên Lớp Học", lời khai thị tâm đắc sẽ hiển thị tại đây.
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT 4: CHỮ KÝ TAY & CAM KẾT DI SẢN BẤT TỬ -->
+      <div class="hub-card">
+        <span class="slide-tag">✍️ KÝ TÊN CAM KẾT DI SẢN BẤT TỬ (LƯU VÀO SỔ TAY)</span>
+        <input type="text" id="commitTextInput" value="Tôi cam kết mỗi ngày dành 15 phút rèn Thân - Tâm - Trí & ứng dụng AI phụng sự cuộc đời!" style="background:#040d21; color:#ffe9ad; border:1px solid #f5c451; border-radius:10px; padding:8px 12px; font-size:0.84rem;" />
+        <canvas id="signatureCanvas" width="460" height="130" style="width:100%; height:130px; background:#fffdf7; border:2px dashed #f5c451; border-radius:12px; cursor:crosshair; touch-action:none;"></canvas>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <button class="btn-hud-action" onclick="clearSignaturePad()">🧹 Ký Lại</button>
+          <button class="interactive-btn-lg" onclick="exportMyJourney()">📥 Tải Sổ Tay Hành Trình Của Tôi</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: KHỚP ẢNH PDF 16:9 -->
+  <section class="studio-workspace" id="converterWorkspace">
+    <div class="studio-banner">
+      <div>
+        <span class="slide-tag">🔗 ĐỒNG BỘ 1:1 HÌNH ẢNH TỪ PDF SANG TỪNG TRANG NỘI DUNG HTML</span>
+        <h2 style="font-size:1.45rem; font-weight:900; color:#ffe9ad; margin-top:4px;">
+          Khớp Ảnh Nguyên Bản 16:9 Của File PDF Vào Đúng 15 Trang Bài Giảng V06
+        </h2>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="interactive-btn-lg" onclick="switchWorkspace('deck')">🚀 Vào Trình Chiếu</button>
+        <button class="interactive-btn-lg" style="background:linear-gradient(135deg,#10b981,#059669); color:#fff;" onclick="exportStandaloneHtmlV06()">📥 Xuất File HTML V06 Độc Lập</button>
+      </div>
+    </div>
+    <div class="dropzone-card" id="pdfDropZone" onclick="document.getElementById('pdfFileInput').click()">
+      <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" style="display:none;" onchange="handlePdfFileSelect(event)" />
+      <div style="font-size:2.4rem;">📄 ➔ ✨ 15 Trang Slide 16:9 Sắc Nét</div>
+      <p id="pdfProgressStatus" style="color:#cbd5e1; margin-top:8px;">Chọn hoặc kéo thả file <strong>Liên_Tục_Phát_Triển_Trong_Kỷ_Nguyên_AI.pdf</strong> để gắn ảnh 16:9 vào 15 trang và xuất file HTML độc lập.</p>
+    </div>
+  </section>
+
+  <!-- BOTTOM STUDIO DOCK -->
+  <footer class="bottom-studio-dock">
+    <div class="dock-nav-cluster">
+      <button class="nav-action-btn" onclick="prevSlide()">◀ Trước</button>
+      <div class="dots-wrapper" id="dotsContainer"></div>
+    </div>
+    <div class="dock-teleprompter-stage" id="teleprompterBar">
+      <div class="teleprompter-text" id="teleprompterText">🪷 KTCSxAI V06 Master • Liên Tục Phát Triển Trong Kỷ Nguyên AI</div>
+      <button class="pill-btn" id="btnStopInline" style="background:rgba(251,113,133,0.25); color:#fecdd3; display:none;" onclick="stopAutoLecture()">⏹ Dừng</button>
+    </div>
+    <div class="dock-nav-cluster">
+      <label class="dock-hide-check">
+        <input type="checkbox" id="chkShowCurrent" checked onchange="toggleShowSlide(currentSlide, this.checked)" />
+        ✓ Hiện trang
+      </label>
+      <button class="nav-action-btn" onclick="nextSlide()">Tiếp ▶</button>
+    </div>
+  </footer>
+
+  <!-- FLOATING ENLIGHTENED AI COUNCIL DOCK (5 HÓA THÂN TRÍ TUỆ) -->
+  <div class="ai-enlightenment-dock" id="aiCouncilDock">
+    <div class="ai-wisdom-dialog" id="aiCouncilDialog">
+      <div class="ai-dialog-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="aiPersonaAvatar" style="font-size:1.5rem;">🪷</span>
+          <div>
+            <div id="aiPersonaName" style="font-weight:900; color:#ffe9ad; font-size:0.94rem;">Thiền Sư Tỉnh Thức</div>
+            <div id="aiPersonaSub" style="font-size:0.72rem; color:#bae6fd;">Lắng nghe sâu • Chánh niệm &amp; Biết ơn</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn-hud-action" onclick="drawOracleCard()" title="Rút quẻ tỉnh thức ngẫu nhiên">🎴 Rút Quẻ</button>
+          <button class="btn-hud-action" onclick="closeAiDialog()">✕</button>
+        </div>
+      </div>
+      <div class="ai-dialog-messages" id="aiDialogMessages"></div>
+      <div class="ai-quick-chips" id="aiQuickChips">
+        <button onclick="askQuickChip('Tôi 50 tuổi sợ mình tụt hậu trước AI, phải bắt đầu từ đâu?')">🌱 50 tuổi sợ tụt hậu AI</button>
+        <button onclick="askQuickChip('Làm sao giữ tâm bình an khi kinh doanh gặp khó khăn?')">🪷 Giữ tâm bình an</button>
+        <button onclick="askQuickChip('Cho tôi 1 câu lệnh AI Lệnh Vàng để tiết kiệm thời gian hôm nay')">🤖 Lệnh Vàng AI</button>
+        <button onclick="askQuickChip('Giải thích giúp tôi về 700 tế bào não mới mỗi ngày')">🧠 700 nơ-ron/ngày</button>
+      </div>
+      <form class="ai-dialog-input-row" onsubmit="event.preventDefault(); sendCouncilMessage();">
+        <button type="button" class="btn-hud-action" id="btnCouncilMic" onclick="startVoiceToInput('aiCouncilInput')" title="Nói bằng giọng của bạn">🎙️</button>
+        <input type="text" id="aiCouncilInput" placeholder="Tâm sự hoặc hỏi Hội Đồng Giác Ngộ..." />
+        <button type="submit" class="interactive-btn-lg" style="padding:6px 14px;">Gửi ➤</button>
+      </form>
+    </div>
+
+    <div class="ai-orbs-strip">
+      <span class="ai-orbs-label">🔮 Hội Đồng Giác Ngộ</span>
+      <button class="ai-wisdom-orb" onclick="openCouncilPersona('thien_su')" title="Thiền Sư Tỉnh Thức">🪷<span class="ai-orb-tooltip">🪷 Thiền Sư Tỉnh Thức</span></button>
+      <button class="ai-wisdom-orb" onclick="openCouncilPersona('giac_ngo')" title="Bậc Giác Ngộ Cổ Xưa">☸️<span class="ai-orb-tooltip">☸️ Bậc Giác Ngộ Cổ Xưa</span></button>
+      <button class="ai-wisdom-orb" onclick="openCouncilPersona('hien_triet')" title="Hiền Triết Khoa Học">💡<span class="ai-orb-tooltip">💡 Hiền Triết Khoa Học</span></button>
+      <button class="ai-wisdom-orb" onclick="openCouncilPersona('kien_truc_su')" title="Kiến Trúc Sư AI T8T">🤖<span class="ai-orb-tooltip">🤖 Kiến Trúc Sư AI T8T</span></button>
+      <button class="ai-wisdom-orb" onclick="openCouncilPersona('hoi_dong')" title="Hội Đồng Đối Thoại Đa Chiều">🔮<span class="ai-orb-tooltip">🔮 Hội Đồng 3 Vị</span></button>
+    </div>
+  </div>
+
+  <!-- MODAL MỜI HỌC VIÊN CÙNG THỰC HÀNH (QR + LAN + TUNNEL) -->
+  <div class="modal-backdrop" id="inviteModal" onclick="closeInviteModal()">
+    <div class="modal-card" style="max-width:680px; text-align:center;" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="slide-tag">📲 MỜI HỌC VIÊN CÙNG THỰC HÀNH THỜI GIAN THỰC</span>
+        <button class="btn-hud-action" onclick="closeInviteModal()">✕ Đóng</button>
+      </div>
+      <div id="inviteQrWrap" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px,1fr)); gap:16px; margin-top:10px;">
+        <div style="background:#fff; color:#0f172a; padding:14px; border-radius:16px;">
+          <div style="font-weight:900; color:#cf2030; margin-bottom:6px;">📡 Mạng Wi-Fi Hội Trường (LAN)</div>
+          <img id="qrLanImg" alt="QR LAN" style="width:210px; height:210px; object-fit:contain; margin:0 auto; display:block;" />
+          <div id="lanUrlText" style="font-size:0.78rem; font-weight:800; word-break:break-all; margin-top:6px;"></div>
+          <button class="interactive-btn-lg" style="margin-top:8px; font-size:0.75rem;" onclick="copyTextFromId('lanUrlText')">📋 Copy Link LAN</button>
+        </div>
+        <div style="background:#fff; color:#0f172a; padding:14px; border-radius:16px;">
+          <div style="font-weight:900; color:#0284c7; margin-bottom:6px;">🌍 Internet / Zoom / 4G-5G</div>
+          <img id="qrPublicImg" alt="QR Public" style="width:210px; height:210px; object-fit:contain; margin:0 auto; display:block;" />
+          <div id="publicUrlText" style="font-size:0.78rem; font-weight:800; word-break:break-all; margin-top:6px;">Đang khởi tạo Cloudflared Tunnel...</div>
+          <button class="interactive-btn-lg" style="margin-top:8px; font-size:0.75rem;" onclick="copyTextFromId('publicUrlText')">📋 Copy Link Public</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ÂM THANH CHỮA LÀNH & THIỀN THỞ HEARTMATH -->
+  <div class="modal-backdrop" id="healingAudioModal" onclick="closeHealingAudioModal()">
+    <div class="modal-card" style="max-width:560px;" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <span class="slide-tag">🎵 ÂM THANH CHỮA LÀNH ĐA TẦNG &amp; THIỀN THỞ 5s-5s</span>
+        <button class="btn-hud-action" onclick="closeHealingAudioModal()">✕ Đóng</button>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="interactive-btn-lg" onclick="toggleHealingSound('528')">🪷 Tần số 528Hz (Hoa Sen)</button>
+        <button class="interactive-btn-lg" onclick="playHimalayaBowl()">🔔 Chuông Xoay Himalaya</button>
+        <button class="interactive-btn-lg" onclick="toggleHealingSound('alpha10')">🧠 Sóng Alpha 10Hz</button>
+        <button class="interactive-btn-lg" onclick="toggleHealingSound('ocean432')">🌊 Sóng Biển Nha Trang 432Hz</button>
+      </div>
+      <div style="margin-top:16px; padding:14px; border-radius:14px; background:rgba(52,211,153,0.12); border:1px solid #34d399; text-align:center;">
+        <div id="breathGuideText" style="font-size:1.15rem; font-weight:900; color:#6ee7b7;">🌬️ Nhịp Thở HeartMath 5s Hít Vào – 5s Thở Ra</div>
+        <button class="interactive-btn-lg" style="margin-top:10px;" onclick="toggleHeartMathBreath()" id="btnBreathToggle">▶ Bắt đầu dẫn thiền 5s-5s</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ẨN / HIỆN SLIDE -->
+  <div class="modal-backdrop" id="hideModal" onclick="closeHideModal()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="slide-tag">👁 QUẢN LÝ ẨN / HIỆN TRANG SLIDE</span>
+        <button class="btn-hud-action" onclick="closeHideModal()">✕ Đóng</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button class="btn-hud-action" onclick="showAllSlides()">👁 Hiện tất cả</button>
+        <button class="btn-hud-action" onclick="hideAllExceptCurrent()">🎯 Chỉ giữ trang đang xem</button>
+      </div>
+      <div id="hideListContainer" style="display:flex; flex-direction:column; gap:6px; max-height:55vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // ZERO-TDZ: KHAI BÁO TOÀN BỘ BIẾN TRẠNG THÁI Ở ĐẦU SCRIPT
+    // =========================================================================
+    let currentSlide = 0;
+    let currentMode = "horizontal";
+    let currentWorkspace = "deck";
+    let isWide16x9Stage = false;
+    let hiddenSlides = new Set();
+    let isAutoLecturing = false;
+    let voiceGender = "male";
+    let speechRate = 1.0;
+    let speechSessionId = 0;
+    let currentUtterance = null;
+    let currentCharOffset = 0;
+    let currentFullSpokenText = "";
+    let speechStartedAtMs = 0;
+    let baseOffsetAtStart = 0;
+    let activeTimers = [];
+    let AC = null;
+    let activeHealingOsc = [];
+    let activeHealingKind = "";
+    let breathTimer = null;
+    let breathRunning = false;
+    let toastTimeout = null;
+    let wsConn = null;
+    let clientId = "u_" + Math.random().toString(36).slice(2, 9);
+    let userRole = new URLSearchParams(window.location.search).get("role") === "trainer" ? "trainer" : "student";
+    let activePersona = "thien_su";
+    let councilHistory = [];
+    let studentName = localStorage.getItem("ktcs_v06_student_name") || "Học viên KTCSxAI";
+    let myWheel = { body: 8, mind: 8, wisdom: 8, ai: 7, connection: 9, discipline: 7 };
+    let classRadar = { count: 0, averages: { body: 7.5, mind: 7.5, wisdom: 7.5, ai: 7.5, connection: 7.5, discipline: 7.5 } };
+    let myGemsLog = [];
+    let myCouncilLog = [];
+    let serverHealth = { lan_url: window.location.origin, public_url: "" };
+
+    const HIDE_STORAGE_KEY = "ktcs_v06_hidden_slides";
+    const SLIDES_STORAGE_KEY = "ktcs_v06_slides_data";
+
+    if (window.pdfjsLib) {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    // =========================================================================
+    // 1. DỮ LIỆU 15 TRANG ĐỒNG BỘ HOÀN CHỈNH TỪ PDF "LIÊN TỤC PHÁT TRIỂN"
+    // =========================================================================
+    const DEFAULT_MASTER_SLIDES = [
+      {
+        id: 1,
+        tag: "🏛️ KHÓA HỌC KTCSxAI • THẦY TUẤN TỬ TẾ",
+        title: "01. LIÊN TỤC PHÁT TRIỂN TRONG KỶ NGUYÊN AI",
+        flipCards: [
+          { frontTitle: "SỐNG THEO LỐI MÒN", frontText: "Để tuổi tác 38–60+ và thói quen cũ giới hạn khả năng học hỏi.", backTitle: "HỢP NHẤT THÂN - TÂM - TRÍ", backText: "Đánh thức Người Thầy Vĩ Đại bên trong, ứng dụng AI nhẹ nhàng." },
+          { frontTitle: "SỢ CÔNG NGHỆ MỚI", frontText: "Nghĩ rằng AI chỉ dành cho giới trẻ, người trung niên khó theo kịp.", backTitle: "AI LÀ ĐỘI THỢ GIỎI", backText: "Kinh nghiệm sống của bạn là Kiến Trúc Sư; AI là đội thợ thi công." },
+          { frontTitle: "HỌC MỘT CHIỀU", frontText: "Nghe thụ động rồi quên ngay sau buổi học.", backTitle: "PHÒNG CỘNG HƯỞNG 2 CHIỀU", backText: "Thực hành trực tiếp cùng Hội Đồng AI Bậc Giác Ngộ và cả lớp." },
+          { frontTitle: "TÀI SẢN HỮU HẠN", frontText: "Chỉ tích lũy vật chất bên ngoài dễ phai tàn theo thời gian.", backTitle: "DI SẢN BẤT TỬ", backText: "Trao truyền trí tuệ, lòng tử tế và năng lượng sống rực rỡ." }
+        ],
+        stateOld: "😮‍💨 Học thụ động & ngại đổi mới",
+        bridgeVerb: "TRỞ THÀNH",
+        stateNew: "👑 Kiến trúc sư Thân – Tâm – Trí x AI",
+        image: "",
+        visualTheme: "tree_brain",
+        widgetType: "council_cta",
+        script: "Chào mừng anh chị đến với khóa học Kiến Tạo Cuộc Sống xAI: Liên Tục Phát Triển Trong Kỷ Nguyên AI. Đây là hành trình hợp nhất Thân, Tâm, Trí để đánh thức Người Thầy Vĩ Đại bên trong mỗi chúng ta."
+      },
+      {
+        id: 2,
+        tag: "🌊 CHÂN LÝ CỐT LÕI",
+        title: "02. DÒNG SÔNG HẠNH PHÚC",
+        flipCards: [
+          { frontTitle: "THẤY 'MÌNH ĐÃ ỔN'", frontText: "Thỏa mãn tĩnh lặng là điểm yếu nhất — rêu phong bắt đầu bám.", backTitle: "DÒNG SÔNG CHẢY LIÊN TỤC", backText: "Còn phát triển là còn hạnh phúc, còn thành công mỗi ngày." },
+          { frontTitle: "AO TÙ NƯỚC ĐỌNG", frontText: "Ngừng học hỏi, ngừng vận động khiến tâm trí uể oải.", backTitle: "SUỐI NGUỒN TƯƠI MÁT", backText: "Luôn tò mò học điều mới, làm mới Thân – Tâm – Trí." },
+          { frontTitle: "ĐÍCH ĐẾN CỐ ĐỊNH", frontText: "Nghĩ rằng đạt một cột mốc rồi sẽ được nghỉ ngơi mãi mãi.", backTitle: "HÀNH TRÌNH TỈNH THỨC", backText: "Hạnh phúc nằm ngay trong từng bước tiến bộ nhỏ mỗi ngày." },
+          { frontTitle: "SO SÁNH BÊN NGOÀI", frontText: "Chạy theo tiêu chuẩn người khác rồi kiệt sức.", backTitle: "TỐT HƠN MÌNH HÔM QUA", backText: "Chỉ cần hôm nay bình an và sáng suốt hơn hôm qua một chút." }
+        ],
+        stateOld: "🪵 Ao tù thỏa mãn 'mình đã ổn'",
+        bridgeVerb: "CHUYỂN HÓA THÀNH",
+        stateNew: "🌊 Dòng sông hạnh phúc chảy mãi",
+        image: "",
+        visualTheme: "river_flow",
+        widgetType: "none",
+        script: "Còn phát triển là còn hạnh phúc, còn phát triển là còn thành công. Hạnh phúc không phải một đích đến để dừng lại, mà là dòng sông chảy liên tục. Khi bạn thấy mình đã ổn, đó là lúc rêu phong bắt đầu."
+      },
+      {
+        id: 3,
+        tag: "🔥 TUYÊN NGÔN BẢN THỂ",
+        title: "03. ĐÂY ĐO ĐỜI — ĐỪNG SỐNG NHƯ BẢN SAO",
+        flipCards: [
+          { frontTitle: "SỐNG NHƯ BẢN SAO", frontText: "Chạy theo định kiến đám đông, vui buồn phụ thuộc lời phán xét.", backTitle: "SINH RA LÀ BẢN THỂ", backText: "Dám sống thật với chính mình, tự cầm thước đo giá trị sống." },
+          { frontTitle: "CHẾT NHƯ BẢN NHÁP", frontText: "Trì hoãn ước mơ, chờ đợi ngày hoàn hảo không bao giờ tới.", backTitle: "KIỆT TÁC ĐỘC BẢN", backText: "Không sợ phán xét, mỉm cười bước đi trên con đường tử tế." },
+          { frontTitle: "ĐỔ LỖI HOÀN CẢNH", frontText: "Than phiền thị trường khó khăn hay tuổi tác đã lớn.", backTitle: "CHỦ ĐỘNG KIẾN TẠO", backText: "Thay đổi góc nhìn bên trong, làm chủ vận mệnh của mình." },
+          { frontTitle: "ĐỂ ĐỜI ĐO MÌNH", frontText: "Phó mặc cảm xúc cho ngoại cảnh lên xuống thất thường.", backTitle: "ĐÂY ĐO ĐỜI", backText: "Thước đo nội lực Thân khỏe, Tâm an, Trí sáng và AI đồng hành." }
+        ],
+        stateOld: "😶‍🌫️ Sống như bản sao & bản nháp",
+        bridgeVerb: "ĐÁNH THỨC THÀNH",
+        stateNew: "🔥 Bản thể độc nhất tự tại",
+        image: "",
+        visualTheme: "compass_ruler",
+        widgetType: "none",
+        script: "Sinh ra là Bản Thể, đừng sống như Bản Sao và đừng chết như Bản Nháp. Hãy dám sống thật với chính mình, không sợ phán xét, tự tay cầm thước đo cuộc đời mình."
+      },
+      {
+        id: 4,
+        tag: "📜 MẠCH NGUỒN NGÀN NĂM",
+        title: "04. DNA HIẾU HỌC CỦA DÂN TỘC VIỆT NAM",
+        flipCards: [
+          { frontTitle: "NGẠI TUỔI TÁC CAO", frontText: "Nghĩ rằng qua tuổi 50 đầu óc chậm chạp, không nên học mới.", backTitle: "1070 • VĂN MIẾU QUỐC TỬ GIÁM", backText: "Tinh thần học tập không phân biệt tuổi tác suốt gần một thiên niên kỷ." },
+          { frontTitle: "HỌC ĐỂ KHOE MẼ", frontText: "Chạy theo bằng cấp hình thức mà quên rèn giũa nhân cách.", backTitle: "1370 • THẦY CHU VĂN AN", backText: "Nhân cách vĩ đại của Người Thầy sống thật, giữ trọn đạo lý." },
+          { frontTitle: "SỢ BẮT ĐẦU MUỘN", frontText: "Chần chừ vì thấy mình xuất phát chậm hơn người trẻ.", backTitle: "1945 • BÌNH DÂN HỌC VỤ", backText: "Các cụ tóc bạc phơ vẫn chong đèn tập viết — không bao giờ là quá muộn!" },
+          { frontTitle: "ĐỨT GÃY KẾ THỪA", frontText: "Tách rời truyền thống đạo lý khỏi công nghệ hiện đại.", backTitle: "HIẾU HỌC x KỶ NGUYÊN AI", backText: "Kết hợp cốt cách Việt Nam ngàn năm với trí tuệ nhân tạo." }
+        ],
+        stateOld: "⏳ Tự ti vì bắt đầu muộn",
+        bridgeVerb: "TIẾP NỐI THÀNH",
+        stateNew: "🇻🇳 Mạch nguồn Hiếu Học suốt đời",
+        image: "",
+        visualTheme: "heritage_scroll",
+        widgetType: "none",
+        script: "Từ Văn Miếu năm 1070, thầy Chu Văn An năm 1370, đến phong trào Bình Dân Học Vụ năm 1945 với những mái đầu bạc chong đèn tập viết: học tập suốt đời là DNA của dân tộc Việt Nam. Không bao giờ là quá muộn để bắt đầu."
+      },
+      {
+        id: 5,
+        tag: "🧬 TÍNH KHẢ BIẾN THẦN KINH",
+        title: "05. CÂY KHẢ BIẾN THẦN KINH (TS. LARA BOYD)",
+        flipCards: [
+          { frontTitle: "ĐỊNH KIẾN NÃO ĐÔNG CỨNG", frontText: "Tin nhầm rằng não người trưởng thành ngừng phát triển.", backTitle: "1. HÓA HỌC (TÁN LÁ)", backText: "Thay đổi tức thì khi vừa tiếp nhận kiến thức mới (ghi nhớ ngắn hạn)." },
+          { frontTitle: "HỌC XONG BỎ ĐÓ", frontText: "Không lặp lại khiến tín hiệu hóa học tan biến sau vài ngày.", backTitle: "2. CẤU TRÚC (CÀNH LỚN)", backText: "Kiên trì lặp lại làm nhánh nơ-ron thực sự to lên về mặt vật lý." },
+          { frontTitle: "NGẠI RÈN LUYỆN CHẬM", frontText: "Muốn hiểu ngay trong 1 lần mà thiếu kiên nhẫn thực hành.", backTitle: "3. CHỨC NĂNG (RỄ SÂU)", backText: "Vùng não nhạy bén, biến kỹ năng AI khó thành phản xạ tự nhiên." },
+          { frontTitle: "BỎ MẶC THÓI QUEN", frontText: "Không nhận ra mọi việc ta làm đều đang tái cấu trúc não.", backTitle: "LÀM CHỦ CÂY NÃO BỘ", backText: "Chủ động tưới tắm não bằng vận động, thiền định và học AI." }
+        ],
+        stateOld: "🥀 Tin rằng não trưởng thành ngừng lớn",
+        bridgeVerb: "TÁI TẠO THÀNH",
+        stateNew: "🌳 Cây Thần Kinh vươn cành rễ sâu",
+        image: "",
+        visualTheme: "neuroplasticity_stairs",
+        widgetType: "none",
+        script: "Tiến sĩ Lara Boyd chứng minh não người trưởng thành không hề ngừng phát triển. Qua 3 tầng Hóa học, Cấu trúc vật lý và Chức năng, sự kiên trì lặp lại sẽ biến điều khó thành phản xạ tự nhiên."
+      },
+      {
+        id: 6,
+        tag: "✨ KHOA HỌC HỌC TẬP",
+        title: "06. SỰ KỲ DIỆU CỦA VIỆC 'CHƯA HIỂU'",
+        flipCards: [
+          { frontTitle: "MUỐN HIỂU NGAY TỨC THÌ", frontText: "Chỉ dùng Não Trái tiếp nhận thông tin quen thuộc rồi đóng lại.", backTitle: "VẬT LỘN NHƯNG TÒ MÒ", backText: "Trạng thái 'chưa hiểu' kích hoạt toàn bộ Não Phải làm việc mạnh mẽ." },
+          { frontTitle: "NẢN CHÍ KHI GẶP KHÓ", frontText: "Thấy câu lệnh AI khó là nghĩ mình không có năng khiếu.", backTitle: "DẤU HIỆU NÃO ĐANG NÂNG CẤP", backText: "Chính lúc trăn trở là lúc các khớp nối thần kinh mới đang hình thành!" },
+          { frontTitle: "SỢ HỎI VÌ NGẠI DỐT", frontText: "Giấu dốt, không dám hỏi Hội Đồng AI hay giảng viên.", backTitle: "HỎI TỰ DO CÙNG AI", backText: "AI kiên nhẫn giải thích 100 lần không bao giờ phán xét bạn." },
+          { frontTitle: "ĐƯỜNG NGANG PHẲNG LÌ", frontText: "Làm mãi việc cũ dễ dàng khiến não bộ teo dần.", backTitle: "ĐƯỜNG CONG BỨT PHÁ", backText: "Giữ ngọn lửa tò mò suốt đời giúp trí tuệ trẻ mãi." }
+        ],
+        stateOld: "😣 Sợ cảm giác lúng túng 'chưa hiểu'",
+        bridgeVerb: "BIẾN THÀNH",
+        stateNew: "🌟 Thời điểm vàng nâng cấp não bộ",
+        image: "",
+        visualTheme: "wonder_curve",
+        widgetType: "none",
+        script: "Sự trăn trở khi học AI chính là lúc bộ não bạn đang được nâng cấp mạnh mẽ nhất! Nếu hiểu ngay, bạn chỉ dùng Não Trái rồi đóng lại. Khi chưa hiểu nhưng tò mò, toàn bộ Não Phải được kích hoạt để tái cấu trúc."
+      },
+      {
+        id: 7,
+        tag: "💧 SUỐI NGUỒN TƯƠI TRẺ",
+        title: "07. 700 TẾ BÀO NÃO MỚI MỖI NGÀY (TS. SANDRINE THURET)",
+        flipCards: [
+          { frontTitle: "STRESS & NGỒI YÊN", frontText: "Căng thẳng kéo dài và ít vận động làm suy giảm Hồi hải mã.", backTitle: "1. THÂN: VẬN ĐỘNG ĐỀU", backText: "Chạy bộ, đi bộ nhanh, bơi biển kích hoạt sinh 700 nơ-ron/ngày." },
+          { frontTitle: "LƯỜI HỌC CÁI MỚI", frontText: "Chỉ lặp lại thói quen cũ làm tế bào mới sinh ra rồi chết đi.", backTitle: "2. TRÍ: HỌC ĐIỀU MỚI (AI)", backText: "Học AI mỗi ngày giúp nuôi sống và kết nối 700 tế bào não mới." },
+          { frontTitle: "CÔ ĐƠN TUỔI TRUNG NIÊN", frontText: "Nghiên cứu 85 năm Harvard: Cô đơn bào mòn sức khỏe nhanh nhất.", backTitle: "3. TÂM: TRÂN TRỌNG & KẾT NỐI", backText: "Mối quan hệ tốt đẹp nhất khởi nguồn từ tình yêu thương chính mình." },
+          { frontTitle: "CHỜ TUỔI GIÀ ĐẾN", frontText: "Chấp nhận suy giảm trí nhớ ở tuổi 60–80 như điều tất yếu.", backTitle: "TƯƠI TRẺ ĐẾN TUỔI 80+", backText: "Hồi hải mã vẫn sinh tế bào mới ngay cả ở tuổi 80!" }
+        ],
+        stateOld: "🥀 Căng thẳng & cô đơn bào mòn trí nhớ",
+        bridgeVerb: "KÍCH HOẠT THÀNH",
+        stateNew: "💎 700 nơ-ron mới mỗi ngày (Thân-Tâm-Trí)",
+        image: "",
+        visualTheme: "neurogenesis_triad",
+        widgetType: "neurogenesis_lab",
+        script: "Tiến sĩ Sandrine Thuret phát hiện vùng Hồi hải mã sản sinh 700 tế bào não mới mỗi ngày, ngay cả ở tuổi 80. Ba chìa khóa vàng là: Thân vận động đều đặn, Trí liên tục học điều mới lạ như AI, và Tâm bình an trân trọng chính mình."
+      },
+      {
+        id: 8,
+        tag: "🏃 HỢP NHẤT NÃO BỘ",
+        title: "08. ĐỪNG NHẢY LÒ CÒ BẰNG MỘT CHÂN",
+        flipCards: [
+          { frontTitle: "CHỈ DÙNG NÃO TRÁI", frontText: "Lý trí khô khan, công thức máy móc, nhanh mỏi và thiếu lửa.", backTitle: "CÔNG CỤ AI & LOGIC", backText: "Dùng Não Trái để lập kế hoạch, phân tích số liệu và ra lệnh AI chuẩn." },
+          { frontTitle: "CHỈ DÙNG NÃO PHẢI", frontText: "Chạy theo cảm xúc nhất thời, thiếu hệ thống đo lường bền vững.", backTitle: "CẢM HỨNG & CÂU CHUYỆN", backText: "Dùng Não Phải để tưởng tượng, kể chuyện, thưởng thức âm nhạc." },
+          { frontTitle: "NHẢY LÒ CÒ MỘT CHÂN", frontText: "Rất nhanh kiệt sức, chỉ đi được quãng đường ngắn.", backTitle: "CHẠY MARATHON HAI CHÂN", backText: "Hợp nhất Logic AI + Tâm Hồn Cảm Hứng tạo sức mạnh vô cực." },
+          { frontTitle: "GIỚI HẠN THỂ XÁC", frontText: "Dễ bỏ cuộc khi cơ thể mệt mỏi.", backTitle: "PHÁ VỠ MỌI GIỚI HẠN", backText: "Khi Tâm và Trí hợp nhất, giới hạn thể xác được vượt qua ngoạn mục." }
+        ],
+        stateOld: "🦵 Nhảy lò cò một bán cầu não",
+        bridgeVerb: "HỢP NHẤT THÀNH",
+        stateNew: "🏃 Chạy Marathon bằng cả Hai Chân",
+        image: "",
+        visualTheme: "dual_brain_bridge",
+        widgetType: "none",
+        script: "Đừng nhảy lò cò bằng một chân! Chỉ dùng Não Trái thì khô khan, chỉ dùng Não Phải thì dễ lạc lối. Khi hợp nhất Công cụ AI của Não Trái với Trí tưởng tượng và Cảm xúc của Não Phải, sức mạnh của bạn là vô cực."
+      },
+      {
+        id: 9,
+        tag: "✈️ TÂM Ở ĐÂU - TẦM Ở ĐÓ",
+        title: "09. VƯỢT TẦNG ĐỐI LƯU LÊN TẦNG BÌNH LƯU",
+        flipCards: [
+          { frontTitle: "TẦNG ĐỐI LƯU (0–10KM)", frontText: "Chứa mây mù, giông bão và những rắc rối vụn vặt sát mặt đất.", backTitle: "TẦNG BÌNH LƯU (>11KM)", backText: "Bầu trời quang đãng, mọi mây mù nằm dưới chân, ánh nắng vĩnh cửu." },
+          { frontTitle: "TRANH CÃI Ở TẦNG THẤP", frontText: "Càng vùng vẫy trong cơn giận càng tốn nhiên liệu.", backTitle: "NÂNG ĐỘ CAO TÂM THỨC", backText: "Dùng trí tuệ và tỉnh thức kéo cần lái vượt qua tầng mây cảm xúc." },
+          { frontTitle: "MẤT BÌNH TĨNH", frontText: "Hoảng loạn trước biến động thị trường và công nghệ.", backTitle: "TỰ TẠI LƯỚT ÊM", backText: "Nhìn toàn cảnh cuộc đời sáng rõ, nhẹ nhàng và an nhiên." },
+          { frontTitle: "SỢ GIÓ NGƯỢC", frontText: "Chùn bước khi gặp nghịch cảnh.", backTitle: "MƯỢN GIÓ NGƯỢC CẤT CÁNH", backText: "Máy bay luôn cất cánh ngược gió để vươn lên tầng bình lưu." }
+        ],
+        stateOld: "⛈️ Mắc kẹt trong giông bão Tầng Đối Lưu",
+        bridgeVerb: "NÂNG ĐỘ CAO THÀNH",
+        stateNew: "✈️ Tự tại trên Tầng Bình Lưu (>11km)",
+        image: "",
+        visualTheme: "stratosphere_jet",
+        widgetType: "altitude_sim",
+        script: "Tâm ở đâu, tầm ở đó. Tầng Đối Lưu luôn có mây mù và giông bão vụn vặt. Hãy dùng trí tuệ và sự tỉnh thức để nâng chuyến bay cuộc đời bạn lên Tầng Bình Lưu, nơi bầu trời luôn quang đãng."
+      },
+      {
+        id: 10,
+        tag: "🌌 VƯỢT GIỚI HẠN THỂ XÁC",
+        title: "10. Ở TUỔI 50, BẠN MỚI ĐANG Ở VẠCH XUẤT PHÁT!",
+        flipCards: [
+          { frontTitle: "NGHĨ TUỔI 50 ĐÃ MUỘN", frontText: "Tự đóng khung mình vào vai trò nghỉ hưu tinh thần.", backTitle: "CHÒM SAO HOKUSAI", backText: "'Tuổi 73 tôi mới hiểu chút ít... Hokusai rực rỡ nhất ở tuổi 89!'" },
+          { frontTitle: "TỰ TI KHIẾM KHUYẾT", frontText: "Soi vào điểm yếu cơ thể hoặc ngoại ngữ để từ bỏ.", backTitle: "CHÒM SAO BEETHOVEN", backText: "Điếc đặc hoàn toàn vẫn viết Giao Hưởng Số 9 bằng rung động Não Phải." },
+          { frontTitle: "NGHE BẰNG TAI VẬT LÝ", frontText: "Phụ thuộc hoàn toàn vào điều kiện thuận lợi bên ngoài.", backTitle: "NGHE BẰNG TÂM HỒN", backText: "Nội lực bên trong mạnh hơn mọi rào cản vật lý." },
+          { frontTitle: "DỪNG CHÂN GIỮA ĐƯỜNG", frontText: "Hài lòng với vài thành tựu quá khứ.", backTitle: "VẠCH XUẤT PHÁT TUỔI 50", backText: "Với trí tuệ chín muồi + AI, tuổi 40–60 là thời kỳ rực rỡ nhất!" }
+        ],
+        stateOld: "🕰️ Tự giới hạn bởi con số tuổi tác",
+        bridgeVerb: "BỨT PHÁ THÀNH",
+        stateNew: "🌟 Vạch xuất phát rực rỡ tuổi 50+",
+        image: "",
+        visualTheme: "constellation_giants",
+        widgetType: "none",
+        script: "Danh họa Hokusai rực rỡ nhất ở tuổi 89. Nhạc sĩ Beethoven điếc đặc vẫn viết nên Bản Giao Hưởng Số 9 bằng rung động tâm hồn của Não Phải. Ở tuổi 50, bạn mới chỉ đang ở vạch xuất phát!"
+      },
+      {
+        id: 11,
+        tag: "💧 PHÉP MÀU GIÁO DỤC",
+        title: "11. PHÉP MÀU CỦA NGƯỜI THẦY VĨ ĐẠI (1887)",
+        flipCards: [
+          { frontTitle: "CHỈ GIẢI THÍCH KỸ NĂNG", frontText: "Truyền đạt chữ nghĩa khô cứng mà không chạm tới trái tim.", backTitle: "ANNE SULLIVAN & HELEN KELLER", backText: "Dòng nước mát và chữ W-A-T-E-R đánh thức linh hồn cô bé mù điếc." },
+          { frontTitle: "BÓNG TỐI CÔ LẬP", frontText: "Học viên cảm thấy lạc lõng giữa biển thông tin công nghệ.", backTitle: "CHẠM DÂY THẦN KINH CẢM XÚC", backText: "Truyền ánh sáng niềm tin giúp người học bước ra ánh sáng." },
+          { frontTitle: "DẠY THEO KHUÔN MẪU", frontText: "Bắt mọi người học giống hệt nhau một cách máy móc.", backTitle: "LẤY NGƯỜI HỌC LÀM TRUNG TÂM", backText: "Mỗi người học tự kiến tạo phong cách và hướng đi riêng với AI." },
+          { frontTitle: "GIỮ KIẾN THỨC CHO RIÊNG MÌNH", frontText: "Sợ người khác giỏi hơn mình.", backTitle: "TRAO TRUYỀN ÁNH SÁNG", backText: "Thắp sáng ngọn nến của bạn cho ngàn ngọn nến khác cùng rực rỡ." }
+        ],
+        stateOld: "🌑 Dạy kỹ năng khô khan một chiều",
+        bridgeVerb: "CHẠM TỚI THÀNH",
+        stateNew: "💡 Truyền ánh sáng linh hồn cho học trò",
+        image: "",
+        visualTheme: "water_miracle",
+        widgetType: "none",
+        script: "Năm 1887, cô giáo Anne Sullivan đặt tay cô bé mù lòa câm điếc Helen Keller dưới dòng nước mát. Sức mạnh của người thầy vĩ đại không nằm ở việc giải thích kỹ năng, mà ở việc chạm đúng dây thần kinh cảm xúc."
+      },
+      {
+        id: 12,
+        tag: "🏔️ THÁP 4 CẤP ĐỘ",
+        title: "12. 4 CẤP ĐỘ CỦA NGƯỜI THẦY",
+        flipCards: [
+          { frontTitle: "CẤP 1: BÌNH THƯỜNG", frontText: "Chỉ trao kiến thức, đọc chép thông tin (Thuần Não Trái).", backTitle: "CẤP 2: GIỎI", backText: "Biết giải thích cặn kẽ, có cấu trúc rõ ràng (Vẫn thiên Não Trái)." },
+          { frontTitle: "CẤP 3: XUẤT SẮC", frontText: "Biết minh họa trực quan bằng hình ảnh, sơ đồ (Thiên Não Phải).", backTitle: "CẤP 4: VĨ ĐẠI", backText: "Biết TRUYỀN CẢM HỨNG — hợp nhất hoàn hảo cả Não Trái & Não Phải." },
+          { frontTitle: "TÌM THẦY BÊN NGOÀI", frontText: "Phụ thuộc mãi vào người khác nhắc nhở mới chịu làm.", backTitle: "NGƯỜI THẦY NỘI TẠI", backText: "Sứ mệnh của bạn: Trở thành Người Thầy Vĩ Đại trong ngôi đền Thân-Tâm-Trí." },
+          { frontTitle: "BÀI GIẢNG TĨNH LẶNG", frontText: "Slide chỉ có chữ và ảnh đứng yên.", backTitle: "HỆ SINH THÁI TƯƠNG TÁC 4D x AI", backText: "Mỗi học viên vừa học, vừa đối thoại với Hội Đồng AI và cả lớp." }
+        ],
+        stateOld: "📖 Dừng ở mức trao kiến thức",
+        bridgeVerb: "THĂNG HOA THÀNH",
+        stateNew: "👑 Người Thầy Vĩ Đại Truyền Cảm Hứng",
+        image: "",
+        visualTheme: "logical_pyramid_svg",
+        widgetType: "none",
+        script: "Người thầy bình thường chỉ trao kiến thức. Người thầy giỏi biết giải thích. Người thầy xuất sắc biết minh họa. Còn người thầy vĩ đại biết truyền cảm hứng — và đó chính là sứ mệnh bên trong ngôi đền Thân Tâm Trí của bạn."
+      },
+      {
+        id: 13,
+        tag: "⚖️ TRẮC NGHIỆM CUỘC ĐỜI",
+        title: "13. PHẾ SẢN VẬT CHẤT HAY DI SẢN TINH THẦN?",
+        flipCards: [
+          { frontTitle: "ĐỀN PARTHENON (2.400 NĂM)", frontText: "Lâu đài nguy nga tráng lệ nhất rồi cũng hóa thành phế tích đổ nát.", backTitle: "TƯ TƯỞNG SOCRATES", backText: "Trí tuệ gieo vào tâm trí học trò sống mãi qua hàng thiên niên kỷ." },
+          { frontTitle: "CHẠY THEO HỮU HẠN", frontText: "Dành cả đời tích lũy những thứ thuộc về thế giới vật lý dễ tan rã.", backTitle: "ÔNG LÃO GIEO HẠT SỒI (35 NĂM)", backText: "Elzéard Bouffier âm thầm gieo hạt biến cả đồi trọc thành rừng thiêng." },
+          { frontTitle: "ĐỢI KẾT QUẢ NGAY", frontText: "Thiếu kiên nhẫn khi chưa thấy thành quả tức thì.", backTitle: "KIÊN TRÌ GIEO HẠT TỬ TẾ", backText: "Mỗi ngày gieo 1 hạt giống biết ơn và tri thức cho cộng đồng." },
+          { frontTitle: "SỐNG CHO RIÊNG MÌNH", frontText: "Khép kín giá trị trong phạm vi cá nhân.", backTitle: "CHẢY VÀO CUỘC ĐỜI NGƯỜI KHÁC", backText: "Khi bạn tử tế và trí tuệ, bạn đang sống bất tử xuyên thời gian." }
+        ],
+        stateOld: "🏛️ Xây lâu đài vật chất (Phế sản)",
+        bridgeVerb: "CHUYỂN HƯỚNG THÀNH",
+        stateNew: "🌳 Gieo hạt sồi trí tuệ (Di sản)",
+        image: "",
+        visualTheme: "heritage_oak",
+        widgetType: "none",
+        script: "Đền Parthenon nguy nga sau 2.400 năm cũng thành phế tích, nhưng tư tưởng của Socrates và 35 năm âm thầm gieo hạt sồi của ông lão chăn cừu đã biến đồi trọc thành rừng thiêng. Bạn đang xây phế sản hay gieo di sản?"
+      },
+      {
+        id: 14,
+        tag: "🪷 THUẬT GIẢ KIM & TƯỢNG PHẬT VÀNG",
+        title: "14. GÕ BỎ LỚP BÙN ĐỊNH KIẾN — TRẢ LẠI ÁNH VÀNG",
+        flipCards: [
+          { frontTitle: "NHÀ GIẢ KIM (PAULO COELHO)", frontText: "Tìm kho báu ở phương xa mà quên nhìn vào trải nghiệm nội tâm.", backTitle: "HÀNH TRANG DUY NHẤT", backText: "Trải nghiệm và sự trưởng thành tâm thức là thứ duy nhất ta mang theo." },
+          { frontTitle: "LỚP BÙN ĐỊNH KIẾN", frontText: "Tưởng mình kém cỏi, già rồi, không làm được công nghệ.", backTitle: "TƯỢNG PHẬT VÀNG (1955)", backText: "Học tập không phải đắp thêm gì vào, mà là gõ bỏ lớp bùn bên ngoài." },
+          { frontTitle: "SỢ THỬ THÁCH LỚN", frontText: "Oán trách khi gặp biến cố hay nghịch cảnh.", backTitle: "MẬT MÃ TỪ VŨ TRỤ", backText: "Vũ trụ chỉ giao thử thách lớn khi bạn ĐỦ NĂNG LỰC vượt qua nó!" },
+          { frontTitle: "CHỜ NGƯỜI KHÁC KHEN", frontText: "Cần sự công nhận bên ngoài mới thấy tự tin.", backTitle: "ÁNH VÀNG BẢN THỂ BÊN TRONG", backText: "Tượng Phật vàng ròng luôn ở sẵn bên trong bạn từ thuở ban sơ." }
+        ],
+        stateOld: "🪨 Che phủ bởi lớp bùn định kiến",
+        bridgeVerb: "GÕ BỎ ĐỂ LỘ",
+        stateNew: "✨ Ánh vàng bản thể rực rỡ bên trong",
+        image: "",
+        visualTheme: "golden_buddha",
+        widgetType: "council_cta",
+        script: "Học tập không phải là đắp thêm gì vào, mà là gõ bỏ lớp bùn định kiến để trả lại ánh vàng bản thể bên trong bạn, giống như Tượng Phật Vàng năm 1955. Vũ trụ chỉ giao thử thách lớn khi bạn đủ năng lực vượt qua nó."
+      },
+      {
+        id: 15,
+        tag: "🌅 LỜI CAM KẾT DI SẢN BẤT TỬ",
+        title: "15. CỘNG ĐỒNG 17.000+ LTPT • TỰ TAY VẼ KIỆT TÁC",
+        flipCards: [
+          { frontTitle: "ĐI MỘT MÌNH DỄ NẢN", frontText: "Tự học rời rạc thiếu môi trường đồng đội nâng đỡ.", backTitle: "CỘNG ĐỒNG 17.000+ LTPT", backText: "Không ngại khó, không ngại khổ — Liên tục phát triển Thân-Tâm-Trí x AI." },
+          { frontTitle: "NGHE XONG ĐỂ ĐÓ", frontText: "Hết buổi học lại quay về thói quen cũ.", backTitle: "BÁNH XE & CHIẾC LỌ BIẾT ƠN", backText: "Chấm điểm Bánh xe cuộc đời và thả Ngọc Biết Ơn ngay trong Phòng Cộng Hưởng." },
+          { frontTitle: "MẤT DẤU HÀNH TRÌNH", frontText: "Không lưu lại những bài học và lời khuyên tâm đắc.", backTitle: "XUẤT SỔ TAY HÀNH TRÌNH", backText: "Bấm 1 nút tải trọn bộ ghi chú, lời khuyên Bậc Giác Ngộ & Chữ ký tay." },
+          { frontTitle: "CUỘC ĐỜI BỊ ĐỘNG", frontText: "Để hoàn cảnh vẽ hộ bức tranh đời mình.", backTitle: "TỰ TAY VẼ KIỆT TÁC", backText: "Khi sống rực rỡ, tử tế và trí tuệ, bạn đang sống bất tử xuyên thời gian!" }
+        ],
+        stateOld: "⏳ Đứng ngoài quan sát một mình",
+        bridgeVerb: "KHỞI CÔNG THÀNH",
+        stateNew: "🏆 Bất tử xuyên không gian & thời gian",
+        image: "",
+        visualTheme: "master_architecture",
+        widgetType: "journey_cta",
+        script: "Cùng cộng đồng hơn mười bảy nghìn thành viên Liên Tục Phát Triển: Không ngại khó, không ngại khổ. Khi bạn sống rực rỡ, tử tế và trí tuệ, bạn đang chảy vào cuộc đời của những người xung quanh. Cuộc đời là một kiệt tác, hãy tự tay vẽ nó!"
+      }
+    ];
+
+    let SLIDES_DATA = JSON.parse(JSON.stringify(DEFAULT_MASTER_SLIDES));
+
+    // =========================================================================
+    // 2. HỘI ĐỒNG AI CÁC BẬC GIÁC NGỘ + OFFLINE KNOWLEDGE ENGINE (100% CHẠY ĐỘC LẬP)
+    // =========================================================================
+    const PERSONA_META = {
+      thien_su: { avatar: "🪷", name: "Thiền Sư Tỉnh Thức", sub: "Chánh niệm • Hơi thở & Lòng biết ơn" },
+      giac_ngo: { avatar: "☸️", name: "Bậc Giác Ngộ Cổ Xưa", sub: "Vô thường • Nhân quả & Tượng Phật Vàng" },
+      hien_triet: { avatar: "💡", name: "Hiền Triết Khoa Học", sub: "Neuroplasticity • Câu hỏi khai vấn" },
+      kien_truc_su: { avatar: "🤖", name: "Kiến Trúc Sư AI T8T", sub: "Lệnh Vàng 4 Bước • Thực chiến 38–60+" },
+      hoi_dong: { avatar: "🔮", name: "Hội Đồng 3 Vị Đối Thoại", sub: "Tâm thức • Tư duy • Công cụ AI" }
+    };
+
+    const ORACLE_CARDS = [
+      "🪷 Quẻ Tỉnh Thức #01: 'Khi thấy mình đã ổn, đó là lúc rêu phong bắt đầu.' Hôm nay hãy thử 1 điều nhỏ bạn chưa từng làm!",
+      "☸️ Quẻ Tượng Phật Vàng #14: Bạn không thiếu điều gì cả — chỉ cần gõ nhẹ lớp bùn lo âu để ánh vàng bên trong tỏa sáng.",
+      "💡 Quẻ 700 Nơ-ron #07: Hồi hải mã vẫn sinh 700 tế bào não mới hôm nay. Hãy đi bộ 20 phút và học 1 câu lệnh AI mới!",
+      "🤖 Quẻ Lệnh Vàng #11: Đừng làm việc vặt thay máy. Hãy giao cho AI theo công thức: Vai trò + Việc + Bối cảnh + Định dạng.",
+      "🌊 Quẻ Tầng Bình Lưu #09: Cơn giông nằm ở tầng đối lưu. Hãy hít vào 5 giây, thở ra 5 giây để nâng chuyến bay lên 11.000m!"
+    ];
+
+    function offlineKnowledgeReply(persona, q) {
+      const ql = (q || "").toLowerCase();
+      if (/50|tuổi|già|tụt hậu|chậm|khó/i.test(ql)) {
+        if (persona === "thien_su") {
+          return "🪷 **Thiền Sư Tỉnh Thức:** Thương lắm nỗi lo của bạn. Hãy đặt tay lên ngực, hít vào 5 giây, thở ra 5 giây. Tuổi 50 không phải lúc tụt hậu, mà là mùa thu chín muồi của sự điềm tĩnh. AI chỉ là công cụ gõ cửa, còn trái tim bình an và kinh nghiệm sống của bạn mới là báu vật không máy móc nào thay thế được.";
+        }
+        if (persona === "kien_truc_su") {
+          return "🤖 **Kiến Trúc Sư AI T8T:** Ở tuổi 40–60+, anh chị có lợi thế tuyệt đối là **kinh nghiệm thực tế**! Đừng học code, hãy học cách giao việc cho AI bằng **Lệnh Vàng 4 Bước**:\n1. **Vai trò:** Bạn là trợ lý tận tâm.\n2. **Việc cần làm:** Tóm tắt/viết giúp tôi...\n3. **Bối cảnh:** Dành cho người 50 tuổi dễ hiểu.\n4. **Định dạng:** Gạch đầu dòng ngắn gọn.\nHãy thử ngay 15 phút hôm nay!";
+        }
+        if (persona === "hien_triet") {
+          return "💡 **Hiền Triết Khoa Học:** Danh họa Hokusai rực rỡ nhất ở tuổi 89! Và TS. Sandrine Thuret chứng minh tuổi 50–80 não vẫn sinh **700 nơ-ron mới mỗi ngày**. Sự lúng túng 'chưa hiểu' chính là lúc Não Phải đang nâng cấp mạnh nhất.\n\n❓ **2 câu hỏi cho bạn:**\n1. Việc lặp đi lặp lại nào đang lấy mất 30 phút mỗi ngày mà bạn có thể nhờ AI làm giúp?\n2. Nếu không sợ sai, bạn muốn học điều mới nào ngay tuần này?";
+        }
+        return "🔮 **Hội Đồng 3 Vị:**\n- 🪷 **Thiền Sư:** Thở nhẹ 5s-5s, buông bỏ nỗi sợ so sánh với người trẻ.\n- 💡 **Hiền Triết:** Tuổi 50 mới ở vạch xuất phát; não vẫn sinh 700 nơ-ron/ngày!\n- 🤖 **Kiến Trúc Sư T8T:** Áp dụng ngay Lệnh Vàng 4 Bước để AI gánh việc vặt giúp bạn.";
+      }
+      if (/bình an|khó khăn|kinh doanh|áp lực|stress|buồn/i.test(ql)) {
+        return "🪷 **Lời Khai Thị Bình An:** Mọi cơn bão chỉ diễn ra ở **Tầng Đối Lưu** (0–10km). Khi bạn dừng lại 5 nhịp thở sâu (5s hít vào – 5s thở ra), bạn đang kéo cần lái vượt lên **Tầng Bình Lưu (>11km)**. Nhớ lời *Tượng Phật Vàng 1955*: thử thách chỉ là lớp bùn tạm thời để mài sáng bản thể bên trong bạn. Hãy biết ơn một điều nhỏ nhất ngay lúc này!";
+      }
+      if (/lệnh vàng|prompt|câu lệnh|ai/i.test(ql)) {
+        return "🤖 **Công Thức Lệnh Vàng 4 Bước (KTCSxAI):**\n`[Vai trò]` + `[Việc cần làm]` + `[Bối cảnh của bạn]` + `[Định dạng đầu ra]`.\n\n**Ví dụ copy dùng ngay:**\n*\"Bạn là chuyên gia truyền thông tử tế. Hãy viết giúp tôi 1 bài chia sẻ ngắn 150 chữ về lòng biết ơn cho cộng đồng trung niên 45–60 tuổi, giọng ấm áp, chia 3 ý rõ ràng.\"*";
+      }
+      if (/700|não|nơ-ron|neuro/i.test(ql)) {
+        return "🧠 **Khoa Học Não Bộ (TS. Sandrine Thuret & TS. Lara Boyd):**\nMỗi ngày vùng Hồi hải mã sinh ra **700 tế bào não mới**. Để giữ chúng sống khỏe:\n1. **Thân:** Đi bộ nhanh / chạy bộ / bơi 20–30 phút.\n2. **Tâm:** Giữ kết nối ấm áp với gia đình & đồng đội (Nghiên cứu 85 năm Harvard).\n3. **Trí:** Học điều mới lạ như AI để chuyển từ thay đổi *Hóa học* sang *Cấu trúc* và *Chức năng*!";
+      }
+      if (persona === "hoi_dong") {
+        return "🔮 **Hội Đồng Đối Thoại Đa Chiều:**\n- 🪷 **Thiền Sư (Tâm thức):** Hãy quay về hơi thở hiện tại, mỉm cười với chính mình vì đã dành thời gian học tập hôm nay.\n- 💡 **Hiền Triết (Tư duy):** Câu hỏi hay nhất không phải 'Tôi có giỏi không?' mà là 'Hôm nay tôi tiến bộ hơn hôm qua 1% ở điểm nào?'\n- 🤖 **Kiến Trúc Sư AI (Công cụ):** Hãy mở ngay một việc bạn hay làm thủ công và thử viết 1 Lệnh Vàng 4 Bước nhờ AI hỗ trợ!";
+      }
+      if (persona === "giac_ngo") {
+        return "☸️ **Bậc Giác Ngộ Cổ Xưa:** Như dòng sông không ngừng chảy, vạn vật luôn vận động trong quy luật Vô thường. Người biết 'Đủ' trong tâm nhưng không ngừng 'Học' trong trí sẽ luôn tự tại. Đừng tìm kho báu ở đâu xa — *Tượng Phật Vàng* nằm ngay trong ngôi đền Thân - Tâm - Trí của chính bạn.";
+      }
+      return "🪷 **Lời Nhắn Từ Hội Đồng Giác Ngộ:** Cảm ơn bạn đã chia sẻ chân thành! Hãy nhớ tuyên ngôn *'Đây đo đời, đừng sống như bản sao'* và 3 trụ cột **Thân vận động – Tâm bình an – Trí học AI mỗi ngày**. Nếu muốn hỏi sâu hơn, bạn có thể bấm micro 🎙️ kể rõ câu chuyện thực tế của mình nhé!";
+    }
+
+    // =========================================================================
+    // 3. ĐỒ HỌA SVG 4D ĐỘNG CHO 15 TRANG (NHẸ, SẮC NÉT, CHẠY OFFLINE 100%)
+    // =========================================================================
+    function buildAnimatedVisual4D(slide, idx) {
+      const theme = slide.visualTheme || "auto";
+      const h = (idx * 34 + 195) % 360;
+      if (theme === "tree_brain" || idx === 0) {
+        return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+          <defs><radialGradient id="g0" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#f5c451" stop-opacity="0.34"/><stop offset="100%" stop-color="#040711" stop-opacity="0"/></radialGradient></defs>
+          <rect width="960" height="540" fill="url(#g0)"/>
+          <circle cx="480" cy="255" r="190" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10 12" class="anim-spin" style="transform-origin:480px 255px;"/>
+          <circle cx="480" cy="255" r="140" fill="none" stroke="#f5c451" stroke-width="2.5" class="anim-pulse"/>
+          <g class="anim-float">
+            <rect x="210" y="70" width="540" height="68" rx="16" fill="rgba(15,29,60,0.9)" stroke="#f5c451" stroke-width="2.5"/>
+            <text x="480" y="100" text-anchor="middle" fill="#ffe9ad" font-size="22" font-weight="900">KHÓA HỌC KTCSxAI: LIÊN TỤC PHÁT TRIỂN</text>
+            <text x="480" y="125" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Đánh Thức Người Thầy Vĩ Đại &amp; Kiến Tạo Di Sản Bất Tử</text>
+            <circle cx="480" cy="270" r="82" fill="#081530" stroke="#ffe9ad" stroke-width="4"/>
+            <text x="480" y="262" text-anchor="middle" fill="#ffe9ad" font-size="20" font-weight="900">THÂN • TÂM • TRÍ</text>
+            <text x="480" y="288" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="800">HỢP NHẤT x AI</text>
+          </g>
+          <rect x="260" y="420" width="440" height="44" rx="22" fill="rgba(207,32,48,0.28)" stroke="#fb7185" stroke-width="2"/>
+          <text x="480" y="448" text-anchor="middle" fill="#fff" font-size="16" font-weight="800">Giảng viên: Tuấn Tử Tế • Cộng đồng 17.000+ LTPT</text>
+        </svg>`;
+      }
+      if (theme === "stratosphere_jet") {
+        return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="790" cy="95" r="56" fill="#facc15" class="anim-pulse"/>
+          <text x="70" y="80" fill="#fde047" font-size="22" font-weight="900">🌤️ TẦNG BÌNH LƯU (&gt;11.000m) — TĨNH LẶNG</text>
+          <line x1="40" y1="265" x2="920" y2="265" stroke="#38bdf8" stroke-width="3" class="anim-dash"/>
+          <g class="anim-float">
+            <path d="M220,190 L640,115 L612,152 L685,168 L600,182 L568,215 L528,176 Z" fill="#f5c451" stroke="#fff" stroke-width="2.5"/>
+          </g>
+          <ellipse cx="260" cy="390" rx="150" ry="44" fill="#334155"/><ellipse cx="520" cy="405" rx="170" ry="48" fill="#1e293b"/>
+          <text x="480" y="495" text-anchor="middle" fill="#fda4af" font-size="20" font-weight="900">⛈️ TẦNG ĐỐI LƯU — MÂY MÙ &amp; VỤN VẶT</text>
+        </svg>`;
+      }
+      if (theme === "neuroplasticity_stairs") {
+        return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+          <text x="480" y="48" text-anchor="middle" fill="#ffe9ad" font-size="23" font-weight="900">CÂY KHẢ BIẾN THẦN KINH (TS. LARA BOYD)</text>
+          <circle cx="195" cy="275" r="95" fill="#064e3b" stroke="#34d399" stroke-width="3.5" class="anim-pulse"/>
+          <text x="195" y="272" text-anchor="middle" fill="#fff" font-size="18" font-weight="900">NÃO BỘ</text>
+          <text x="195" y="296" text-anchor="middle" fill="#6ee7b7" font-size="14">KHÔNG NGỪNG LỚN</text>
+          <g class="anim-float">
+            <rect x="345" y="340" width="540" height="78" rx="14" fill="rgba(245,196,81,0.18)" stroke="#f5c451" stroke-width="2.5"/>
+            <text x="370" y="384" fill="#ffe9ad" font-size="18" font-weight="900">1. HÓA HỌC (Tán lá) — Ghi nhớ tức thì</text>
+            <rect x="405" y="232" width="480" height="78" rx="14" fill="rgba(249,115,22,0.22)" stroke="#fb923c" stroke-width="2.5"/>
+            <text x="430" y="276" fill="#fed7aa" font-size="18" font-weight="900">2. CẤU TRÚC (Cành lớn) — Lặp lại tạo nhánh mới</text>
+            <rect x="465" y="122" width="420" height="82" rx="14" fill="rgba(16,185,129,0.26)" stroke="#34d399" stroke-width="3"/>
+            <text x="490" y="168" fill="#6ee7b7" font-size="18" font-weight="900">3. CHỨC NĂNG (Rễ sâu) — Phản xạ tự nhiên!</text>
+          </g>
+        </svg>`;
+      }
+      return `<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="rg_${idx}" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="hsl(${h},85%,55%)" stop-opacity="0.34"/><stop offset="100%" stop-color="#040711" stop-opacity="0"/></radialGradient></defs>
+        <rect width="960" height="540" fill="url(#rg_${idx})"/>
+        <g class="anim-spin" style="transform-origin:480px 260px;">
+          <circle cx="480" cy="260" r="195" fill="none" stroke="#f5c451" stroke-width="2.5" stroke-dasharray="14 10" opacity="0.72"/>
+          <rect x="340" y="120" width="280" height="280" rx="28" fill="none" stroke="#38bdf8" stroke-width="2" opacity="0.58"/>
+        </g>
+        <circle cx="480" cy="260" r="128" fill="#081530" stroke="#ffe9ad" stroke-width="4" class="anim-pulse"/>
+        <text x="480" y="248" text-anchor="middle" fill="#ffe9ad" font-size="19" font-weight="900">${(slide.title || "").slice(0, 34)}</text>
+        <text x="480" y="280" text-anchor="middle" fill="#34d399" font-size="14" font-weight="800">${(slide.stateNew || "KTCSxAI V06").replace(/^[^\wÀ-ỹ]+/, "").slice(0, 36)}</text>
+      </svg>`;
+    }
+
+    function buildSlideWidgetHtml(slide, idx) {
+      const wType = slide.widgetType || "none";
+      if (wType === "altitude_sim") {
+        return `<div class="widget-box-4d">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <strong style="color:#ffe9ad; font-size:0.84rem;">✈️ Độ cao Tâm thức: <span id="altMeterVal_${idx}">11.500m (Tầng Bình Lưu)</span></strong>
+            <span id="altStatusBox_${idx}" style="font-size:0.78rem; color:#34d399; font-weight:800;">🌤️ Bầu trời quang đãng</span>
+          </div>
+          <input type="range" min="1000" max="12000" step="500" value="11500" style="width:100%; accent-color:#38bdf8;" oninput="setAltitudeSim(${idx}, this.value)" />
+        </div>`;
+      }
+      if (wType === "neurogenesis_lab") {
+        return `<div class="widget-box-4d" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+          <div style="display:flex; flex-wrap:wrap; gap:4px;">
+            <button class="pill-btn active" onclick="toggleNeuroBoost(this, ${idx})">🏃 Vận động</button>
+            <button class="pill-btn active" onclick="toggleNeuroBoost(this, ${idx})">🤖 Học AI</button>
+            <button class="pill-btn active" onclick="toggleNeuroBoost(this, ${idx})">❤️ Kết nối</button>
+            <button class="pill-btn active" onclick="toggleNeuroBoost(this, ${idx})">🧘 Tâm an</button>
+          </div>
+          <span id="neuroScoreText_${idx}" style="font-size:0.8rem; color:#34d399; font-weight:800;">⚡ 700 nơ-ron/ngày: 100%</span>
+        </div>`;
+      }
+      if (wType === "council_cta") {
+        return `<div class="widget-box-4d" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.82rem; color:#ffe9ad; font-weight:700;">🔮 Thực hành hỏi đáp cùng 5 Hóa Thân Giác Ngộ</span>
+          <button class="interactive-btn-lg" style="padding:5px 12px; font-size:0.78rem;" onclick="openCouncilPersona('hoi_dong')">Mở Hội Đồng AI ➤</button>
+        </div>`;
+      }
+      if (wType === "journey_cta") {
+        return `<div class="widget-box-4d" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <button class="interactive-btn-lg" style="padding:5px 12px; font-size:0.78rem;" onclick="switchWorkspace('livehub')">🌟 Vào Phòng Cộng Hưởng</button>
+          <button class="interactive-btn-lg" style="padding:5px 12px; font-size:0.78rem; background:linear-gradient(135deg,#10b981,#059669); color:#fff;" onclick="exportMyJourney()">📥 Xuất Hành Trình</button>
+        </div>`;
+      }
+      return "";
+    }
+
+    // =========================================================================
+    // 4. RENDER SLIDES & ĐIỀU HƯỚNG (ZERO-TDZ)
+    // =========================================================================
+    function renderAllSlides() {
+      const track = document.getElementById("slidesTrack");
+      const jumpSelect = document.getElementById("slideJumpSelect");
+      const dotsContainer = document.getElementById("dotsContainer");
+      const totalBadge = document.getElementById("totalSlidesBadge");
+      if (!track || !jumpSelect || !dotsContainer) return;
+
+      totalBadge.textContent = String(SLIDES_DATA.length);
+      track.innerHTML = "";
+      jumpSelect.innerHTML = "";
+      dotsContainer.innerHTML = "";
+
+      SLIDES_DATA.forEach((slide, idx) => {
+        const isHidden = hiddenSlides.has(idx);
+        const sec = document.createElement("section");
+        sec.className = "slide" + (idx === currentSlide ? " active-slide" : "") + (isHidden ? " is-hidden" : "");
+
+        const hasImg = Boolean(slide.image && slide.image.trim().length > 0);
+        const visualHtml = hasImg
+          ? `<img class="bg-photo" src="${slide.image}" alt="${slide.title}" />`
+          : `<div class="visual-svg-stage">${buildAnimatedVisual4D(slide, idx)}</div>`;
+
+        const cardsHtml = (slide.flipCards || []).slice(0, 4).map((c, cIdx) => `
+          <div class="flip-card-3d" id="flipCard_${idx}_${cIdx}" onclick="onFlipCardClick(this)">
+            <div class="flip-card-inner">
+              <div class="flip-face flip-front">
+                <div class="flip-badge"><span>⚡ TƯƠNG PHẢN ${cIdx + 1}</span><span>⇄</span></div>
+                <div class="flip-title">${c.frontTitle}</div>
+                <div class="flip-desc">${c.frontText}</div>
+              </div>
+              <div class="flip-face flip-back">
+                <div class="flip-badge"><span>🌟 CHUYỂN HÓA ${cIdx + 1}</span><span>✓</span></div>
+                <div class="flip-title">${c.backTitle}</div>
+                <div class="flip-desc">${c.backText}</div>
+              </div>
+            </div>
+          </div>
+        `).join("");
+
+        sec.innerHTML = `
+          <div class="slide-inner">
+            <div class="slide-header">
+              <div class="slide-title-wrap">
+                <span class="slide-num-pill">TRANG ${String(idx + 1).padStart(2, "0")} / ${String(SLIDES_DATA.length).padStart(2, "0")}</span>
+                <h1 class="slide-title">${slide.title}</h1>
+              </div>
+              <div class="slide-header-actions">
+                <label class="header-hide-label">
+                  <input type="checkbox" ${!isHidden ? "checked" : ""} onchange="toggleShowSlide(${idx}, this.checked)" />
+                  ✓ Hiện
+                </label>
+                <button class="btn-slide-voice" onclick="speakSingleSlide(${idx})">🔊 Đọc Trang</button>
+              </div>
+            </div>
+            <div class="senior-stage">
+              <div class="senior-panel visual-panel-16x9">
+                <div class="giant-art-frame">
+                  ${visualHtml}
+                  <div class="photo-tools">
+                    <label>🖼 Đổi Ảnh 16:9<input type="file" accept="image/*" style="display:none;" onchange="uploadSlideCustomPhoto(event, ${idx})" /></label>
+                    <button onclick="resetSlideDefaultArt(${idx})">↺ Đồ Họa 4D</button>
+                  </div>
+                </div>
+                <div class="transform-row-large" style="width:100%;" onclick="flipAllCardsForSlide(${idx})">
+                  <span class="state-old-lg">${slide.stateOld}</span>
+                  <span class="verb-bridge-lg">${slide.bridgeVerb}</span>
+                  <span class="state-new-lg">${slide.stateNew}</span>
+                </div>
+              </div>
+              <div class="senior-panel">
+                <div class="right-panel-header">
+                  <span class="slide-tag">${slide.tag}</span>
+                  <button class="btn-flip-all" onclick="flipAllCardsForSlide(${idx})">🔄 Lật 4 Thẻ</button>
+                </div>
+                <div class="flip-cards-grid" id="flipGrid_${idx}">${cardsHtml}</div>
+                ${buildSlideWidgetHtml(slide, idx)}
+              </div>
+            </div>
+          </div>
+        `;
+        track.appendChild(sec);
+
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = (isHidden ? "🙈 [ẨN] " : "") + slide.title;
+        jumpSelect.appendChild(opt);
+
+        const dot = document.createElement("div");
+        dot.className = "slide-dot" + (idx === currentSlide ? " active" : "") + (isHidden ? " is-hidden" : "");
+        dot.onclick = () => goToSlide(idx, true);
+        dotsContainer.appendChild(dot);
+      });
+      updateSlidePosition();
+    }
+
+    function updateSlidePosition() {
+      const track = document.getElementById("slidesTrack");
+      const jumpSelect = document.getElementById("slideJumpSelect");
+      const dotsContainer = document.getElementById("dotsContainer");
+      if (!track) return;
+      if (jumpSelect) jumpSelect.value = String(currentSlide);
+      document.querySelectorAll(".slide").forEach((s, i) => {
+        s.classList.toggle("active-slide", i === currentSlide);
+        s.classList.toggle("is-hidden", hiddenSlides.has(i));
+      });
+      if (dotsContainer) {
+        dotsContainer.querySelectorAll(".slide-dot").forEach((d, i) => {
+          d.classList.toggle("active", i === currentSlide);
+          d.classList.toggle("is-hidden", hiddenSlides.has(i));
+        });
+      }
+      const chk = document.getElementById("chkShowCurrent");
+      if (chk) chk.checked = !hiddenSlides.has(currentSlide);
+      const badge = document.getElementById("hideCountBadge");
+      if (badge) {
+        badge.textContent = String(hiddenSlides.size);
+        badge.classList.toggle("zero", hiddenSlides.size === 0);
+      }
+      const bar = document.getElementById("deckProgress");
+      if (bar) bar.style.width = (((currentSlide + 1) / SLIDES_DATA.length) * 100).toFixed(1) + "%";
+      const tele = document.getElementById("teleprompterText");
+      if (tele && !isAutoLecturing && SLIDES_DATA[currentSlide]) {
+        tele.textContent = "🪷 " + SLIDES_DATA[currentSlide].script;
+      }
+      if (currentMode === "scroll") {
+        track.style.transform = "none";
+      } else if (currentMode === "horizontal") {
+        track.style.transform = `translate3d(-${currentSlide * 100}vw, 0, 0)`;
+      } else {
+        track.style.transform = `translate3d(0, -${currentSlide * 100}%, 0)`;
+      }
+    }
+
+    function findVisibleSlide(fromIdx, dir) {
+      for (let i = fromIdx + dir; i >= 0 && i < SLIDES_DATA.length; i += dir) {
+        if (!hiddenSlides.has(i)) return i;
+      }
+      return -1;
+    }
+
+    function goToSlide(index, manualTrigger) {
+      if (index < 0) index = 0;
+      if (index >= SLIDES_DATA.length) index = SLIDES_DATA.length - 1;
+      if (hiddenSlides.has(index) && index !== currentSlide) {
+        let nv = findVisibleSlide(index, index > currentSlide ? 1 : -1);
+        if (nv === -1) nv = findVisibleSlide(index, index > currentSlide ? -1 : 1);
+        if (nv === -1) return;
+        index = nv;
+      }
+      const changed = currentSlide !== index;
+      currentSlide = index;
+      if (changed) sfxWhoosh();
+      updateSlidePosition();
+
+      if (userRole === "trainer" && wsConn && wsConn.readyState === WebSocket.OPEN) {
+        wsConn.send(JSON.stringify({ type: "slide_sync", slide_idx: currentSlide }));
+      }
+      if (currentMode === "scroll") {
+        const slides = document.querySelectorAll(".slide");
+        if (slides[currentSlide]) slides[currentSlide].scrollIntoView({ behavior: "smooth" });
+      }
+      if (manualTrigger && isAutoLecturing) {
+        playSlideNarration(currentSlide, true, 0);
+      }
+    }
+
+    function nextSlide() {
+      const t = findVisibleSlide(currentSlide, 1);
+      if (t !== -1) goToSlide(t, true);
+    }
+
+    function prevSlide() {
+      const t = findVisibleSlide(currentSlide, -1);
+      if (t !== -1) goToSlide(t, true);
+    }
+
+    function switchWorkspace(ws) {
+      currentWorkspace = ws;
+      document.body.classList.remove("workspace-deck", "workspace-livehub", "workspace-converter");
+      document.documentElement.classList.remove("workspace-deck", "workspace-livehub", "workspace-converter");
+      document.body.classList.add("workspace-" + ws);
+      document.documentElement.classList.add("workspace-" + ws);
+      document.getElementById("tabBtnDeck").classList.toggle("active", ws === "deck");
+      document.getElementById("tabBtnLivehub").classList.toggle("active", ws === "livehub");
+      document.getElementById("tabBtnConverter").classList.toggle("active", ws === "converter");
+      if (ws === "livehub") drawClassRadarSvg();
+      if (ws === "deck") updateSlidePosition();
+    }
+
+    function setVisualArtStyle(viewKey) {
+      document.body.setAttribute("data-view", viewKey);
+      sfxChime();
+      showVoiceToast("🎨 Giao diện: " + viewKey.toUpperCase());
+    }
+
+    function setFontScale(scaleVal) {
+      document.documentElement.style.setProperty("--font-scale", String(scaleVal));
+      showVoiceToast(`🔠 Cỡ chữ: ${Math.round(scaleVal * 100)}%`);
+    }
+
+    function setDeckMode(mode) {
+      currentMode = mode;
+      document.documentElement.classList.remove("mode-horizontal", "mode-vertical", "mode-scroll");
+      document.body.classList.remove("mode-horizontal", "mode-vertical", "mode-scroll");
+      document.documentElement.classList.add("mode-" + mode);
+      document.body.classList.add("mode-" + mode);
+      document.getElementById("btnModeHorizontal").classList.toggle("active", mode === "horizontal");
+      document.getElementById("btnModeVertical").classList.toggle("active", mode === "vertical");
+      document.getElementById("btnModeScroll").classList.toggle("active", mode === "scroll");
+      if (currentWorkspace !== "deck") switchWorkspace("deck");
+      updateSlidePosition();
+    }
+
+    function onFlipCardClick(el) { if (el) { el.classList.toggle("flipped"); sfxChime(); } }
+    function flipAllCardsForSlide(idx) {
+      const g = document.getElementById("flipGrid_" + idx);
+      if (!g) return;
+      const cards = g.querySelectorAll(".flip-card-3d");
+      const anyOpen = Array.from(cards).some(c => !c.classList.contains("flipped"));
+      cards.forEach(c => c.classList.toggle("flipped", anyOpen));
+      sfxChime();
+    }
+
+    function toggleShowSlide(idx, shouldShow) {
+      const shouldHide = !shouldShow;
+      if (shouldHide && hiddenSlides.size >= SLIDES_DATA.length - 1) {
+        showVoiceToast("⚠️ Cần giữ ít nhất 1 trang hiển thị!");
+        renderAllSlides();
+        return;
+      }
+      if (shouldHide) hiddenSlides.add(idx); else hiddenSlides.delete(idx);
+      try { localStorage.setItem(HIDE_STORAGE_KEY, JSON.stringify(Array.from(hiddenSlides))); } catch (e) {}
+      if (shouldHide && idx === currentSlide) {
+        const nv = findVisibleSlide(currentSlide, 1);
+        currentSlide = nv !== -1 ? nv : Math.max(0, findVisibleSlide(currentSlide, -1));
+      }
+      renderAllSlides();
+      if (document.getElementById("hideModal").classList.contains("open")) renderHideModalList();
+    }
+
+    function openHideModal() { renderHideModalList(); document.getElementById("hideModal").classList.add("open"); }
+    function closeHideModal() { document.getElementById("hideModal").classList.remove("open"); }
+    function renderHideModalList() {
+      const box = document.getElementById("hideListContainer");
+      if (!box) return;
+      box.innerHTML = SLIDES_DATA.map((s, i) => `
+        <label style="display:flex; align-items:center; gap:10px; padding:8px 12px; border-radius:10px; background:rgba(255,255,255,0.06); cursor:pointer;">
+          <input type="checkbox" ${!hiddenSlides.has(i) ? "checked" : ""} onchange="toggleShowSlide(${i}, this.checked)" />
+          <span style="flex:1;">${s.title}</span>
+        </label>
+      `).join("");
+    }
+    function showAllSlides() { hiddenSlides.clear(); renderAllSlides(); renderHideModalList(); }
+    function hideAllExceptCurrent() {
+      hiddenSlides.clear();
+      SLIDES_DATA.forEach((_, i) => { if (i !== currentSlide) hiddenSlides.add(i); });
+      renderAllSlides(); renderHideModalList();
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    // =========================================================================
+    // 5. GIỌNG ĐỌC TIẾNG VIỆT DUAL-ENGINE & GIỌNG TRẦM BẬC GIÁC NGỘ
+    // =========================================================================
+    function toSpokenVietnameseText(raw) {
+      return (raw || "")
+        .replace(/==>|->|➔|⇒/g, " trở thành ")
+        .replace(/KTCSxAI/gi, "Kiến tạo cuộc sống ích Ây Ai")
+        .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "");
+    }
+
+    function selectSystemVoice(gender) {
+      if (!("speechSynthesis" in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      const vi = voices.filter(v => v.lang && v.lang.toLowerCase().includes("vi"));
+      if (gender === "female") return vi.find(v => /hoaimy|linh|female|nữ|google/i.test(v.name) && !/\ban\b/i.test(v.name)) || vi[0] || null;
+      return vi.find(v => /namminh|\ban\b|male|nam/i.test(v.name)) || vi[0] || null;
+    }
+
+    function cancelSpeechSession() {
+      speechSessionId++;
+      activeTimers.forEach(t => clearTimeout(t));
+      activeTimers = [];
+      if (currentUtterance) { currentUtterance.onend = null; currentUtterance = null; }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      return speechSessionId;
+    }
+
+    function playSlideNarration(slideIdx, autoAdvance, startCharIndex) {
+      const mySession = cancelSpeechSession();
+      if (!isAutoLecturing || !SLIDES_DATA[slideIdx]) return;
+      const raw = SLIDES_DATA[slideIdx].script || SLIDES_DATA[slideIdx].title;
+      currentFullSpokenText = toSpokenVietnameseText(raw);
+      baseOffsetAtStart = Math.max(0, Math.min(startCharIndex || 0, currentFullSpokenText.length - 1));
+      const rem = currentFullSpokenText.slice(baseOffsetAtStart).trim();
+      document.getElementById("teleprompterText").textContent = "🎙️ " + (rem || raw);
+      if (!("speechSynthesis" in window) || !rem) return;
+      const u = new SpeechSynthesisUtterance(rem);
+      u.lang = "vi-VN";
+      u.rate = speechRate;
+      const v = selectSystemVoice(voiceGender);
+      if (v) u.voice = v;
+      u.pitch = voiceGender === "female" ? 1.18 : 0.88;
+      speechStartedAtMs = performance.now();
+      u.onboundary = (ev) => { if (mySession === speechSessionId && typeof ev.charIndex === "number") currentCharOffset = baseOffsetAtStart + ev.charIndex; };
+      u.onend = () => {
+        if (mySession !== speechSessionId || !isAutoLecturing) return;
+        const nv = findVisibleSlide(slideIdx, 1);
+        if (autoAdvance && nv !== -1) {
+          const tid = setTimeout(() => { if (mySession === speechSessionId && isAutoLecturing) { goToSlide(nv, false); playSlideNarration(nv, true, 0); } }, 650);
+          activeTimers.push(tid);
+        } else stopAutoLecture();
+      };
+      currentUtterance = u;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakEnlightenedReply(text) {
+      cancelSpeechSession();
+      playHimalayaBowl(0.35);
+      if (!("speechSynthesis" in window)) return;
+      const clean = toSpokenVietnameseText(text.replace(/\*\*/g, ""));
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = "vi-VN";
+      u.rate = 0.92;
+      u.pitch = 0.86;
+      const v = selectSystemVoice("male");
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+      showVoiceToast("🔊 Đang đọc lời khai thị (0.92x)");
+    }
+
+    function setVoiceGender(gender, clicked) {
+      voiceGender = gender;
+      document.getElementById("btnVoiceMale").classList.toggle("active", gender === "male");
+      document.getElementById("btnVoiceFemale").classList.toggle("active", gender === "female");
+      if (isAutoLecturing) playSlideNarration(currentSlide, true, 0);
+      else if (clicked) sfxChime();
+    }
+    function onTopSpeedInput(val) { speechRate = parseFloat(val); document.getElementById("topSpeedVal").textContent = speechRate.toFixed(2) + "x"; }
+    function onTopSpeedCommit(val) { onTopSpeedInput(val); if (isAutoLecturing) playSlideNarration(currentSlide, true, 0); }
+    function stepSpeechSpeed(d) {
+      const nv = Math.max(0.5, Math.min(1.8, Math.round((speechRate + d) * 100) / 100));
+      document.getElementById("topSpeedSlider").value = String(nv);
+      onTopSpeedCommit(nv);
+    }
+    function toggleAutoLecture() { if (isAutoLecturing) stopAutoLecture(); else startAutoLecture(); }
+    function startAutoLecture() {
+      isAutoLecturing = true;
+      document.getElementById("btnMasterSpeak").classList.add("speaking");
+      document.getElementById("speakIcon").textContent = "⏹";
+      document.getElementById("speakLabel").textContent = "Dừng Đọc";
+      document.getElementById("btnStopInline").style.display = "inline-block";
+      playSlideNarration(currentSlide, true, 0);
+    }
+    function speakSingleSlide(idx) {
+      if (currentSlide !== idx) goToSlide(idx, false);
+      isAutoLecturing = true;
+      document.getElementById("btnMasterSpeak").classList.add("speaking");
+      document.getElementById("speakIcon").textContent = "⏹";
+      document.getElementById("speakLabel").textContent = "Dừng Đọc";
+      document.getElementById("btnStopInline").style.display = "inline-block";
+      playSlideNarration(idx, false, 0);
+    }
+    function stopAutoLecture() {
+      isAutoLecturing = false;
+      cancelSpeechSession();
+      document.getElementById("btnMasterSpeak").classList.remove("speaking");
+      document.getElementById("speakIcon").textContent = "🔊";
+      document.getElementById("speakLabel").textContent = "Đọc Trang";
+      document.getElementById("btnStopInline").style.display = "none";
+    }
+
+    // =========================================================================
+    // 6. ÂM THANH CHỮA LÀNH WEB AUDIO (528Hz, HIMALAYA 1:2.75:5.4, ALPHA 10Hz, 432Hz, KALIMBA)
+    // =========================================================================
+    function ensureAudioCtx() {
+      if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)();
+      if (AC.state === "suspended") AC.resume();
+    }
+    function sfxChime() {
+      try {
+        ensureAudioCtx();
+        [528, 792].forEach((f, i) => {
+          const t = AC.currentTime + i * 0.08;
+          const o = AC.createOscillator(), g = AC.createGain();
+          o.type = "sine"; o.frequency.value = f;
+          g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.09, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+          o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.65);
+        });
+      } catch (e) {}
+    }
+    function sfxKalimba() {
+      try {
+        ensureAudioCtx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const t = AC.currentTime + i * 0.07;
+          const o = AC.createOscillator(), g = AC.createGain();
+          o.type = "triangle"; o.frequency.value = f;
+          g.gain.setValueAtTime(0.14, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+          o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.8);
+        });
+      } catch (e) {}
+    }
+    function sfxWhoosh() {
+      try {
+        ensureAudioCtx();
+        const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain();
+        o.type = "sine"; o.frequency.setValueAtTime(280, t); o.frequency.exponentialRampToValueAtTime(520, t + 0.14);
+        g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+        o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 0.18);
+      } catch (e) {}
+    }
+    function playHimalayaBowl(vol = 0.16) {
+      try {
+        ensureAudioCtx();
+        const t = AC.currentTime, base = 216;
+        [1, 2.75, 5.4].forEach((ratio, idx) => {
+          const o = AC.createOscillator(), g = AC.createGain();
+          o.type = "sine"; o.frequency.value = base * ratio;
+          g.gain.setValueAtTime(0, t);
+          g.gain.linearRampToValueAtTime(vol / (idx + 1), t + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0005, t + 4.0);
+          o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + 4.1);
+        });
+        showVoiceToast("🔔 Chuông Xoay Himalaya (1 : 2.75 : 5.4)");
+      } catch (e) {}
+    }
+    function stopHealingSound() {
+      activeHealingOsc.forEach(o => { try { o.stop(); } catch (e) {} });
+      activeHealingOsc = [];
+      activeHealingKind = "";
+    }
+    function toggleHealingSound(kind) {
+      ensureAudioCtx();
+      if (activeHealingKind === kind) { stopHealingSound(); showVoiceToast("🔇 Đã tắt âm thanh chữa lành"); return; }
+      stopHealingSound();
+      activeHealingKind = kind;
+      if (kind === "528") {
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = "sine"; o.frequency.value = 528; g.gain.value = 0.06;
+        o.connect(g); g.connect(AC.destination); o.start(); activeHealingOsc.push(o);
+        showVoiceToast("🪷 Đang phát tần số 528Hz Hoa Sen Thức Tỉnh");
+      } else if (kind === "alpha10") {
+        [200, 210].forEach(f => {
+          const o = AC.createOscillator(), g = AC.createGain();
+          o.type = "sine"; o.frequency.value = f; g.gain.value = 0.06;
+          o.connect(g); g.connect(AC.destination); o.start(); activeHealingOsc.push(o);
+        });
+        showVoiceToast("🧠 Đang phát Sóng Alpha 10Hz tập trung sâu");
+      } else if (kind === "ocean432") {
+        const o = AC.createOscillator(), g = AC.createGain();
+        o.type = "triangle"; o.frequency.value = 432; g.gain.value = 0.05;
+        o.connect(g); g.connect(AC.destination); o.start(); activeHealingOsc.push(o);
+        showVoiceToast("🌊 Đang phát Sóng Biển Nha Trang 432Hz");
+      }
+    }
+    function toggleHeartMathBreath() {
+      const lbl = document.getElementById("breathGuideText");
+      const btn = document.getElementById("btnBreathToggle");
+      if (breathRunning) {
+        clearInterval(breathTimer); breathRunning = false;
+        btn.textContent = "▶ Bắt đầu dẫn thiền 5s-5s";
+        lbl.textContent = "🌬️ Nhịp Thở HeartMath 5s Hít Vào – 5s Thở Ra";
+        return;
+      }
+      breathRunning = true;
+      btn.textContent = "⏹ Dừng dẫn thở";
+      let inhale = true;
+      const tick = () => {
+        lbl.textContent = inhale ? "🌬️ HÍT VÀO SÂU CHẬM RÃI (5 GIÂY)..." : "🍃 THỞ RA BUÔNG THƯ NHẸ NHÀNG (5 GIÂY)...";
+        sfxChime();
+        inhale = !inhale;
+      };
+      tick();
+      breathTimer = setInterval(tick, 5000);
+    }
+    function openHealingAudioModal() { document.getElementById("healingAudioModal").classList.add("open"); }
+    function closeHealingAudioModal() { document.getElementById("healingAudioModal").classList.remove("open"); }
+
+    // =========================================================================
+    // 7. HỘI ĐỒNG AI CÁC BẬC GIÁC NGỘ (UI + API + OFFLINE FALLBACK + VOICE MIC)
+    // =========================================================================
+    function formatRichText(t) {
+      return (t || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/\n/g, "<br>");
+    }
+
+    function openCouncilPersona(personaKey) {
+      activePersona = personaKey || "thien_su";
+      const meta = PERSONA_META[activePersona] || PERSONA_META.thien_su;
+      document.getElementById("aiPersonaAvatar").textContent = meta.avatar;
+      document.getElementById("aiPersonaName").textContent = meta.name;
+      document.getElementById("aiPersonaSub").textContent = meta.sub;
+      document.getElementById("aiCouncilDialog").classList.add("open");
+
+      const box = document.getElementById("aiDialogMessages");
+      if (box.children.length === 0) {
+        appendCouncilBubble("bot", `${meta.avatar} Xin chào **${studentName}**! Tôi là **${meta.name}**. Hôm nay tâm trí bạn đang có điều gì trăn trở hoặc muốn khai mở cùng bài học? Hãy gõ hoặc bấm 🎙️ để nói chuyện trực tiếp nhé!`);
+      }
+      sfxChime();
+    }
+    function closeAiDialog() { document.getElementById("aiCouncilDialog").classList.remove("open"); }
+
+    function appendCouncilBubble(role, text, rawQuestion = "") {
+      const box = document.getElementById("aiDialogMessages");
+      const div = document.createElement("div");
+      div.className = "ai-msg-bubble " + role;
+      let actionsHtml = "";
+      if (role === "bot") {
+        const safeText = encodeURIComponent(text);
+        const safeQ = encodeURIComponent(rawQuestion);
+        actionsHtml = `<div class="ai-msg-actions">
+          <button onclick="speakEnlightenedReply(decodeURIComponent('${safeText}'))">🔊 Nghe Khai Thị</button>
+          <button onclick="shareCouncilInsight(decodeURIComponent('${safeQ}'), decodeURIComponent('${safeText}'))">🌟 Chia sẻ lên Lớp Học</button>
+        </div>`;
+      }
+      div.innerHTML = formatRichText(text) + actionsHtml;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      if (role === "bot") {
+        myCouncilLog.push({ persona: PERSONA_META[activePersona].name, question: rawQuestion, reply: text });
+      }
+    }
+
+    function askQuickChip(txt) {
+      document.getElementById("aiCouncilInput").value = txt;
+      sendCouncilMessage();
+    }
+
+    function drawOracleCard() {
+      const card = ORACLE_CARDS[Math.floor(Math.random() * ORACLE_CARDS.length)];
+      appendCouncilBubble("bot", card, "Rút quẻ tỉnh thức");
+      playHimalayaBowl(0.25);
+    }
+
+    async function sendCouncilMessage() {
+      const inp = document.getElementById("aiCouncilInput");
+      const q = (inp.value || "").trim();
+      if (!q) return;
+      inp.value = "";
+      appendCouncilBubble("user", q);
+
+      const box = document.getElementById("aiDialogMessages");
+      const loading = document.createElement("div");
+      loading.className = "ai-msg-bubble bot";
+      loading.innerHTML = "<em>🪷 Đang lắng nghe và chiêm nghiệm...</em>";
+      box.appendChild(loading);
+      box.scrollTop = box.scrollHeight;
+
+      let reply = "";
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("/api/council", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              persona: activePersona,
+              question: q,
+              slide_idx: currentSlide,
+              slide_title: (SLIDES_DATA[currentSlide] && SLIDES_DATA[currentSlide].title) || "",
+              student_name: studentName
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.ok && data.reply) reply = data.reply;
+          }
+        } catch (e) {}
+      }
+      loading.remove();
+      if (!reply) reply = offlineKnowledgeReply(activePersona, q);
+      appendCouncilBubble("bot", reply, q);
+    }
+
+    function shareCouncilInsight(q, reply) {
+      const pName = (PERSONA_META[activePersona] && PERSONA_META[activePersona].name) || "Hội Đồng AI";
+      if (wsConn && wsConn.readyState === WebSocket.OPEN) {
+        wsConn.send(JSON.stringify({ type: "council_share", name: studentName, persona: pName, question: q, reply }));
+        showVoiceToast("🌟 Đã chia sẻ lời khai thị lên màn hình Lớp Học!");
+      } else {
+        renderSharedInsight({ name: studentName, persona: pName, question: q, reply, ts: "Offline" });
+        showVoiceToast("🌟 Đã lưu vào Góc Chia Sẻ!");
+      }
+      sfxKalimba();
+    }
+
+    function startVoiceToInput(inputId) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) { showVoiceToast("⚠️ Trình duyệt chưa hỗ trợ Mic giọng nói!"); return; }
+      const rec = new SpeechRec();
+      rec.lang = "vi-VN";
+      rec.interimResults = false;
+      showVoiceToast("🎙️ Đang nghe giọng nói tiếng Việt...");
+      rec.onresult = (ev) => {
+        const transcript = ev.results[0][0].transcript;
+        const el = document.getElementById(inputId);
+        if (el) el.value = transcript;
+        showVoiceToast("✅ Đã nhận diện giọng nói!");
+      };
+      rec.onerror = () => showVoiceToast("⚠️ Không nghe rõ, vui lòng thử lại!");
+      rec.start();
+    }
+
+    // =========================================================================
+    // 8. ĐỒNG BỘ 2 CHIỀU WEBSOCKET (GIÁO VIÊN <-> HỌC VIÊN) & RADAR & GEMS
+    // =========================================================================
+    function connectClassroomWs() {
+      if (!window.location.protocol.startsWith("http")) return;
+      const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+      let pinParam = "";
+      if (userRole === "trainer") {
+        pinParam = "&pin=" + encodeURIComponent(localStorage.getItem("ktcs_trainer_pin") || "2026");
+      }
+      const wsUrl = `${proto}//${window.location.host}/ws/${userRole}?client_id=${clientId}${pinParam}`;
+      try {
+        wsConn = new WebSocket(wsUrl);
+        wsConn.onopen = () => {
+          document.getElementById("liveSyncBadge").classList.remove("offline");
+          document.getElementById("liveSyncText").textContent = userRole === "trainer" ? "GV Live" : "HS Live";
+          if (userRole === "trainer") {
+            document.getElementById("roleModeBadge").textContent = "Chế độ: 👨‍🏫 GIẢNG VIÊN (ĐIỀU PHỐI)";
+            document.getElementById("btnTrainerCue").style.display = "inline-flex";
+          }
+        };
+        wsConn.onmessage = (ev) => {
+          const msg = JSON.parse(ev.data);
+          if (msg.type === "state_snapshot") {
+            updatePresenceCount(msg.student_count || 0);
+            if (msg.class_radar) { classRadar = msg.class_radar; drawClassRadarSvg(); }
+            if (Array.isArray(msg.gems)) msg.gems.forEach(renderGemItem);
+            if (Array.isArray(msg.shared_insights)) msg.shared_insights.forEach(renderSharedInsight);
+            if (userRole === "student" && document.getElementById("chkAutoFollowTrainer").checked && typeof msg.current_slide === "number") {
+              goToSlide(msg.current_slide, false);
+            }
+          } else if (msg.type === "presence") {
+            updatePresenceCount(msg.student_count || 0);
+          } else if (msg.type === "slide_sync" && userRole === "student") {
+            if (document.getElementById("chkAutoFollowTrainer").checked) {
+              goToSlide(msg.slide_idx, false);
+              showVoiceToast(`📡 Thầy đã chuyển sang Trang ${msg.slide_idx + 1}`);
+            }
+          } else if (msg.type === "class_radar") {
+            classRadar = msg.class_radar;
+            drawClassRadarSvg();
+          } else if (msg.type === "gratitude_gem" && msg.gem) {
+            renderGemItem(msg.gem);
+            sfxKalimba();
+            showVoiceToast(`✨ Ngọc mới từ ${msg.gem.name}: "${msg.gem.text.slice(0, 40)}..."`);
+          } else if (msg.type === "council_share" && msg.insight) {
+            renderSharedInsight(msg.insight);
+          } else if (msg.type === "trainer_cue") {
+            playHimalayaBowl(0.2);
+            showVoiceToast(msg.cue);
+          }
+        };
+        wsConn.onclose = () => {
+          document.getElementById("liveSyncBadge").classList.add("offline");
+          document.getElementById("liveSyncText").textContent = "Offline";
+          setTimeout(connectClassroomWs, 4000);
+        };
+      } catch (e) {}
+    }
+
+    function updatePresenceCount(cnt) {
+      const b = document.getElementById("hubStudentBadge");
+      if (b) b.textContent = String(cnt);
+    }
+
+    function saveStudentName(val) {
+      studentName = (val || "").trim() || "Học viên KTCSxAI";
+      try { localStorage.setItem("ktcs_v06_student_name", studentName); } catch (e) {}
+    }
+
+    function onWheelSliderChange(key, val) {
+      myWheel[key] = parseFloat(val);
+      const lbl = document.getElementById("wVal_" + key);
+      if (lbl) lbl.textContent = String(val);
+      drawClassRadarSvg();
+      if (wsConn && wsConn.readyState === WebSocket.OPEN) {
+        wsConn.send(JSON.stringify({ type: "wheel_update", client_id: clientId, name: studentName, ...myWheel }));
+      }
+    }
+
+    function drawClassRadarSvg() {
+      const svg = document.getElementById("classRadarSvg");
+      const badge = document.getElementById("classRadarCountBadge");
+      if (!svg) return;
+      if (badge) badge.textContent = `Trung bình lớp: ${classRadar.count || 0} học viên`;
+      const keys = ["body", "mind", "wisdom", "ai", "connection", "discipline"];
+      const labels = ["Thân", "Tâm", "Trí", "AI", "Kết nối", "Kỷ luật"];
+      const cx = 130, cy = 130, maxR = 86;
+      let grid = "";
+      [0.33, 0.66, 1.0].forEach(r => {
+        const pts = keys.map((_, i) => {
+          const ang = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+          return `${(cx + Math.cos(ang) * maxR * r).toFixed(1)},${(cy + Math.sin(ang) * maxR * r).toFixed(1)}`;
+        }).join(" ");
+        grid += `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.3)" stroke-width="1"/>`;
+      });
+      const axis = keys.map((_, i) => {
+        const ang = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        const x2 = cx + Math.cos(ang) * maxR, y2 = cy + Math.sin(ang) * maxR;
+        const lx = cx + Math.cos(ang) * (maxR + 18), ly = cy + Math.sin(ang) * (maxR + 16);
+        return `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,0.25)"/>
+                <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="#ffe9ad" font-size="11" font-weight="800">${labels[i]}</text>`;
+      }).join("");
+      const polyPts = (src) => keys.map((k, i) => {
+        const val = Math.max(1, Math.min(10, src[k] || 7)) / 10;
+        const ang = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        return `${(cx + Math.cos(ang) * maxR * val).toFixed(1)},${(cy + Math.sin(ang) * maxR * val).toFixed(1)}`;
+      }).join(" ");
+      svg.innerHTML = `${grid}${axis}
+        <polygon points="${polyPts(classRadar.averages || myWheel)}" fill="rgba(52,211,153,0.25)" stroke="#34d399" stroke-width="2.5"/>
+        <polygon points="${polyPts(myWheel)}" fill="rgba(245,196,81,0.28)" stroke="#f5c451" stroke-width="2.5"/>`;
+    }
+
+    function submitGratitudeGem() {
+      const inp = document.getElementById("gemTextInput");
+      const kind = document.getElementById("gemKindSelect").value;
+      const txt = (inp.value || "").trim();
+      if (!txt) return;
+      inp.value = "";
+      const gem = { name: studentName, kind, text: txt, ts: new Date().toLocaleTimeString("vi-VN", { hour: "2-digit", minute: "2-digit" }) };
+      myGemsLog.push(gem);
+      if (wsConn && wsConn.readyState === WebSocket.OPEN) {
+        wsConn.send(JSON.stringify({ type: "gratitude_gem", ...gem }));
+      } else {
+        renderGemItem(gem);
+        sfxKalimba();
+      }
+    }
+
+    function renderGemItem(gem) {
+      const stage = document.getElementById("gemsFeedStage");
+      if (!stage) return;
+      if (stage.firstElementChild && !stage.firstElementChild.classList.contains("gem-item")) stage.innerHTML = "";
+      const icon = gem.kind === "question" ? "❓" : gem.kind === "commit" ? "🔥" : "🌸";
+      const d = document.createElement("div");
+      d.className = "gem-item";
+      d.innerHTML = `<div style="font-size:0.76rem; color:#f5c451; font-weight:800;">${icon} ${gem.name} • ${gem.ts || ""}</div>
+                     <div style="font-size:0.88rem; color:#f8fafc; margin-top:2px;">${gem.text}</div>`;
+      stage.prepend(d);
+    }
+
+    function renderSharedInsight(ins) {
+      const stage = document.getElementById("sharedInsightsStage");
+      if (!stage) return;
+      if (stage.firstElementChild && !stage.firstElementChild.classList.contains("gem-item")) stage.innerHTML = "";
+      const d = document.createElement("div");
+      d.className = "gem-item";
+      d.style.borderLeftColor = "#38bdf8";
+      d.innerHTML = `<div style="font-size:0.75rem; color:#38bdf8; font-weight:800;">🌟 ${ins.name} hỏi ${ins.persona}</div>
+                     <div style="font-size:0.82rem; color:#cbd5e1; margin-top:3px;">${ins.reply.slice(0, 260)}...</div>`;
+      stage.prepend(d);
+    }
+
+    function sendTrainerBreathCue() {
+      if (wsConn && wsConn.readyState === WebSocket.OPEN) {
+        wsConn.send(JSON.stringify({ type: "trainer_cue", cue: "🔔 Thầy Tuấn mời cả lớp hít thở sâu 5 giây bình an!" }));
+      }
+    }
+
+    // =========================================================================
+    // 9. CHỮ KÝ TAY, MÃ QR MỜI HỌC VIÊN, XUẤT HÀNH TRÌNH & PDF CONVERTER
+    // =========================================================================
+    function initSignaturePad() {
+      const cv = document.getElementById("signatureCanvas");
+      if (!cv) return;
+      const ctx = cv.getContext("2d");
+      let drawing = false;
+      const getPos = (e) => {
+        const r = cv.getBoundingClientRect();
+        const pt = e.touches ? e.touches[0] : e;
+        return { x: ((pt.clientX - r.left) / r.width) * cv.width, y: ((pt.clientY - r.top) / r.height) * cv.height };
+      };
+      const start = (e) => { drawing = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineWidth = 3; ctx.strokeStyle = "#991b1b"; ctx.lineCap = "round"; };
+      const move = (e) => { if (!drawing) return; e.preventDefault(); const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+      const end = () => { drawing = false; };
+      cv.addEventListener("mousedown", start); cv.addEventListener("mousemove", move); window.addEventListener("mouseup", end);
+      cv.addEventListener("touchstart", start, { passive: false }); cv.addEventListener("touchmove", move, { passive: false }); cv.addEventListener("touchend", end);
+    }
+    function clearSignaturePad() {
+      const cv = document.getElementById("signatureCanvas");
+      if (cv) cv.getContext("2d").clearRect(0, 0, cv.width, cv.height);
+    }
+
+    function exportMyJourney() {
+      const cv = document.getElementById("signatureCanvas");
+      const sigData = cv ? cv.toDataURL("image/png") : "";
+      const commit = (document.getElementById("commitTextInput") && document.getElementById("commitTextInput").value) || "";
+      const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="UTF-8"><title>Sổ Tay Tâm Thức - ${studentName}</title>
+        <style>body{font-family:sans-serif;max-width:760px;margin:30px auto;padding:24px;background:#fffdf7;color:#1e293b;border:3px solid #b45309;border-radius:16px;}h1{color:#991b1b;}</style></head><body>
+        <h1>🪷 SỔ TAY HÀNH TRÌNH TÂM THỨC KTCSxAI</h1>
+        <p><strong>Học viên:</strong> ${studentName} • <strong>Ngày:</strong> ${new Date().toLocaleDateString("vi-VN")}</p>
+        <h3>☸️ Bánh Xe Thân - Tâm - Trí - AI</h3>
+        <ul><li>Thân: ${myWheel.body}/10</li><li>Tâm: ${myWheel.mind}/10</li><li>Trí: ${myWheel.wisdom}/10</li><li>Làm chủ AI: ${myWheel.ai}/10</li><li>Kết nối Harvard: ${myWheel.connection}/10</li><li>Kỷ luật 4h-5h: ${myWheel.discipline}/10</li></ul>
+        <h3>✨ Hạt Giống Biết Ơn Đã Thả (${myGemsLog.length})</h3>
+        <ul>${myGemsLog.map(g => `<li>${g.text}</li>`).join("") || "<li>Luôn biết ơn mỗi ngày!</li>"}</ul>
+        <h3>🔮 Lời Khuyên Từ Hội Đồng Giác Ngộ (${myCouncilLog.length})</h3>
+        ${myCouncilLog.map(c => `<p><strong>${c.persona}:</strong> ${c.reply}</p>`).join("")}
+        <h3>✍️ Bản Cam Kết Di Sản Bất Tử</h3><p>${commit}</p>
+        ${sigData ? `<img src="${sigData}" style="max-width:300px;border:1px dashed #991b1b;"/>` : ""}
+        </body></html>`;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `Hanh_Trinh_Tam_Thuc_${studentName.replace(/\s+/g, "_")}.html`;
+      a.click();
+      showVoiceToast("📥 Đã tải Sổ Tay Hành Trình Của Tôi!");
+      sfxKalimba();
+    }
+
+    async function openInviteModal() {
+      document.getElementById("inviteModal").classList.add("open");
+      if (window.location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("/api/health");
+          if (res.ok) serverHealth = await res.json();
+        } catch (e) {}
+      }
+      const lanUrl = (serverHealth.lan_url || window.location.origin) + "/?role=student";
+      const pubUrl = serverHealth.public_url ? (serverHealth.public_url + "/?role=student") : "";
+      document.getElementById("lanUrlText").textContent = lanUrl;
+      document.getElementById("qrLanImg").src = `/api/qr?url=${encodeURIComponent(lanUrl)}`;
+      if (pubUrl) {
+        document.getElementById("publicUrlText").textContent = pubUrl;
+        document.getElementById("qrPublicImg").src = `/api/qr?url=${encodeURIComponent(pubUrl)}`;
+      } else {
+        document.getElementById("publicUrlText").textContent = "Chưa bật Cloudflared / Đang chạy nội bộ";
+      }
+      sfxChime();
+    }
+    function closeInviteModal() { document.getElementById("inviteModal").classList.remove("open"); }
+    function copyTextFromId(id) {
+      const txt = document.getElementById(id).textContent || "";
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showVoiceToast("📋 Đã sao chép link!"));
+    }
+
+    async function handlePdfFileSelect(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file || !window.pdfjsLib) return;
+      const st = document.getElementById("pdfProgressStatus");
+      st.textContent = "⏳ Đang trích xuất ảnh 16:9 sắc nét từ PDF...";
+      const buf = await file.arrayBuffer();
+      const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+      const limit = Math.min(pdf.numPages, SLIDES_DATA.length);
+      for (let p = 1; p <= limit; p++) {
+        const page = await pdf.getPage(p);
+        const vp = page.getViewport({ scale: 1.5 });
+        const c = document.createElement("canvas");
+        c.width = vp.width; c.height = vp.height;
+        await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+        SLIDES_DATA[p - 1].image = c.toDataURL("image/jpeg", 0.85);
+        st.textContent = `⏳ Đang khớp ảnh trang ${p}/${limit}...`;
+      }
+      renderAllSlides();
+      st.innerHTML = `<strong style="color:#34d399;">✅ Đã khớp thành công ${limit} trang ảnh 16:9!</strong>`;
+      showVoiceToast("🎉 Đã khớp ảnh PDF vào 15 trang V06!");
+    }
+
+    function exportStandaloneHtmlV06() {
+      const fullDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "1115_KTCS_Lien_Tuc_Phat_Trien_V06_Offline.html";
+      a.click();
+      showVoiceToast("📥 Đã xuất File HTML V06 Độc Lập!");
+    }
+
+    function uploadSlideCustomPhoto(ev, idx) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f || !SLIDES_DATA[idx]) return;
+      const r = new FileReader();
+      r.onload = (e) => { SLIDES_DATA[idx].image = e.target.result; renderAllSlides(); };
+      r.readAsDataURL(f);
+    }
+    function resetSlideDefaultArt(idx) { if (SLIDES_DATA[idx]) { SLIDES_DATA[idx].image = ""; renderAllSlides(); } }
+    function setAltitudeSim(idx, val) {
+      const alt = parseInt(val, 10);
+      const l = document.getElementById("altMeterVal_" + idx), b = document.getElementById("altStatusBox_" + idx);
+      if (l) l.textContent = alt >= 10500 ? `${alt.toLocaleString("vi-VN")}m (Tầng Bình Lưu 🌤️)` : `${alt.toLocaleString("vi-VN")}m (Tầng Đối Lưu ⛈️)`;
+      if (b) { b.style.color = alt >= 10500 ? "#34d399" : "#fb7185"; b.textContent = alt >= 10500 ? "🌤️ Bầu trời quang đãng" : "⛈️ Vùng nhiễu động"; }
+    }
+    function toggleNeuroBoost(btn, idx) {
+      btn.classList.toggle("active");
+      const cnt = btn.parentElement.querySelectorAll(".pill-btn.active").length;
+      const el = document.getElementById("neuroScoreText_" + idx);
+      if (el) el.textContent = `⚡ 700 nơ-ron/ngày: ${cnt * 25}%`;
+      sfxChime();
+    }
+
+    function showVoiceToast(msg) {
+      const el = document.getElementById("voiceToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // KEYBOARD & COSMOS
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes((e.target && e.target.tagName) || "")) return;
+      if (e.key === "Escape") { closeHideModal(); closeInviteModal(); closeHealingAudioModal(); closeAiDialog(); return; }
+      if (currentWorkspace !== "deck" || currentMode === "scroll") return;
+      if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(e.key)) { e.preventDefault(); nextSlide(); }
+      else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(e.key)) { e.preventDefault(); prevSlide(); }
+    });
+
+    (function initCosmosAndApp() {
+      const cv = document.getElementById("cosmosCanvas"), ctx = cv.getContext("2d");
+      const stars = Array.from({ length: 75 }, () => ({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, r: Math.random() * 1.5 + 0.4, a: Math.random(), s: Math.random() * 0.01 + 0.003 }));
+      const resize = () => { cv.width = window.innerWidth; cv.height = window.innerHeight; };
+      window.addEventListener("resize", resize); resize();
+      (function anim() {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        stars.forEach(st => {
+          st.a += st.s; if (st.a > 1 || st.a < 0.2) st.s = -st.s;
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,233,173,${st.a * 0.5})`; ctx.fill();
+        });
+        requestAnimationFrame(anim);
+      })();
+
+      const nameInp = document.getElementById("studentNameInput");
+      if (nameInp) nameInp.value = studentName;
+      try {
+        const sh = localStorage.getItem(HIDE_STORAGE_KEY);
+        if (sh) JSON.parse(sh).forEach(n => { if (Number.isInteger(n)) hiddenSlides.add(n); });
+      } catch (e) {}
+      renderAllSlides();
+      initSignaturePad();
+      drawClassRadarSvg();
+      connectClassroomWs();
+    })();
+  </script>
+</body>
+</html>
