@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KTCSxAI · Cổng Hub 1 Chạm — 6 Tinh Hoa Toàn Cầu (8101–8106)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Be Vietnam Pro', sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617 70%);
+      color: #f8fafc; min-height: 100vh; padding: 28px 20px 44px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 26px; }
+    h1 {
+      margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.3rem); font-weight: 900;
+      background: linear-gradient(90deg, #fde047, #38bdf8, #34d399);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub { color: #cbd5e1; font-size: 1rem; margin: 0 0 14px; }
+    .top-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 9px 15px;
+      border-radius: 999px; font-weight: 800; font-size: 0.9rem; cursor: pointer;
+      border: 1px solid rgba(245,196,81,0.55); background: rgba(15,23,42,0.85);
+      color: #fde047; text-decoration: none; transition: transform .15s, background .15s;
+    }
+    .btn:hover { transform: translateY(-1px); background: rgba(245,196,81,0.16); }
+    .btn-cyan { border-color: #38bdf8; color: #7dd3fc; }
+    .btn-green { border-color: #34d399; color: #6ee7b7; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 16px; margin-top: 22px;
+    }
+    .card {
+      background: rgba(15,23,42,0.84); border: 1.5px solid rgba(56,189,248,0.32);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.35);
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card-title { font-size: 1.12rem; font-weight: 900; color: #fde047; }
+    .status { font-size: 0.82rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(148,163,184,0.16); color: #cbd5e1; }
+    .status.ok { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid #10b981; }
+    .desc { color: #e2e8f0; font-size: 0.92rem; line-height: 1.5; margin: 0; }
+    .meta { font-size: 0.8rem; color: #94a3b8; }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; padding-top: 4px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: #0f172a; color: #fde047;
+      border: 1.5px solid #f5c451; padding: 10px 16px; border-radius: 12px; font-weight: 800;
+      display: none; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>🧰 CỔNG HUB 1 CHẠM — 6 TINH HOA TOÀN CẦU (KTCSxAI)</h1>
+      <p class="sub">Kiến trúc 3 Ngăn Lego (<code>core/</code> – <code>custom/</code> – <code>KTCS_BI_MAT_CA_NHAN/</code>) · 100% Chạy Cục Bộ An Toàn · Tuấn Tử Tế</p>
+      <div class="top-actions">
+        <button class="btn btn-green" onclick="scanPorts()">🔄 Kiểm Tra Cổng 8101–8106</button>
+        <a class="btn btn-cyan" href="https://kc2027.life" target="_blank" rel="noopener">🌐 Kho Chung kc2027.life</a>
+        <a class="btn btn-cyan" href="https://github.com/tuangemini/kc2027.life" target="_blank" rel="noopener">📦 GitHub kc2027.life</a>
+        <a class="btn" href="https://github.com/tuangemini/diamond-xai-2027-vault" target="_blank" rel="noopener" title="Private Repo — cần đăng nhập GitHub đã được cấp quyền 68 Học Viên">🔐 Kho Vault 68 (Private)</a>
+        <a class="btn" href="./index.html">🎬 Quay Lại Bài Giảng 22 Trang</a>
+      </div>
+    </header>
+    <section class="grid" id="appsGrid"></section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const APPS = [
+      { key: "stirling-pdf", title: "1. Stirling-PDF", port: 8101, repo: "Stirling-Tools/Stirling-PDF", desc: "Ghép, tách, nén, xoay, đóng dấu hồ sơ PDF 100% tại máy — không gửi lên web lạ.", dataDir: "KTCS_BI_MAT_CA_NHAN/pdf_workspace" },
+      { key: "actual-budget", title: "2. Actual Budget", port: 8102, repo: "actualbudget/actual", desc: "Quản trị 4 hũ tài chính gia đình riêng tư bằng SQLite cục bộ (CPU-only).", dataDir: "KTCS_BI_MAT_CA_NHAN/actual_data" },
+      { key: "memos", title: "3. Memos", port: 8103, repo: "usememos/memos", desc: "Sổ tay nhật ký biết ơn & ghi chú Ô 2 Kim Cương siêu tốc, bảo mật 100% tại máy.", dataDir: "KTCS_BI_MAT_CA_NHAN/memos_data" },
+      { key: "excalidraw", title: "4. Excalidraw Studio", port: 8104, repo: "excalidraw/excalidraw", desc: "4 mẫu sơ đồ KTCSxAI + 8 icon offline (Zalo, Messenger, FB, Gemini, AI, Drive) + xuất PNG ký tên.", dataDir: "KTCS_BI_MAT_CA_NHAN/excalidraw_saves" },
+      { key: "losslesscut", title: "5. LosslessCut", port: 8105, desktop: true, repo: "mifi/lossless-cut", desc: "Cắt video Zoom/Reels trong vài giây giữ 100% độ nét gốc, xuất thẳng sang D:\\Video\\.", dataDir: "D:\\Video\\ (Portable Desktop)" },
+      { key: "openhabittracker", title: "6. OpenHabitTracker", port: 8106, repo: "Jinjinov/OpenHabitTracker", desc: "Theo dõi 5 thói quen vàng Thân – Tâm – Trí mỗi ngày, đánh bại trì hoãn.", dataDir: "KTCS_BI_MAT_CA_NHAN/habit_data" }
+    ];
+
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg; el.style.display = "block";
+      clearTimeout(window.__tt); window.__tt = setTimeout(() => el.style.display = "none", 2600);
+    }
+
+    function copyCmd(app) {
+      const txt = `Hãy giúp tôi kế thừa ${app.title} (${app.repo}) vào kiến trúc 3 ngăn Lego: giữ nguyên core/, tùy biến trong custom/, lưu dữ liệu cá nhân trong ${app.dataDir} (ngoài Git, cấm đụng mật khẩu Chrome/Cookies/Login Data/API key, video xuất D:\\Video\\). Chạy tại cổng ${app.port}.`;
+      navigator.clipboard.writeText(txt).then(() => toast("📋 Đã copy Siêu Câu Lệnh cho " + app.title));
+    }
+
+    function render() {
+      const grid = document.getElementById("appsGrid");
+      grid.innerHTML = APPS.map((a, i) => `
+        <article class="card">
+          <div class="card-head">
+            <div class="card-title">${a.title}</div>
+            <span class="status" id="st_${a.port}">${a.desktop ? "💻 Desktop Portable" : "⏳ Cổng :" + a.port}</span>
+          </div>
+          <p class="desc">${a.desc}</p>
+          <div class="meta">📦 Lõi chuẩn: <code>${a.repo}</code><br/>🔐 Dữ liệu riêng: <code>${a.dataDir}</code></div>
+          <div class="card-actions">
+            ${a.desktop
+              ? `<span class="btn btn-cyan" style="cursor:default;">📂 core/lossless-cut/LosslessCut.exe</span>`
+              : `<a class="btn btn-green" href="http://127.0.0.1:${a.port}" target="_blank">🚀 Mở :${a.port}</a>`
+            }
+            <button class="btn" onclick='copyCmd(APPS[${i}])'>📋 Copy Lệnh 5 Khối</button>
+          </div>
+        </article>
+      `).join("");
+      scanPorts();
+    }
+
+    function scanPorts() {
+      APPS.forEach(a => {
+        if (a.desktop) return;
+        const el = document.getElementById("st_" + a.port);
+        el.textContent = "⏳ Đang quét :" + a.port;
+        el.className = "status";
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 1200);
+        fetch("http://127.0.0.1:" + a.port + "/", { mode: "no-cors", signal: ctrl.signal })
+          .then(() => { clearTimeout(t); el.textContent = "🟢 Đang chạy :" + a.port; el.className = "status ok"; })
+          .catch(() => { clearTimeout(t); el.textContent = "⚪ Chưa bật :" + a.port; el.className = "status"; });
+      });
+    }
+    render();
+  </script>
+</body>
+</html>
