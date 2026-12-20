@@ -197,7 +197,7 @@
       <button class="pill-btn" id="btnKc2027Hud" style="border:1px solid #38bdf8;color:#7dd3fc;" onclick="window.ktcsOpenKc2027Explorer()" title="Mở Kho Chung kc2027.life & MANIFEST_TONG.json">🌐 kc2027.life</button>
       <button class="pill-btn" id="btnVaultHud" style="border:1px solid #a78bfa;color:#ddd6fe;" onclick="window.ktcsOpenVault68Modal()" title="Kho Chuyên Sâu 68 Học Viên Diamond xAI 2027 (Private Repo)">🔐 Vault 68</button>
       <button class="pill-btn" id="btnHub6Hud" style="border:1px solid #34d399;color:#6ee7b7;" onclick="window.ktcsCheckHubPorts()" title="Cổng Hub 6 Tinh Hoa Toàn Cầu (8101–8106)">🧰 Hub 6 App</button>
-      <button class="pill-btn" id="btnQrPosterHud" style="border:1px solid #f5c451;color:#fde047;" onclick="window.ktcsOpenQrPoster()" title="Bật nhanh Poster QR Học Phí Diamond xAI 2027 (Phím Q)">💎 QR Học Phí (Q)</button>
+      <button class="pill-btn" id="btnQrPosterHud" style="border:1px solid #f5c451;color:#fde047;" onclick="window.ktcsOpenQrPoster()" title="Thông tin hành trình 68 học viên Diamond xAI 2027 (Phím Q)">💎 Diamond 2027 (Q)</button>
       <span class="open-folder-wrap" style="position:relative;display:inline-block;">
         <button class="pill-btn" id="btnOpenFolder" onclick="ktcsOpenFolder()" title="Mở Thư Mục Sản Phẩm">📂 Mở Thư Mục</button>
         <div id="openFolderPopover" style="display:none;position:absolute;top:115%;left:0;z-index:9999;min-width:340px;background:#0f172a;color:#e2e8f0;border:1px solid #38bdf8;border-radius:10px;padding:10px 12px;font-size:12px;box-shadow:0 12px 32px rgba(0,0,0,0.45);text-align:left;line-height:1.5;">
@@ -596,35 +596,19 @@
   
 
 
-  <!-- MODAL POSTER QR HỌC PHÍ DIAMOND xAI 2027 (PHÍM Q) -->
+  <!-- MODAL HÀNH TRÌNH DIAMOND xAI 2027 (PHÍM Q — ĐÃ GỠ THÔNG TIN TÀI KHOẢN & SĐT) -->
   <div class="modal-backdrop" id="ktcsQrPosterModal" onclick="closeModal('ktcsQrPosterModal')">
-    <div class="modal-card" style="max-width:920px;width:95vw;text-align:center;" onclick="event.stopPropagation()">
+    <div class="modal-card" style="max-width:900px;width:95vw;text-align:center;" onclick="event.stopPropagation()">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <h2 style="color:#fde047;font-size:1.2rem;font-weight:900;">💎 HÀNH TRÌNH 68 HỌC VIÊN DIAMOND xAI 2027 — POSTER QR CHÍNH THỨC</h2>
+        <h2 style="color:#fde047;font-size:1.18rem;font-weight:900;">💎 HÀNH TRÌNH 68 HỌC VIÊN DIAMOND xAI 2027</h2>
         <button type="button" class="nav-btn" onclick="closeModal('ktcsQrPosterModal')">✕ Đóng (Esc / Q)</button>
       </div>
-      <img src="../03_Anh_AI_Dien_Anh_16_9/slide_21_poster_diamond_xai.webp" alt="Poster Diamond xAI 2027" style="width:100%;max-height:56vh;object-fit:contain;border-radius:14px;border:2px solid rgba(245,196,81,0.55);background:#020617;" />
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:12px;text-align:left;">
-        <div style="background:rgba(245,196,81,0.12);border:1px solid #f5c451;border-radius:12px;padding:10px 12px;">
-          <div style="color:#fde047;font-weight:900;font-size:0.92rem;">🌟 3 Phương Án Học Phí 365 Ngày</div>
-          <div style="color:#f8fafc;font-size:0.9rem;line-height:1.55;margin-top:4px;">
-            • Trọn gói 1 lần: <strong>8,686,868đ</strong><br/>
-            • Chia 2 lần: <strong>5,678,910đ × 2 lần</strong><br/>
-            • Đồng hành tháng: <strong>1,000,000đ × 12 lần</strong>
-          </div>
-        </div>
-        <div style="background:rgba(56,189,248,0.12);border:1px solid #38bdf8;border-radius:12px;padding:10px 12px;">
-          <div style="color:#7dd3fc;font-weight:900;font-size:0.92rem;">🏦 Thông Tin Chuyển Khoản</div>
-          <div style="color:#f8fafc;font-size:0.9rem;line-height:1.55;margin-top:4px;">
-            • STK: <strong>012368.012368</strong> (Ngân hàng <strong>MB</strong>)<br/>
-            • Chủ TK: <strong>HO KINH DOANH TUAN TU TE</strong><br/>
-            • Nội dung: <em>Họ Tên + SĐT + Diamond xAI 2027</em>
-          </div>
-        </div>
-      </div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
-        <button type="button" class="btn-top btn-speak" onclick="navigator.clipboard.writeText('012368012368').then(()=>showToast('✅ Đã copy STK 012368.012368 (MB — HO KINH DOANH TUAN TU TE)'))">📋 Copy STK 012368.012368 MB</button>
-        <button type="button" class="btn-top btn-flow" onclick="closeModal('ktcsQrPosterModal');window.ktcsOpenVault68Modal()">🔐 Xem Kho Vault 68</button>
+      <img src="../03_Anh_AI_Dien_Anh_16_9/slide_21_poster_diamond_xai.webp" alt="Hành trình Diamond xAI 2027" style="width:100%;max-height:58vh;object-fit:contain;border-radius:14px;border:2px solid rgba(245,196,81,0.55);background:#020617;" />
+      <p style="color:#cbd5e1;font-size:0.92rem;line-height:1.55;margin:12px 0;">Thông tin tài khoản ngân hàng và số điện thoại cá nhân được bảo mật — anh chị em quan tâm vui lòng liên hệ trực tiếp qua trang Facebook chính thức của Tuấn Tử Tế.</p>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+        <a class="btn-top btn-speak" style="text-decoration:none;" href="https://www.facebook.com/TuanTuTeTT" target="_blank" rel="noopener">💬 Liên Hệ Facebook Tuấn Tử Tế</a>
+        <a class="btn-top btn-flow" style="text-decoration:none;" href="https://kc2027.life" target="_blank" rel="noopener">🌐 Mở Kho Chung kc2027.life</a>
+        <button type="button" class="btn-top btn-dub" onclick="closeModal('ktcsQrPosterModal');window.ktcsOpenVault68Modal()">🔐 Xem Kho Vault 68</button>
       </div>
     </div>
   </div>

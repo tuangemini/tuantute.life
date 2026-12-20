@@ -337,7 +337,7 @@
     "bullets": [
       "<strong>S – M – A – R – T rõ như ban ngày:</strong> Đồng hành trọn vẹn <strong>68 học viên tiên phong Diamond xAI 2027</strong>, tiết kiệm trung bình 101 giờ mỗi tuần cho mỗi thành viên, tạo nên hơn 357.000 giờ cộng hưởng mỗi&nbsp;năm.",
       "<strong>Không đi một mình trong đêm tối:</strong> Khi 68 người cùng chia sẻ mẫu chuẩn, cùng sửa lỗi và nâng đỡ nhau, bài toán khó của 1 người trở thành kho kinh nghiệm chung của cả tập&nbsp;thể.",
-      "<strong>Liên kết nhanh đăng ký & quà tặng học phí:</strong> <button type=\"button\" class=\"pill-btn\" style=\"border:1px solid #f5c451;color:#fde047;margin:2px 4px;\" onclick=\"window.ktcsOpenQrPoster()\">💎 QR Học Phí Diamond xAI (8,686,868đ)</button>"
+      "<strong>Tìm hiểu hành trình 68 học viên:</strong> <button type=\"button\" class=\"pill-btn\" style=\"border:1px solid #f5c451;color:#fde047;margin:2px 4px;\" onclick=\"window.ktcsOpenQrPoster()\">💎 Xem Hành Trình Diamond xAI 2027</button>"
     ],
     "cards": [
       {
@@ -1629,20 +1629,20 @@
     "title_plain": "💎 Mở Cánh Cửa Diamond xAI 2027: Đồng Hành Trọn Năm 365 Ngày Cùng Tuấn Tử Tế",
     "raw_title": "💎 Mở Cánh Cửa Diamond xAI 2027: Đồng Hành Trọn Năm 365 Ngày Cùng Tuấn Tử Tế",
     "quote": "Đầu tư vào trí tuệ là khoản đầu tư sinh lời trọn đời, chọn đúng người dẫn đường và cộng đồng tinh hoa giúp ta rút ngắn mười năm loay hoay thành một năm bứt&nbsp;phá.",
-    "caption": "Thông tin chính thức tham gia hành trình 68 học viên Diamond xAI 2027 — bấm phím Q bất cứ lúc nào để bật nhanh Poster QR học&nbsp;phí.",
+    "caption": "Hành trình 68 học viên tiên phong Diamond xAI 2027 — bấm phím Q bất cứ lúc nào để mở Poster tổng quan (đã ẩn thông tin tài khoản & số điện thoại cá nhân).",
     "bullets": [
-      "<strong>3 phương án linh hoạt phù hợp mọi gia đình:</strong> Đóng trọn gói 1 lần ưu đãi lộc phát <strong>8,686,868đ</strong> · Hoặc chia 2 đợt <strong>5,678,910đ x 2 lần</strong> · Hoặc đồng hành nhẹ nhàng <strong>1,000,000đ x 12 lần</strong>.",
-      "<strong>Thông tin chuyển khoản chính thức:</strong> Số tài khoản <strong><code>012368.012368</code> — Ngân hàng MB</strong> · Chủ tài khoản: <strong>HO KINH DOANH TUAN TU TE</strong> · Nội dung: <em>Họ Tên + SĐT + Diamond xAI 2027</em>.",
-      "<strong>Bật nhanh Poster QR (hoặc bấm phím <code>Q</code>):</strong> <button type=\"button\" class=\"pill-btn\" style=\"border:1px solid #f5c451;color:#fde047;margin:2px 4px;\" onclick=\"window.ktcsOpenQrPoster()\">💎 Mở Poster QR Học Phí (8,686,868đ)</button>"
+      "<strong>365 ngày đồng hành toàn diện:</strong> Cùng nhau rèn luyện <strong>Thân khỏe – Tâm an – Trí sáng – Làm chủ xAI</strong> theo nhịp độ thực tế của người Việt tuổi 39–58.",
+      "<strong>Kết nối bảo mật &amp; văn minh:</strong> Thông tin tài khoản ngân hàng và số điện thoại cá nhân được bảo mật; anh chị em quan tâm vui lòng nhắn qua <strong>Facebook chính thức của Tuấn Tử Tế</strong>.",
+      "<strong>Mở Poster hành trình (hoặc bấm phím <code>Q</code>):</strong> <button type=\"button\" class=\"pill-btn\" style=\"border:1px solid #f5c451;color:#fde047;margin:2px 4px;\" onclick=\"window.ktcsOpenQrPoster()\">💎 Xem Poster Diamond xAI 2027</button>"
     ],
     "cards": [
       {
         "before": "Do dự mãi trước cơ hội nâng cấp bản thân rồi để năm 2027 trôi qua như&nbsp;cũ",
-        "after": "Mở cánh cửa Diamond xAI 2027 với mức đầu tư lộc phát 8,686,868đ trọn 365&nbsp;ngày"
+        "after": "Mở cánh cửa Diamond xAI 2027 đồng hành trọn 365 ngày cùng cộng đồng tinh hoa"
       },
       {
         "before": "Ngại áp lực tài chính khi đóng một&nbsp;lần",
-        "after": "Linh hoạt chọn phương án 5,678,910đ x 2 lần hoặc 1,000,000đ x 12 lần nhẹ&nbsp;nhàng"
+        "after": "Trao đổi trực tiếp qua kênh chính thức để chọn lộ trình phù hợp nhất với gia đình"
       },
       {
         "before": "Băn khoăn không biết có theo kịp công nghệ hay&nbsp;không",
@@ -1666,8 +1666,8 @@
         "thumb": "../03_Anh_AI_Dien_Anh_16_9/slide_21.webp"
       }
     ],
-    "script": "Đầu tư vào trí tuệ là khoản đầu tư sinh lời trọn đời, chọn đúng cộng đồng tinh hoa giúp ta rút ngắn mười năm loay hoay thành một năm bứt phá. Cánh cửa Diamond xAI hai nghìn không trăm hai mươi bảy đang rộng mở chào đón sáu mươi tám thành viên tiên phong với ba lựa chọn vô cùng linh hoạt: trọn gói tám triệu sáu trăm tám mươi sáu nghìn tám trăm sáu mươi tám đồng, hoặc chia hai lần, hoặc một triệu đồng mỗi tháng. Anh chị em có thể bấm phím Q trên màn hình để quét mã QR chính thức của Hộ Kinh Doanh Tuấn Tử Tế.",
-    "script_spoken": "Đầu tư vào trí tuệ là khoản đầu tư sinh lời trọn đời, chọn đúng cộng đồng tinh hoa giúp ta rút ngắn mười năm loay hoay thành một năm bứt phá. Cánh cửa Đai mần ích ây ai hai nghìn không trăm hai mươi bảy đang rộng mở chào đón sáu mươi tám thành viên tiên phong với ba lựa chọn vô cùng linh hoạt: trọn gói tám triệu sáu trăm tám mươi sáu nghìn tám trăm sáu mươi tám đồng, hoặc chia hai lần, hoặc một triệu đồng mỗi tháng. Anh chị em có thể bấm phím Q trên màn hình để quét mã QR chính thức của Hộ Kinh Doanh Tuấn Tử Tế.",
+    "script": "Đầu tư vào trí tuệ là khoản đầu tư sinh lời trọn đời, chọn đúng cộng đồng tinh hoa giúp ta rút ngắn mười năm loay hoay thành một năm bứt phá. Cánh cửa Diamond xAI hai nghìn không trăm hai mươi bảy đang rộng mở chào đón sáu mươi tám thành viên tiên phong cùng đồng hành trọn ba trăm sáu mươi lăm ngày rèn Thân, Tâm, Trí và làm chủ ích ây ai. Anh chị em quan tâm vui lòng kết nối trực tiếp qua trang Facebook chính thức của Tuấn Tử Tế.",
+    "script_spoken": "Đầu tư vào trí tuệ là khoản đầu tư sinh lời trọn đời, chọn đúng cộng đồng tinh hoa giúp ta rút ngắn mười năm loay hoay thành một năm bứt phá. Cánh cửa Đai mần ích ây ai hai nghìn không trăm hai mươi bảy đang rộng mở chào đón sáu mươi tám thành viên tiên phong cùng đồng hành trọn ba trăm sáu mươi lăm ngày rèn Thân, Tâm, Trí và làm chủ ích ây ai. Anh chị em quan tâm vui lòng kết nối trực tiếp qua trang Facebook chính thức của Tuấn Tử Tế.",
     "youtube_url": "https://www.youtube.com/watch?v=8S0FDjFBj8o",
     "youtube_title": "How to sound smart in your TEDx Talk | Will Stephen | TEDxNewYork",
     "youtube_author": "TEDx",
