@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="vi" data-menu-hidden="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12 Tương Phản Sống Tự Chủ Tuổi Trung Niên Kỷ Nguyên AI (38–58 Tuổi)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&display=swap" rel="stylesheet" />
+  <!-- Open-Source Img Comparison Slider (sneas/img-comparison-slider) -->
+  <link rel="stylesheet" href="https://unpkg.com/img-comparison-slider@8/dist/styles.css" />
+  <script defer src="https://unpkg.com/img-comparison-slider@8/dist/index.js"></script>
+  <style>
+    :root {
+      --font-scale: 1.08;
+      --bg-deep: #030712;
+      --bg-panel: rgba(15, 23, 42, 0.88);
+      --left-bg: rgba(15, 23, 42, 0.92);
+      --left-border: rgba(100, 116, 139, 0.45);
+      --left-text: #cbd5e1;
+      --left-accent: #94a3b8;
+      --right-bg: linear-gradient(145deg, rgba(41, 30, 12, 0.94), rgba(10, 36, 30, 0.94));
+      --right-border: rgba(245, 158, 11, 0.55);
+      --right-text: #fffbeb;
+      --gold: #f59e0b;
+      --gold-light: #fcd34d;
+      --emerald: #10b981;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 75% 8%, rgba(245, 158, 11, 0.14), transparent 40%),
+                  radial-gradient(circle at 18% 85%, rgba(16, 185, 129, 0.10), transparent 45%),
+                  linear-gradient(160deg, #020617 0%, #0b1120 55%, #030712 100%);
+      color: #f8fafc;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      font-size: calc(16px * var(--font-scale));
+      overflow-x: hidden;
+    }
+
+    /* Canvas FX */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 90;
+    }
+
+    /* Top Hover Sensor & Floating Menu Pill (V21.3 Clean Stage Standard) */
+    #fsTopHoverSensor {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 16px;
+      z-index: 95;
+    }
+    .menu-toggle-pill {
+      position: fixed;
+      top: 10px;
+      right: 12px;
+      z-index: 110;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(12px);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle-pill:hover { opacity: 1; transform: translateY(-1px); background: rgba(15, 23, 42, 0.96); }
+
+    .hud-topbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(2, 6, 23, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+      padding: 8px 132px 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html[data-menu-hidden="1"] .hud-topbar {
+      transform: translateY(-105%);
+      pointer-events: none;
+    }
+
+    .hud-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .hud-btn, .hud-select {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hud-btn:hover { border-color: var(--gold); color: #fff; }
+    .hud-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #020617;
+      border-color: #fde68a;
+      font-weight: 800;
+    }
+
+    /* Main Clean Stage */
+    .stage-shell {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 14px 18px 22px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: padding-top 0.3s ease;
+    }
+    html[data-menu-hidden="0"] .stage-shell { padding-top: 62px; }
+
+    /* Clean Full-Width Slide Title Header */
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .slide-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-right: 112px;
+    }
+    .slide-title {
+      margin: 0;
+      font-family: 'Playfair Display', 'Be Vietnam Pro', serif;
+      font-size: clamp(1.35rem, 2.5vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.18;
+      background: linear-gradient(90deg, #ffffff 0%, #fde68a 52%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      flex: 1;
+    }
+    .progress-track {
+      height: 5px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.8);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #10b981);
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* Mode Switcher Bar (Clean, subtle) */
+    .stage-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .mode-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.72);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .mode-pill {
+      border: 0;
+      background: transparent;
+      color: #94a3b8;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .mode-pill[aria-selected="true"] {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #020617;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    /* Pair Container: Visual + Contrast Cards */
+    .stage-split-pair {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+    .stage-split-pair.stacked .visual-stage,
+    .stage-split-pair.stacked .contrast-grid {
+      width: min(100%, calc(54dvh * 16 / 9));
+      margin: 0 auto;
+    }
+    .stage-split-pair.beside {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    .stage-split-pair.beside .visual-stage {
+      width: 100%;
+      margin: 0;
+      display: flex;
+      align-items: stretch;
+    }
+    .stage-split-pair.beside .visual-aspect {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+    }
+    .stage-split-pair.beside .contrast-grid {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 10px;
+      height: 100%;
+      position: relative;
+    }
+    .stage-split-pair.beside .contrast-grid.axis-horizontal::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, #fbbf24 0%, rgba(251, 191, 36, 0.25) 100%);
+      pointer-events: none;
+    }
+    .stage-split-pair.beside .side-card {
+      padding: 13px 16px;
+      gap: 6px;
+      justify-content: center;
+    }
+    .stage-split-pair.beside .side-quote {
+      font-size: 0.96rem;
+      line-height: 1.38;
+    }
+    .stage-split-pair.beside .traits-list {
+      gap: 4px;
+      font-size: 0.82rem;
+      line-height: 1.35;
+    }
+
+    /* Visual Centerpiece (16:9 Flow Illustration or Dynamic Split SVG) */
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      margin: 0 auto;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      background: #070d1b;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .visual-aspect {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #060b16;
+    }
+    .visual-aspect img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Split Overlay Labels on top of Flow 16:9 image */
+    .split-badges-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .split-badges-overlay.axis-horizontal {
+      grid-template-columns: 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+    .split-zone {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 18px;
+    }
+    .split-zone.left {
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.65) 0%, transparent 32%, transparent 65%, rgba(2, 6, 23, 0.78) 100%);
+      border-right: 2px dashed rgba(248, 250, 252, 0.35);
+    }
+    .split-zone.right {
+      background: linear-gradient(to bottom, rgba(20, 14, 4, 0.52) 0%, transparent 32%, transparent 65%, rgba(4, 24, 18, 0.75) 100%);
+      align-items: flex-end;
+      text-align: right;
+    }
+    .split-badges-overlay.axis-horizontal .split-zone.top-above {
+      background: linear-gradient(to bottom, rgba(20, 14, 4, 0.55) 0%, transparent 45%, rgba(245, 158, 11, 0.08) 100%);
+      border-bottom: 3px solid #fbbf24;
+      box-shadow: inset 0 -10px 24px -12px rgba(251, 191, 36, 0.7);
+      align-items: flex-start;
+    }
+    .split-badges-overlay.axis-horizontal .split-zone.bottom-below {
+      background: linear-gradient(to top, rgba(2, 6, 23, 0.78) 0%, transparent 50%);
+      justify-content: flex-end;
+      align-items: flex-start;
+    }
+    .zone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+    }
+    .zone-chip.left {
+      background: rgba(30, 41, 59, 0.85);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+    .zone-chip.right {
+      background: rgba(245, 158, 11, 0.9);
+      color: #020617;
+      border: 1px solid #fef08a;
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.4);
+    }
+    .vs-medallion {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #020617;
+      font-weight: 900;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #fffbeb;
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.65);
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Interactive Wipe Slider Mode */
+    .wipe-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    img-comparison-slider {
+      width: 100%;
+      height: 100%;
+      display: block;
+      --divider-width: 3px;
+      --divider-color: #fbbf24;
+      --default-handle-color: #fbbf24;
+      --default-handle-width: 48px;
+    }
+    .wipe-layer {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .wipe-layer.old-filter img, .wipe-layer.old-filter svg {
+      filter: grayscale(85%) contrast(0.95) brightness(0.75);
+    }
+    .wipe-layer.new-filter img, .wipe-layer.new-filter svg {
+      filter: saturate(1.18) contrast(1.06) brightness(1.05);
+    }
+    .wipe-caption {
+      position: absolute;
+      bottom: 14px;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      max-width: 44%;
+      backdrop-filter: blur(10px);
+    }
+    .wipe-caption.left { left: 16px; background: rgba(15, 23, 42, 0.88); color: #cbd5e1; border: 1px solid #64748b; }
+    .wipe-caption.right { right: 16px; background: rgba(20, 40, 28, 0.9); color: #fde68a; border: 1px solid #f59e0b; text-align: right; }
+    .wipe-wrap.axis-horizontal .wipe-caption { max-width: 72%; text-align: left; }
+    .wipe-wrap.axis-horizontal .wipe-caption.top { top: 14px; bottom: auto; left: 16px; right: auto; }
+    .wipe-wrap.axis-horizontal .wipe-caption.bottom { bottom: 14px; top: auto; left: 16px; right: auto; }
+
+    /* Dual Contrast Comparison Cards below Visual */
+    .contrast-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .side-card {
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .side-card.left {
+      background: var(--left-bg);
+      border: 1px solid var(--left-border);
+      color: var(--left-text);
+    }
+    .side-card.right {
+      background: var(--right-bg);
+      border: 1.5px solid var(--right-border);
+      color: var(--right-text);
+      box-shadow: 0 12px 32px -8px rgba(245, 158, 11, 0.22);
+    }
+    .side-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .side-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .side-tag.left { background: rgba(100, 116, 139, 0.25); color: #cbd5e1; }
+    .side-tag.right { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .side-quote {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+    .side-card.left .side-quote { color: #e2e8f0; }
+    .side-card.right .side-quote { color: #fef3c7; }
+    .traits-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .traits-list li { display: flex; align-items: flex-start; gap: 8px; }
+
+    /* Deep Coaching / Action Drawer (Mode 3 or expandable) */
+    .coaching-panel {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr 1fr;
+      gap: 14px;
+    }
+    .coach-box {
+      border-radius: 18px;
+      padding: 16px 18px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .coach-box.gold { border-color: rgba(245, 158, 11, 0.45); background: rgba(30, 22, 10, 0.72); }
+    .coach-box.emerald { border-color: rgba(16, 185, 129, 0.45); background: rgba(6, 30, 24, 0.72); }
+    .coach-box.cyan { border-color: rgba(56, 189, 248, 0.45); background: rgba(8, 25, 42, 0.78); }
+    .coach-label { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .coach-text { font-size: 0.9rem; line-height: 1.55; color: #e2e8f0; margin: 0; }
+    .prompt-pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      background: rgba(2, 6, 23, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 10px;
+      padding: 10px;
+      color: #bae6fd;
+      max-height: 110px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+
+    /* Gallery Mode (All 17 Poster Grid) */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+    }
+    .gallery-card {
+      border-radius: 18px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .gallery-card:hover { transform: translateY(-4px); border-color: #fbbf24; }
+    .gallery-thumb { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #020617; flex-shrink: 0; }
+    .gallery-thumb img, .gallery-thumb svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .gallery-mini-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.76rem;
+      line-height: 1.38;
+    }
+    .mini-left { padding: 8px; border-radius: 10px; background: rgba(30, 41, 59, 0.75); color: #cbd5e1; }
+    .mini-right { padding: 8px; border-radius: 10px; background: rgba(245, 158, 11, 0.14); color: #fde68a; border: 1px solid rgba(245, 158, 11, 0.28); }
+
+    /* Vertical Continuous Mouse-Wheel Mode */
+    .v-scroll-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      padding-bottom: 48px;
+    }
+    .v-card-section {
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .v-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .v-card-title {
+      margin: 0;
+      font-family: 'Playfair Display', 'Be Vietnam Pro', serif;
+      font-size: clamp(1.2rem, 2vw, 1.7rem);
+      font-weight: 900;
+      color: #fef3c7;
+    }
+    .v-dots-rail {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 80;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 8px 5px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.25);
+      backdrop-filter: blur(8px);
+    }
+    .v-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.45);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .v-dot.active { background: #fbbf24; transform: scale(1.35); box-shadow: 0 0 10px #f59e0b; }
+
+    /* Horizontal Mouse-Wheel Scroll Cinema Mode */
+    .h-scroll-shell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .h-scroll-hint {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 12px;
+      padding: 7px 14px;
+    }
+    .h-scroll-track {
+      display: flex;
+      flex-direction: row;
+      gap: 24px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x proximity;
+      padding: 6px 4px 16px;
+      scrollbar-width: thin;
+      scrollbar-color: #f59e0b #0f172a;
+    }
+    .h-scroll-track::-webkit-scrollbar { height: 10px; }
+    .h-scroll-track::-webkit-scrollbar-track { background: #0f172a; border-radius: 999px; }
+    .h-scroll-track::-webkit-scrollbar-thumb { background: linear-gradient(90deg, #f59e0b, #10b981); border-radius: 999px; }
+    .h-slide-panel {
+      flex: 0 0 min(88vw, 1160px);
+      scroll-snap-align: center;
+      background: rgba(11, 17, 32, 0.84);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .h-slide-panel .visual-stage { width: 100%; }
+    .h-slide-panel .stage-split-pair.beside { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+
+    /* Bottom Navigation & Self-Reflection Bar */
+    .bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .nav-cluster { display: flex; align-items: center; gap: 8px; }
+    .nav-btn {
+      background: rgba(30, 41, 59, 0.92);
+      color: #f8fafc;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 8px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .nav-btn:hover:not(:disabled) { background: #f59e0b; color: #020617; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .reflect-btn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(2, 6, 23, 0.75);
+      color: #cbd5e1;
+      transition: all 0.2s ease;
+    }
+    .reflect-btn.picked-left { background: #475569; color: #fff; border-color: #94a3b8; }
+    .reflect-btn.picked-right { background: linear-gradient(135deg, #f59e0b, #10b981); color: #020617; border-color: #fde68a; font-weight: 800; }
+
+    .toast-box {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid #f59e0b;
+      color: #fef3c7;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .stage-split-pair.beside { grid-template-columns: 1fr; }
+      .stage-split-pair.beside .contrast-grid.axis-horizontal::after { display: none; }
+      .contrast-grid, .coaching-panel { grid-template-columns: 1fr; }
+      .slide-title-row { padding-right: 0; }
+      .visual-aspect { max-height: 44dvh; }
+      .wipe-caption { max-width: 48%; font-size: 0.74rem; }
+    }
+  </style>
+  <link rel="icon" type="image/jpeg" href="../../avatar.jpg" />
+</head>
+<body>
+  <canvas id="fxCanvas"></canvas>
+  <div id="fsTopHoverSensor" onmouseenter="showMenuTemporarily()"></div>
+  <button class="menu-toggle-pill" id="menuToggleBtn" onclick="toggleMenuPin()">☰ Menu</button>
+
+  <header class="hud-topbar" id="hudTopbar" onmouseleave="scheduleHideMenu()">
+    <div class="hud-group">
+      <button class="hud-btn" onclick="openVersionsArchive()" title="Mở Kho Tất Cả Phiên Bản Bài Giảng KTCSxAI">📚 Kho Phiên Bản</button>
+      <select class="hud-select" id="slideSelect" onchange="goTo(parseInt(this.value,10))"></select>
+      <button class="hud-btn" id="btnVoiceMale" onclick="setVoice('male')">👨 Nam</button>
+      <button class="hud-btn active" id="btnVoiceFemale" onclick="setVoice('female')">👩 Nữ</button>
+      <button class="hud-btn" id="btnSpeak" onclick="toggleSpeak()">▶ Đọc Trang</button>
+    </div>
+    <div class="hud-group">
+      <button class="hud-btn" onclick="scaleFont(-0.08)">A-</button>
+      <span id="fontScaleLabel" style="font-size:0.78rem;font-weight:800;color:#fcd34d;">108%</span>
+      <button class="hud-btn" onclick="scaleFont(0.08)">A+</button>
+      <button class="hud-btn" onclick="triggerCelebration()">🎉 Pháo Hoa</button>
+      <button class="hud-btn" onclick="exportSummaryCard()">📝 Thẻ Cam Kết</button>
+      <button class="hud-btn" onclick="toggleFullscreen()">⛶ Toàn Màn Hình</button>
+    </div>
+  </header>
+
+  <main class="stage-shell">
+    <!-- Clean 100% Title Header -->
+    <div class="slide-header">
+      <div class="slide-title-row">
+        <h1 class="slide-title" id="slideTitle">...</h1>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 6%"></div>
+      </div>
+    </div>
+
+    <!-- Mode Switcher & Score Pill -->
+    <div class="stage-toolbar">
+      <div class="mode-pills" role="tablist">
+        <button class="mode-pill" role="tab" aria-selected="true" data-view="split" onclick="setViewMode('split')">🎭 Từng Trang</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="vertical" onclick="setViewMode('vertical')">📜 Cuộn Dọc Chuột</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="horizontal" onclick="setViewMode('horizontal')">➡️ Cuộn Ngang Chuột</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="wipe" onclick="setViewMode('wipe')">↔️ Kéo So Sánh</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="coach" onclick="setViewMode('coach')">💡 Chuyển Hóa &amp; AI</button>
+        <button class="mode-pill" role="tab" aria-selected="false" data-view="gallery" onclick="setViewMode('gallery')">🗂️ Lưới Tổng</button>
+      </div>
+      <div class="hud-group">
+        <button class="hud-btn" id="btnLayoutAlign" onclick="toggleLayoutAlign()" title="Đổi bố cục chữ Ngang Bên Ảnh hoặc Dưới Ảnh">◫ Bố Cục: Ngang Ảnh</button>
+        <button class="hud-btn" id="btnWheelFlip" onclick="toggleWheelFlip()" title="Bật/Tắt lăn chuột chuyển trang ở chế độ Từng Trang">🖱️ Lăn Chuột: BẬT</button>
+        <span id="scoreBadge" style="font-size:0.8rem;font-weight:700;color:#6ee7b7;background:rgba(16,185,129,0.14);border:1px solid rgba(16,185,129,0.35);padding:5px 12px;border-radius:999px;">
+          🌟 Đã chuyển hóa: <strong id="transformedCount">0</strong>/<span id="totalCount">17</span>
+        </span>
+        <button class="hud-btn" onclick="toggleSpeak()" id="quickSpeakBtn" style="border-color:rgba(245,158,11,0.45);color:#fde68a;">🔊 Nghe Giảng</button>
+      </div>
+    </div>
+
+    <!-- Dynamic View Container -->
+    <section id="stageBody" style="display:flex;flex-direction:column;gap:14px;flex:1;"></section>
+
+    <!-- Bottom Controls & Self-Check -->
+    <footer class="bottom-bar">
+      <div class="nav-cluster">
+        <button class="nav-btn" id="btnPrev" onclick="prevSlide()">◀ Trang Trước</button>
+        <span id="counterLabel" style="font-size:0.86rem;font-weight:800;color:#fcd34d;min-width:74px;text-align:center;">01 / 17</span>
+        <button class="nav-btn" id="btnNext" onclick="nextSlide()">Trang Sau ▶</button>
+      </div>
+      <div class="nav-cluster" id="reflectionCluster">
+        <span style="font-size:0.78rem;color:#94a3b8;">Tự soi chiếu bản thân:</span>
+        <button class="reflect-btn" id="btnPickLeft" onclick="markSelf('left')">🌧️ Đang ở bên Trái</button>
+        <button class="reflect-btn" id="btnPickRight" onclick="markSelf('right')">☀️ Chọn bên Phải (xAI)</button>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast-box" id="toastBox"></div>
+
+  <script>
+    const DECK = {"title": "12 Tương Phản Sống Tự Chủ Tuổi Trung Niên Kỷ Nguyên AI (38–58 Tuổi)", "subtitle": "Chủ đề nóng nhất của thế hệ trung niên Việt Nam: Sức khỏe • Tài chính • Thế hệ kẹp giữa • Khiên chắn số • Làm chủ xAI", "author": "Nguyễn Anh Tuấn (Tuấn Tử Tế) • Kiến Tạo Cuộc Sống xAI", "flow_style": "vnexpress_editorial", "split_axis": "vertical", "items": [{"index": 1, "pillar": "Cú Sốc Công Nghệ AI", "title": "Biến AI Thành Trợ Lý Đắc Lực vs. Sợ AI Đào Thải & Tụt Hậu", "left_label": "KHỦNG HOẢNG BỊ ĐỘNG • SỢ CÔNG NGHỆ", "left_quote": "Tuổi 50 rồi, mắt kém, tiếng Anh không rành, học sao nổi AI — chắc sớm muộn cũng bị lớp trẻ thay thế!", "left_traits": ["Né tránh công cụ mới vì sợ bấm nhầm, sợ mất mặt trước đồng nghiệp trẻ", "Vẫn làm báo cáo, soạn văn bản thủ công 4 tiếng mỗi tối kiệt sức", "Mang nỗi lo âm ỉ bị cắt giảm nhân sự khi doanh nghiệp chuyển đổi số"], "right_label": "TÁI SINH TỰ CHỦ • LÀM CHỦ xAI", "right_quote": "Kinh nghiệm 20 năm của tôi cộng thêm trợ lý AI nói tiếng Việt giúp tôi làm nhanh gấp 5 lần và ung dung hơn bao giờ hết!", "right_traits": ["Dùng AI gõ tiếng Việt tự nhiên như trò chuyện với thư ký riêng 24/7", "Giải phóng 2–3 giờ việc hành chính mỗi ngày để dành cho gia đình", "Kết hợp sự từng trải sâu sắc với tốc độ của AI thành lợi thế không thể thay thế"], "coach_insight": "AI không thay thế người tuổi 40–58; người biết dùng AI mới là người vượt lên. Kinh nghiệm sống và sự thấu hiểu con người của bạn là kho báu mà máy móc không bao giờ có — AI chỉ là đôi cánh giúp bạn bay nhẹ nhàng hơn.", "vrace_action": "Giữa giờ nghỉ trưa hôm nay, dành đúng 10 phút nhờ Trợ lý AI viết giúp 1 email hoặc tóm tắt 1 tài liệu dài thay vì tự làm thủ công.", "ai_prompt": "Tôi 48 tuổi, làm việc trong lĩnh vực [Ngành nghề]. Hãy đóng vai Trợ lý cá nhân thân thiện, hướng dẫn tôi bằng tiếng Việt thật đơn giản 3 việc tôi có thể nhờ bạn làm giúp ngay hôm nay để tiết kiệm 2 giờ làm việc.", "left_visual": "Stressed Vietnamese office worker age 50 overwhelmed by towering dark glowing computer screens and tangled cables in a cold gray dim room, anxious posture", "right_visual": "Confident smiling Vietnamese professional age 50 sitting in a warm sunlit modern workspace, effortlessly gesturing at a sleek glowing golden holographic AI assistant beside a cup of Vietnamese tea", "svg_icon": "cpu", "image_webp": "./img/contrast_01.webp", "image_png": "./img/contrast_01.webp", "has_flow_image": true}, {"index": 2, "pillar": "Dự Án Tuổi Già & Sức Khỏe", "title": "Chủ Động Tái Sinh Sức Khỏe vs. Phó Mặc Cho Bệnh Mạn Tính", "left_label": "CHỮA BỆNH BỊ ĐỘNG • MỆT MỎI", "left_quote": "Qua tuổi 45 ai chẳng đau lưng, mỡ máu, mất ngủ — cứ uống thuốc cầm chừng thôi, tuổi già nó vậy!", "left_traits": ["Ngồi ì trước màn hình 10 tiếng, tối về dán mắt vào điện thoại tới khuya", "Chỉ đi khám khi cơ thể đã đau nhức báo động đỏ", "Xem sự rệu rã, thiếu năng lượng là chuyện bình thường của tuổi trung niên"], "right_label": "TỰ CHỦ SỨC KHỎE • 5H30 TÁI SINH", "right_quote": "Chăm sóc thân thể khỏe mạnh hôm nay chính là món quà lớn nhất để không bao giờ trở thành gánh nặng cho con cháu!", "right_traits": ["5h30 sáng xỏ giày đi bộ hoặc chạy nhẹ 3–5km cùng cộng đồng Vrace", "Tầm soát sức khỏe định kỳ, ăn nhẹ bụng, ngủ sâu giấc mỗi đêm", "Tràn đầy sinh lực, da dẻ hồng hào, tinh thần minh mẫn như trẻ lại 10 tuổi"], "coach_insight": "Ở tuổi trung niên, sức khỏe không còn là chuyện 'có thì tốt' mà là dự án sinh tử số 1. Một cơ thể khỏe mạnh giúp bạn tự do đi bất cứ đâu mình thích và giữ trọn phẩm giá tự chủ suốt nửa sau cuộc đời.", "vrace_action": "Đặt giày thể thao sẵn ngay cửa tối nay; sáng mai 5h30 hoàn thành ít nhất 3km trên Vrace và khoe nụ cười rạng rỡ vào nhóm Zalo.", "ai_prompt": "Tôi [Tuổi] tuổi, thường bị [mỏi vai gáy/mỡ máu/ngủ chập chờn]. Hãy thiết kế giúp tôi lịch sinh hoạt 30 phút buổi sáng an toàn cho khớp gối và thực đơn ăn tối nhẹ bụng kiểu Việt Nam trong 7 ngày.", "left_visual": "Fatigued middle-aged Vietnamese man slumped on a gray sofa surrounded by medicine bottles, blood pressure monitor, and heavy slate rain clouds outside", "right_visual": "Radiant energetic Vietnamese couple aged 50 jogging happily together along a golden sunrise lakeside park in Vietnam, lush green trees and warm morning rays", "svg_icon": "heart", "image_webp": "./img/contrast_02.webp", "image_png": "./img/contrast_02.webp", "has_flow_image": true}, {"index": 3, "pillar": "Tự Chủ Tài Chính Dưỡng Già", "title": "Xây Quỹ Tự Chủ Bình An vs. Dồn Hết Cho Con Rồi Lo Âu", "left_label": "PHỤ THUỘC & LO MÒN MỎI", "left_quote": "Cha mẹ hy sinh tất cả cho con mua nhà, khởi nghiệp; sau này về già có sao thì con nó nuôi mình...", "left_traits": ["Rút cạn quỹ dưỡng già để lo cho con đã trưởng thành", "Sống trong nỗi lo canh cánh mỗi khi vật giá leo thang hay ốm đau", "Vô tình tạo áp lực vô hình lên vai thế hệ con cái và dễ sinh tủi thân"], "right_label": "TỰ CHỦ TÀI CHÍNH • AN NHIÊN", "right_quote": "Tôi yêu con bằng trí tuệ: giữ vững quỹ dưỡng già tự chủ để cha mẹ sống ung dung và con cái tự do bay cao!", "right_traits": ["Tách bạch rõ ràng Quỹ Hưu Trí An Toàn, Quỹ Y Tế và Quỹ Tận Hưởng", "Dùng AI lập bảng theo dõi dòng tiền thụ động và chi tiêu khoa học", "Tự tin tận hưởng tuổi trung niên mà không phải ngửa tay nhờ vả ai"], "coach_insight": "Khảo sát năm 2025–2026 cho thấy gần 90% người Việt trung niên hiện đại chọn tư duy 'Không làm gánh nặng cho con'. Yêu thương con đúng cách nhất là dạy con tự lập và giữ cho chính mình một bến đỗ tài chính vững vàng.", "vrace_action": "Mở sổ tay hoặc bảng tính tối nay, ghi rõ 3 con số: chi phí sống tối thiểu hàng tháng, quỹ dự phòng y tế hiện có và mục tiêu dòng tiền tự chủ.", "ai_prompt": "Tôi [Tuổi] tuổi, dự kiến nghỉ hưu sau [Số năm] năm, chi phí sinh hoạt gia đình hiện khoảng [Số tiền] triệu/tháng. Hãy giúp tôi lập khung phân bổ tài chính an toàn theo 3 quỹ: Sinh hoạt – Y tế dự phòng – Tận hưởng.", "left_visual": "Worried Vietnamese middle-aged woman sitting at a dimly lit table with an empty piggy bank and scattered bills, gray anxious atmosphere", "right_visual": "Serene smiling Vietnamese couple aged 52 relaxing on a sunlit wooden veranda with warm tea, surrounded by symbolic golden harvest jars and blooming bonsai representing financial peace", "svg_icon": "vault", "image_webp": "./img/contrast_03.webp", "image_png": "./img/contrast_03.webp", "has_flow_image": true}, {"index": 4, "pillar": "Áp Lực Thế Hệ Kẹp Giữa", "title": "Đặt Ranh Giới & San Sẻ vs. Kiệt Sức Gánh Cả Hai Đầu", "left_label": "THẾ HỆ KẸP GIỮA • KIỆT SỨC", "left_quote": "Trên thì cha mẹ già hay ốm, dưới thì con cái học hành, giữa thì công việc đè nặng — tôi không dám nghỉ một ngày!", "left_traits": ["Ôm đồm mọi việc nhà, chăm sóc cha mẹ và lo cho con một mình không dám nhờ", "Luôn đặt bản thân ở vị trí cuối cùng cho đến khi kiệt quệ tâm trí", "Dễ cáu gắt với chính những người thân yêu nhất vì quá tải"], "right_label": "SAN SẺ THÔNG MINH • GIỮ NGUỒN LỰC", "right_quote": "Tôi phải đeo mặt nạ dưỡng khí cho mình trước! Biết phân công, nhờ hỗ trợ và giữ khoảng lặng tái tạo mỗi ngày.", "right_traits": ["Họp gia đình chia sẻ trách nhiệm công bằng giữa anh chị em và con cái", "Dùng công nghệ & dịch vụ hỗ trợ để giảm tải việc nhà lặp đi lặp lại", "Dành riêng 45 phút mỗi sáng cho bản thân nạp pin trước khi chăm lo ai khác"], "coach_insight": "Thế hệ 40–55 tuổi được gọi là 'Thế hệ Kẹp giữa' (Sandwich Generation). Nhưng bạn là chiếc cầu nâng đỡ cả hai thế hệ — nếu cây cầu gãy vì quá tải, cả hai đầu đều chông chênh. Chăm sóc chính mình không phải ích kỷ, mà là trách nhiệm cao nhất!", "vrace_action": "Tối nay hãy nói lời nhờ hỗ trợ 1 việc nhà cụ thể với bạn đời hoặc con cái thay vì âm thầm làm hết rồi mệt mỏi.", "ai_prompt": "Tôi đang chịu áp lực 'thế hệ kẹp giữa' vừa chăm cha mẹ lớn tuổi, vừa lo cho con và đi làm toàn thời gian. Hãy giúp tôi viết 1 lời mở đầu ấm áp, không trách móc để họp gia đình cùng phân chia việc chăm sóc hợp lý.", "left_visual": "Exhausted middle-aged Vietnamese adult crouching under two heavy dark stone slabs pressing from above and below in a gloomy corridor", "right_visual": "Balanced smiling Vietnamese adult standing upright in a bright sunlit home courtyard, family members warmly joining hands together to share daily tasks harmoniously", "svg_icon": "scale", "image_webp": "./img/contrast_04.webp", "image_png": "./img/contrast_04.webp", "has_flow_image": true}, {"index": 5, "pillar": "Khiên Chắn Thời Đại Số", "title": "Tỉnh Táo Kiểm Chứng vs. Sập Bẫy Deepfake & Thần Dược", "left_label": "CẢ TIN MẠNG XÃ HỘI • RỦI RO CAO", "left_quote": "Thấy cuộc gọi video đúng mặt người thân hỏi vay tiền gấp, rồi quảng cáo thuốc gia truyền chữa bách bệnh nên tôi chuyển khoản ngay...", "left_traits": ["Dễ tin lời quảng cáo thực phẩm chức năng 'thổi phồng công dụng' trên mạng", "Hoảng hốt chuyển tiền khi gặp kịch bản giả danh công an, ngân hàng hay Deepfake", "Chia sẻ tin giả gây hoang mang trong nhóm Zalo gia đình mà chưa kiểm chứng"], "right_label": "KHIÊN CHẮN SỐ • TỈNH TÁO XÁC MINH", "right_quote": "Nguyên tắc thép 3 giây: Dừng lại – Gọi xác minh bằng số cũ – Hỏi AI kiểm tra dấu hiệu lừa đảo trước mọi giao dịch!", "right_traits": ["Luôn gọi lại bằng số điện thoại thường hoặc hỏi câu mật khẩu gia đình", "Dùng AI kiểm tra thành phần thuốc và tra cứu nguồn tin chính thống", "Trở thành 'người gác cổng thông thái' bảo vệ tài sản cho cả cha mẹ và người thân"], "coach_insight": "Năm 2025–2026 bùng nổ lừa đảo giọng nói và hình ảnh AI (Deepfake) cùng bẫy hội thảo thực phẩm chức năng nhắm thẳng vào túi tiền tích cóp của người trung niên. Bình tĩnh chậm lại 5 phút có thể cứu cả gia tài tích lũy 20 năm!", "vrace_action": "Thống nhất ngay 1 'từ khóa bí mật gia đình' với vợ/chồng và con cái để xác minh mỗi khi có cuộc gọi khẩn cấp liên quan đến tiền bạc.", "ai_prompt": "Tôi vừa nhận được tin nhắn/quảng cáo sau: [Dán nội dung]. Hãy phân tích giúp tôi 5 dấu hiệu nhận biết đây có phải lừa đảo trực tuyến hoặc quảng cáo thổi phồng sai sự thật hay không.", "left_visual": "Confused middle-aged Vietnamese person looking startled at a phone showing shadowy cracked digital masks and suspicious floating fake pill bottles in cold blue-gray darkness", "right_visual": "Wise calm Vietnamese adult age 52 standing behind a luminous golden protective digital shield, peacefully verifying clean clear information on a sunlit tablet", "svg_icon": "shield", "image_webp": "./img/contrast_05.webp", "image_png": "./img/contrast_05.webp", "has_flow_image": true}, {"index": 6, "pillar": "Hội Chứng Tổ Trống & Con Cái", "title": "Làm Bạn Với Con & Sống Đời Riêng vs. Kiểm Soát & Cô Đơn", "left_label": "KIỂM SOÁT & TỔ TRỐNG CÔ ĐƠN", "left_quote": "Con lớn đi học, đi làm xa hết rồi, nhà vắng tanh... Mình góp ý chuyện gì nó cũng bảo lỗi thời, chẳng chịu nghe!", "left_traits": ["Rơi vào trống rỗng, tủi thân khi con trưởng thành rời vòng tay cha mẹ", "Vẫn dùng cách áp đặt, lo lắng thái quá khiến khoảng cách thế hệ ngày càng xa", "Cả thế giới chỉ xoay quanh con nên mất phương hướng khi con tự lập"], "right_label": "ĐỒNG HÀNH TỬ TẾ • RỰC RỠ ĐỜI RIÊNG", "right_quote": "Con có bầu trời của con, cha mẹ cũng có khu vườn rực rỡ của riêng mình — chúng ta là những người bạn lớn đầy tôn trọng!", "right_traits": ["Chuyển từ vai 'người quản lý' sang 'người lắng nghe và cổ vũ' khi con cần", "Xây dựng đam mê riêng: chạy bộ, học AI, du lịch, làm vườn, đọc sách", "Khi cha mẹ sống vui và thú vị, con cái tự nhiên thích gọi điện và tìm về"], "coach_insight": "Yêu con là cho con đôi cánh để bay xa, không phải chiếc lồng sơn son thếp vàng. Khoảnh khắc cha mẹ tuổi 50 tự sống một cuộc đời rực rỡ, năng động và cập nhật công nghệ, con cái sẽ vô cùng tự hào và ngưỡng mộ!", "vrace_action": "Nhắn cho con một tin nhắn ngắn không hỏi điểm số hay nhắc nhở, chỉ gửi 1 tấm ảnh bạn vừa chạy bộ sáng nay kèm lời chúc ngày mới vui vẻ.", "ai_prompt": "Con tôi đang ở độ tuổi [Tuổi con], dạo này ít tâm sự với cha mẹ. Hãy gợi ý cho tôi 5 câu hỏi mở thật tinh tế, không mang tính tra hỏi để kết nối lại với con một cách tự nhiên và ấm áp.", "left_visual": "Lonely Vietnamese mother age 50 sitting alone in a dim quiet living room staring sadly at a closed wooden door and empty chairs in muted gray tones", "right_visual": "Joyful Vietnamese parents aged 52 painting, gardening, and smiling warmly during a sunlit video call with their happy grown child, golden warm afternoon light", "svg_icon": "users", "image_webp": "./img/contrast_06.webp", "image_png": "./img/contrast_06.webp", "has_flow_image": true}, {"index": 7, "pillar": "Sự Nghiệp Tuổi 45+ & Di Sản", "title": "Đóng Gói 20 Năm Kinh Nghiệm vs. Bám Ghế Lo Sợ Tụt Hậu", "left_label": "CỐ THỦ VỊ TRÍ CŨ • LO ĐÀO THẢI", "left_quote": "Bây giờ chỉ mong giữ yên cái ghế cũ tới ngày nhận sổ hưu, chứ đổi mới hay khởi sự gì tuổi này muộn rồi!", "left_traits": ["Lặp lại công việc cũ mòn mỗi ngày trong trạng thái nhàm chán, cầm chừng", "Để 20 năm tri thức thực chiến nằm im trong đầu không ai biết tới", "Bị động hoàn toàn nếu cơ quan tái cấu trúc hoặc thị trường biến động"], "right_label": "NHÂN BẢN DI SẢN • CỐ VẤN THỜI xAI", "right_quote": "20 năm trải nghiệm của tôi là mỏ vàng! Nhờ AI, tôi biến tri thức thành tài liệu, cố vấn và nguồn thu nhập tự chủ mới.", "right_traits": ["Hệ thống hóa bí quyết nghề nghiệp thành sổ tay, bài chia sẻ, khóa hướng dẫn", "Dùng AI thiết kế slide, viết bài, xây dựng thương hiệu cá nhân uy tín", "Chuyển mình từ 'người làm thuê bán sức' sang 'người cố vấn trao giá trị'"], "coach_insight": "Thứ đắt giá nhất ở tuổi 45–58 không phải sức trâu cày 12 tiếng mỗi ngày, mà là 'bản đồ tránh ổ gà' bạn đã trả giá 20 năm để vẽ nên. Kết hợp bản đồ đó với AI, bạn tạo ra giá trị bền vững không giới hạn tuổi tác.", "vrace_action": "Viết ra 3 bài học xương máu nhất trong nghề của bạn mà người trẻ phải mất 5 năm mới hiểu ra — đó chính là viên gạch đầu tiên của di sản số.", "ai_prompt": "Tôi có hơn [Số năm] năm kinh nghiệm trong lĩnh vực [Lĩnh vực]. Hãy giúp tôi phác thảo 3 hướng đóng gói kinh nghiệm này thành sản phẩm tri thức hoặc dịch vụ cố vấn bán thời gian phù hợp với người tuổi 45–55.", "left_visual": "Anxious middle-aged Vietnamese worker clinging tightly to an old worn gray office chair while fast-moving modern shadows rush past in a dim hallway", "right_visual": "Charismatic Vietnamese mentor age 52 standing on a sunlit studio terrace, golden luminous books and glowing idea constellations floating warmly around them", "svg_icon": "book", "image_webp": "./img/contrast_07.webp", "image_png": "./img/contrast_07.webp", "has_flow_image": true}, {"index": 8, "pillar": "Hôn Nhân Tuổi Trung Niên", "title": "Hâm Nóng Đồng Hành Tử Tế vs. Hai Người Bạn Cùng Phòng", "left_label": "LẠNH NHẠT • NGƯỜI CÙNG NHÀ", "left_quote": "Sống với nhau hơn 20 năm rồi, giờ chỉ còn nghĩa vụ tiền điện, tiền học cho con — nói vài câu là lại cãi nhau!", "left_traits": ["Mỗi người ôm một chiếc điện thoại ở hai đầu ghế sofa trong im lặng", "Chỉ mở lời khi nhắc chuyện hóa đơn, lỗi lầm hoặc bực dọc ngoài xã hội", "Quên mất lời cảm ơn, lời khen và những buổi đi dạo cùng nhau thuở ban đầu"], "right_label": "TRI KỶ NỬA ĐỜI SAU • ẤM ÁP", "right_quote": "Con cái rồi sẽ lớn và bay đi, người nắm tay ta đi hết đoạn đường bình an phía trước chính là bạn đời hôm nay!", "right_traits": ["Duy trì thói quen 15 phút đi bộ sáng hoặc uống trà tối không điện thoại", "Nói 1 lời biết ơn chân thành mỗi ngày cho những việc nhỏ bạn đời làm", "Cùng nhau học điều mới, đi du lịch gần và chăm sóc sức khỏe cho nhau"], "coach_insight": "Hôn nhân tuổi trung niên giống như một tách trà ấm: nếu bỏ quên sẽ nguội lạnh và đắng chát, nhưng chỉ cần châm thêm chút nước ấm của sự lắng nghe và tử tế, hương vị lại đậm đà sâu lắng hơn cả thuở thanh xuân.", "vrace_action": "Tối nay hãy cất điện thoại 20 phút, pha 2 tách trà ấm hoặc rủ bạn đời đi dạo quanh khu phố và kể 1 chuyện vui trong ngày.", "ai_prompt": "Vợ chồng tôi đã kết hôn gần 20 năm, cuộc sống dạo này hơi trầm lắng vì bận rộn. Hãy gợi ý 5 nghi thức nhỏ rất đời thường, không sến súa nhưng cực kỳ ấm áp để hâm nóng tình cảm vợ chồng tuổi trung niên.", "left_visual": "Middle-aged Vietnamese couple sitting back-to-back on opposite ends of a cold gray sofa staring separately at dim glowing phone screens in a shadowy room", "right_visual": "Warm smiling Vietnamese couple aged 50 walking hand in hand under golden lantern-lit trees at sunset, sharing a gentle laugh with peaceful glowing atmosphere", "svg_icon": "sparkles", "image_webp": "./img/contrast_08.webp", "image_png": "./img/contrast_08.webp", "has_flow_image": true}, {"index": 9, "pillar": "Sức Khỏe Tinh Thần & Chữa Lành", "title": "Sống Chậm Biết Ơn & Chữa Lành vs. Nén Đau Trầm Cảm Ẩn", "left_label": "NÉN ĐAU TRONG LÒNG • TRẦM CẢM ẨN", "left_quote": "Mình là trụ cột, làm sao được phép yếu đuối! Cứ nuốt hết áp lực vào trong, đêm về trằn trọc không ngủ được...", "left_traits": ["Bề ngoài vẫn cười nói nhưng bên trong trống rỗng, mất hứng thú sống", "Tự trách bản thân về những quyết định quá khứ và lo sợ tương lai", "Chìm trong tin tức tiêu cực, so sánh hơn thua trên mạng xã hội mỗi đêm"], "right_label": "AN TRÚ HIỆN TẠI • CHỮA LÀNH NỘI TÂM", "right_quote": "Cho phép mình thở chậm lại, buông bỏ sân si và biết ơn từng hơi thở sáng nay — bình an là tài sản lớn nhất!", "right_traits": ["Thực hành 5 phút hít thở sâu, thiền tĩnh tâm hoặc viết 3 điều biết ơn mỗi tối", "Cai tin tức độc hại sau 21h00 để bảo vệ giấc ngủ và sự trong trẻo của tâm trí", "Mở lòng chia sẻ cùng đồng đội tử tế thay vì gồng gánh trong cô độc"], "coach_insight": "Trầm cảm ẩn ở tuổi trung niên là cơn bão không tiếng động vì ai cũng nghĩ mình phải mạnh mẽ. Nhưng sự mạnh mẽ thật sự là dám thừa nhận mình đang mệt, dừng lại hít thở và chăm sóc khu vườn tâm hồn mỗi ngày.", "vrace_action": "Trước khi ngủ tối nay, tắt thông báo mạng xã hội lúc 21h30 và viết ra 3 điều nhỏ bé khiến bạn thấy biết ơn trong ngày hôm nay.", "ai_prompt": "Dạo này tôi hay thấy nặng đầu, áp lực và khó ngủ vào ban đêm dù bên ngoài vẫn đi làm bình thường. Hãy hướng dẫn tôi bài thực hành xả căng thẳng 10 phút buổi tối bằng hơi thở và viết nhật ký biết ơn thật nhẹ nhàng.", "left_visual": "Middle-aged Vietnamese man sitting alone inside a heavy gray raincloud bubble on a bench, head resting heavily in hands, muted cold fog around", "right_visual": "Peaceful Vietnamese adult meditating gently beside a calm golden lotus pond at dawn, warm sunlight dissolving mist into clear radiant sky", "svg_icon": "sun", "image_webp": "./img/contrast_09.webp", "image_png": "./img/contrast_09.webp", "has_flow_image": true}, {"index": 10, "pillar": "Triết Lý Tiêu Dùng & Tận Hưởng", "title": "Đầu Tư Chất Lượng Sống vs. Tằn Tiện Khổ Hạnh Quên Mình", "left_label": "KHỔ HẠNH • CHỜ 'BAO GIỜ GIÀU'", "left_quote": "Đôi giày tốt đắt quá, chuyến đi biển để sang năm rảnh rồi đi — cả đời cứ để dành mà chẳng dám hưởng!", "left_traits": ["Tiếc tiền mua đôi giày chạy êm chân hay bữa ăn sạch cho bản thân", "Trì hoãn mọi ước mơ trải nghiệm sang một ngày 'khi nào rảnh' không bao giờ tới", "Tích cóp đầy tủ nhưng cơ thể và tâm hồn lại thiếu thốn niềm vui sống"], "right_label": "CHI TIÊU THÔNG THÁI • SỐNG CHẤT LƯỢNG", "right_quote": "Tiền là công cụ phục vụ hạnh phúc! Tôi đầu tư xứng đáng cho sức khỏe, tri thức và những ký ức đẹp ngay hôm nay.", "right_traits": ["Sẵn sàng chi cho 3 thứ sinh lời nhất: Sức khỏe – Học tập xAI – Trải nghiệm cùng người thân", "Tận hưởng những niềm vui tinh tế: tách cà phê sáng ngon, chuyến đi xanh cùng bạn bè", "Sống đủ đầy, thanh lịch và trân trọng từng mùa đẹp nhất của cuộc đời"], "coach_insight": "Xu hướng 'Middlescents' của thế hệ trung niên hiện đại không phải là tiêu xài hoang phí, mà là biết trân quý chính mình sau hàng chục năm cống hiến. Đừng đợi đến khi chân không còn bước nổi mới tiếc những cung đường chưa đi!", "vrace_action": "Lên lịch cho 1 trải nghiệm lành mạnh trong cuối tuần này (một buổi dã ngoại xanh, một bữa ăn ngon hoặc mua một món đồ hỗ trợ sức khỏe bạn đã trì hoãn lâu nay).", "ai_prompt": "Hãy gợi ý giúp tôi kế hoạch 1 ngày cuối tuần 'tái tạo năng lượng chất lượng cao' với ngân sách vừa phải tại Việt Nam dành cho người trung niên yêu thiên nhiên và sức khỏe.", "left_visual": "Frugal tired person sitting beside locked gray dusty suitcases and an unused old bicycle in a dim storage room, looking wistfully out a tiny window", "right_visual": "Vibrant smiling Vietnamese travelers aged 50 enjoying morning coffee overlooking misty golden terraced hills in Vietnam, wearing crisp modern outdoor attire", "svg_icon": "gift", "image_webp": "./img/contrast_10.webp", "image_png": "./img/contrast_10.webp", "has_flow_image": true}, {"index": 11, "pillar": "Vòng Tròn Quan Hệ Trung Niên", "title": "Bay Cùng Bầy Ngỗng Chữ V vs. Tiệc Tùng Than Vãn Mệt Mỏi", "left_label": "QUAN HỆ HÚT NĂNG LƯỢNG", "left_quote": "Toàn đi nhậu xã giao nói xấu sếp, than bệnh tật, so bì giàu nghèo — về nhà vừa mệt gan vừa nặng đầu!", "left_traits": ["Duy trì những cuộc gặp gỡ ồn ào, rượu bia quá chén vì cả nể", "Nghe toàn chuyện bi quan, than vãn khiến tâm trạng tụt dốc theo", "Cô đơn ngay giữa đám đông vì thiếu những người bạn thật sự đồng điệu"], "right_label": "CỘNG ĐỒNG TỬ TẾ • NÂNG NHAU LÊN", "right_quote": "Nửa sau cuộc đời không cần nhiều bạn xã giao — chỉ cần những người đồng đội 5h30 sáng cùng chạy, cùng học và sống tử tế!", "right_traits": ["Chọn lọc vòng tròn 5–10 người bạn tích cực, yêu sức khỏe và ham học hỏi", "Cùng nhau chạy bộ Vrace, chia sẻ cách dùng AI và chúc phúc cho nhau", "Mỗi lần gặp gỡ xong đều thấy nhẹ lòng, sáng mắt và tràn đầy cảm hứng"], "coach_insight": "Ở tuổi 40–58, thời gian là vàng ròng. Hãy mạnh dạn nói 'không' với những bàn tiệc bào mòn sức khỏe và dành trọn thời gian quý giá cho bầy ngỗng chữ V — nơi mọi người tạo luồng khí nâng giúp nhau bay xa hơn 71%!", "vrace_action": "Gửi lời chúc sáng tốt lành và thả tim khích lệ ít nhất 3 người bạn tích cực trong nhóm chạy bộ hoặc cộng đồng học tập ngay sáng nay.", "ai_prompt": "Hãy giúp tôi soạn 3 cách từ chối thật khéo léo, lịch sự mà không mất lòng đồng nghiệp khi được mời đi nhậu khuya, để tôi giữ kỷ luật ngủ sớm chạy bộ 5h30 sáng.", "left_visual": "Drained middle-aged man sitting uncomfortably at a smoky cluttered dim bar table surrounded by noisy blurred shadows and heavy gray clouds", "right_visual": "Joyful group of Vietnamese friends aged 45-55 in bright athletic wear stretching and laughing together under golden sunrise sky, a V-formation of radiant birds flying above", "svg_icon": "compass", "image_webp": "./img/contrast_11.webp", "image_png": "./img/contrast_11.webp", "has_flow_image": true}, {"index": 12, "pillar": "Kiến Tạo Mùa Xuân Thứ Hai", "title": "Thiết Kế Nửa Đời Rực Rỡ vs. Sợ Về Hưu Trống Rỗng Vô Nghĩa", "left_label": "NỖI SỢ VỀ HƯU • HẾT VAI TRÒ", "left_quote": "Sắp nghỉ hưu rồi, rời bàn làm việc là thấy mình thừa thãi, quanh quẩn bốn bức tường đếm ngày trôi qua...", "left_traits": ["Gắn toàn bộ giá trị bản thân vào chức danh cũ nên hụt hẫng khi rời vị trí", "Không có kế hoạch cho 20–30 năm sống khỏe phía trước", "Nhìn tuổi 55–60 như hoàng hôn tắt nắng thay vì bình minh mới"], "right_label": "MÙA XUÂN THỨ HAI • TỰ DO & CỐNG HIẾN", "right_quote": "Tuổi trung niên không phải đoạn kết — đó là Mùa Xuân Thứ Hai rực rỡ nhất: Tự Chủ Sức Khỏe, Tự Chủ Tài Chính, Tự Chủ Trí Tuệ AI!", "right_traits": ["Thiết kế 'Bản Đồ Mùa Xuân Thứ Hai': Sống xanh, học suốt đời và phụng sự cộng đồng", "Dùng AI kết nối thế giới, viết sách, chia sẻ trải nghiệm truyền cảm hứng", "Mỗi sáng thức dậy đều có lý do tuyệt đẹp để mỉm cười và bước ra ánh nắng"], "coach_insight": "Với tuổi thọ ngày nay gần 80–90 tuổi, tuổi 50 mới chỉ đi qua hơn nửa hành trình! Nửa đầu ta sống vì trách nhiệm mưu sinh; nửa sau — với sức khỏe tự chủ, tài chính vững vàng và trợ lực AI — là lúc ta sống trọn vẹn nhất cho chính mình và để lại di sản tử tế.", "vrace_action": "Viết xuống 1 câu tuyên ngôn cho 'Mùa Xuân Thứ Hai' của riêng bạn và chia sẻ vào nhóm để đánh dấu bước ngoặt sống tự chủ hôm nay!", "ai_prompt": "Tôi năm nay [Tuổi] tuổi. Hãy đóng vai Kiến trúc sư Cuộc Đời giúp tôi phác thảo 'Bản Đồ Mùa Xuân Thứ Hai' cho 10 năm tới gồm 4 trụ cột: Sức khỏe bền bỉ – Tài chính tự chủ – Học tập AI – Niềm vui cống hiến.", "left_visual": "Melancholic older middle-aged person sitting alone by a dusty gray window watching autumn leaves fall in a dim quiet room", "right_visual": "Triumphant radiant Vietnamese man and woman aged 55 standing on a sunlit mountain overlook at golden sunrise, blooming spring blossoms and a luminous winding path ahead", "svg_icon": "trophy", "image_webp": "./img/contrast_12.webp", "image_png": "./img/contrast_12.webp", "has_flow_image": true}]};
+    const ITEMS = DECK.items || [];
+    const SPLIT_AXIS = DECK.split_axis || 'vertical'; // 'vertical' (left|right) | 'horizontal' (top|bottom)
+    const STORAGE_KEY = 'ktcs_contrast_reflect_' + (DECK.title || 'default').slice(0, 32);
+    const IS_LOCAL_API = /^https?:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/i.test(location.origin);
+
+    let currentIdx = 0;
+    let viewMode = 'split'; // split | vertical | horizontal | wipe | coach | gallery
+    let layoutAlign = SPLIT_AXIS === 'horizontal' ? 'beside' : 'stacked'; // 'beside' | 'stacked'
+    let wheelFlipEnabled = true;
+    let wheelCooldown = 0;
+    let fontScale = 1.08;
+    let voiceGender = 'female';
+    let menuPinned = false;
+    let hideMenuTimer = null;
+    let currentAudio = null;
+    let isSpeaking = false;
+    let reflections = {};
+
+    try { reflections = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch {}
+
+    function openVersionsArchive() {
+      const target = location.protocol === 'file:'
+        ? '../index.html'
+        : (IS_LOCAL_API ? '/00_KHO_TAT_CA_PHIEN_BAN_BAI_GIANG/index.html' : '../index.html');
+      window.open(target, '_blank');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      setTimeout(() => box.classList.remove('show'), 2600);
+    }
+
+    /* Menu Auto-Hide Logic */
+    function toggleMenuPin() {
+      menuPinned = !menuPinned;
+      document.documentElement.setAttribute('data-menu-hidden', menuPinned ? '0' : '1');
+      document.getElementById('menuToggleBtn').textContent = menuPinned ? '▲ Thu gọn' : '☰ Menu';
+    }
+    function showMenuTemporarily() {
+      clearTimeout(hideMenuTimer);
+      document.documentElement.setAttribute('data-menu-hidden', '0');
+    }
+    function scheduleHideMenu() {
+      if (menuPinned) return;
+      clearTimeout(hideMenuTimer);
+      hideMenuTimer = setTimeout(() => {
+        document.documentElement.setAttribute('data-menu-hidden', '1');
+      }, 350);
+    }
+
+    function scaleFont(delta) {
+      fontScale = Math.min(1.56, Math.max(0.85, fontScale + delta));
+      document.documentElement.style.setProperty('--font-scale', fontScale.toFixed(2));
+      document.getElementById('fontScaleLabel').textContent = Math.round(fontScale * 100) + '%';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    /* Vector Split SVG Fallback (AntV Infographic-Inspired Crisp Comparison Illustration) */
+    function buildFallbackSvg(item) {
+      const titleEsc = (s) => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const lq = titleEsc(item.left_quote).slice(0, 62);
+      const rq = titleEsc(item.right_quote).slice(0, 62);
+      return `
+        <svg viewBox="0 0 1280 720" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bgL" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#1e293b"/>
+            </linearGradient>
+            <linearGradient id="bgR" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1e1b08"/><stop offset="55%" stop-color="#0a2e25"/><stop offset="100%" stop-color="#064e3b"/>
+            </linearGradient>
+            <radialGradient id="sunGlow" cx="78%" cy="32%" r="40%">
+              <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.45"/><stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="0" y="0" width="640" height="720" fill="url(#bgL)"/>
+          <rect x="640" y="0" width="640" height="720" fill="url(#bgR)"/>
+          <rect x="640" y="0" width="640" height="720" fill="url(#sunGlow)"/>
+          <!-- Storm clouds on Left -->
+          <g fill="#334155" opacity="0.75">
+            <circle cx="190" cy="170" r="64"/><circle cx="260" cy="155" r="78"/><circle cx="340" cy="175" r="58"/>
+            <rect x="170" y="170" width="190" height="58" rx="28"/>
+          </g>
+          <g stroke="#475569" stroke-width="4" stroke-linecap="round" opacity="0.55">
+            <line x1="200" y1="245" x2="180" y2="305"/><line x1="265" y1="245" x2="245" y2="315"/><line x1="330" y1="245" x2="310" y2="305"/>
+          </g>
+          <!-- Hunched silhouette on Left -->
+          <g transform="translate(260, 390)" fill="#64748b">
+            <circle cx="55" cy="15" r="34"/>
+            <path d="M5,145 C10,75 95,75 112,145 Z"/>
+            <rect x="-45" y="130" width="210" height="18" rx="9" fill="#334155"/>
+          </g>
+          <!-- Radiant Sunrise & Ascending Path on Right -->
+          <circle cx="980" cy="215" r="82" fill="#f59e0b" opacity="0.88"/>
+          <circle cx="980" cy="215" r="118" fill="none" stroke="#fde68a" stroke-width="3" stroke-dasharray="10 10" opacity="0.6"/>
+          <path d="M680,650 Q860,520 1230,360 L1280,720 L640,720 Z" fill="#065f46" opacity="0.55"/>
+          <path d="M710,645 Q900,490 1200,340" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/>
+          <!-- Confident standing figure on Right -->
+          <g transform="translate(910, 345)">
+            <circle cx="60" cy="15" r="34" fill="#fde68a"/>
+            <path d="M18,165 L35,62 L85,62 L102,165 Z" fill="#f59e0b"/>
+            <path d="M35,70 L-12,24 M85,70 L132,20" stroke="#fde68a" stroke-width="14" stroke-linecap="round"/>
+          </g>
+          <!-- Center Divider -->
+          <line x1="640" y1="0" x2="640" y2="720" stroke="#fbbf24" stroke-width="4" stroke-dasharray="14 10"/>
+          <text x="320" y="645" fill="#94a3b8" font-size="22" font-weight="700" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle">${lq}...</text>
+          <text x="960" y="645" fill="#fde68a" font-size="22" font-weight="800" font-family="Be Vietnam Pro, sans-serif" text-anchor="middle">${rq}...</text>
+        </svg>`;
+    }
+
+    function getVisualNodeHtml(item, extraClass = '') {
+      const imgSrc = item.image_webp || item.image_png;
+      if (imgSrc) {
+        return `<img src="${imgSrc}" alt="${item.title}" class="${extraClass}" onerror="this.outerHTML=buildFallbackSvg(ITEMS[${item.index - 1}])" />`;
+      }
+      return buildFallbackSvg(item);
+    }
+
+    function buildVisualBlock(item, mode = 'split') {
+      const isHoriz = SPLIT_AXIS === 'horizontal';
+      if (mode === 'wipe') {
+        const dirAttr = isHoriz ? 'direction="vertical"' : '';
+        const wrapCls = isHoriz ? 'wipe-wrap axis-horizontal' : 'wipe-wrap';
+        const firstCls = isHoriz ? 'wipe-caption right top' : 'wipe-caption left';
+        const secondCls = isHoriz ? 'wipe-caption left bottom' : 'wipe-caption right';
+        const firstHtml = isHoriz
+          ? `<div slot="first" class="wipe-layer new-filter">${getVisualNodeHtml(item)}<div class="${firstCls}">☀️ ${item.right_label}</div></div>`
+          : `<div slot="first" class="wipe-layer old-filter">${getVisualNodeHtml(item)}<div class="${firstCls}">❌ ${item.left_label}</div></div>`;
+        const secondHtml = isHoriz
+          ? `<div slot="second" class="wipe-layer old-filter">${getVisualNodeHtml(item)}<div class="${secondCls}">🌧️ ${item.left_label}</div></div>`
+          : `<div slot="second" class="wipe-layer new-filter">${getVisualNodeHtml(item)}<div class="${secondCls}">☀️ ${item.right_label}</div></div>`;
+        return `
+          <div class="visual-stage">
+            <div class="visual-aspect">
+              <div class="${wrapCls}">
+                <img-comparison-slider value="50" ${dirAttr}>
+                  ${firstHtml}
+                  ${secondHtml}
+                </img-comparison-slider>
+              </div>
+            </div>
+          </div>`;
+      }
+      if (isHoriz) {
+        return `
+          <div class="visual-stage">
+            <div class="visual-aspect">
+              ${getVisualNodeHtml(item)}
+              <div class="split-badges-overlay axis-horizontal">
+                <div class="split-zone top-above">
+                  <div><span class="zone-chip right">☀️ ${item.right_label}</span></div>
+                </div>
+                <div class="split-zone bottom-below">
+                  <div><span class="zone-chip left">🌧️ ${item.left_label}</span></div>
+                </div>
+              </div>
+              <div class="vs-medallion">VS</div>
+            </div>
+          </div>`;
+      }
+      return `
+        <div class="visual-stage">
+          <div class="visual-aspect">
+            ${getVisualNodeHtml(item)}
+            <div class="split-badges-overlay">
+              <div class="split-zone left">
+                <div><span class="zone-chip left">🌧️ ${item.left_label}</span></div>
+              </div>
+              <div class="split-zone right">
+                <div><span class="zone-chip right">☀️ ${item.right_label}</span></div>
+              </div>
+            </div>
+            <div class="vs-medallion">VS</div>
+          </div>
+        </div>`;
+    }
+
+    function buildContrastCards(item) {
+      const isHoriz = SPLIT_AXIS === 'horizontal';
+      const oldSub = isHoriz ? 'Dưới dòng kẻ' : 'Lối mòn cũ';
+      const leftCard = `
+          <div class="side-card left">
+            <div class="side-card-head">
+              <span class="side-tag left">🌧️ ${item.left_label}</span>
+              <span style="font-size:0.75rem;color:#64748b;">${oldSub}</span>
+            </div>
+            <p class="side-quote">"${item.left_quote}"</p>
+            <ul class="traits-list">
+              ${(item.left_traits || []).map(t => `<li><span>✖️</span><span>${t}</span></li>`).join('')}
+            </ul>
+          </div>`;
+      const rightCard = `
+          <div class="side-card right">
+            <div class="side-card-head">
+              <span class="side-tag right">☀️ ${item.right_label}</span>
+              <span style="font-size:0.75rem;color:#6ee7b7;font-weight:700;">KTCS xAI • ${item.pillar}</span>
+            </div>
+            <p class="side-quote">"${item.right_quote}"</p>
+            <ul class="traits-list">
+              ${(item.right_traits || []).map(t => `<li><span>✅</span><span>${t}</span></li>`).join('')}
+            </ul>
+          </div>`;
+      // When horizontal split (Above/Below Line) in beside mode: Top card = Above, Bottom card = Below!
+      const orderedCards = (isHoriz && layoutAlign === 'beside') ? (rightCard + leftCard) : (leftCard + rightCard);
+      const gridCls = isHoriz ? 'contrast-grid axis-horizontal' : 'contrast-grid';
+      return `<div class="${gridCls}">${orderedCards}</div>`;
+    }
+
+    function buildPairBlock(item, mode = 'split') {
+      return `<div class="stage-split-pair ${layoutAlign}">${buildVisualBlock(item, mode)}${buildContrastCards(item)}</div>`;
+    }
+
+    function buildCoachDrawer(item) {
+      return `
+        <div class="coaching-panel">
+          <div class="coach-box gold">
+            <div>
+              <div class="coach-label" style="color:#fbbf24;">🧭 Đúc Kết Sâu Sắc Cho Tuổi 38–58</div>
+              <p class="coach-text" style="margin-top:8px;">${item.coach_insight}</p>
+            </div>
+            <div style="font-size:0.76rem;color:#fcd34d;font-style:italic;">— Nguyễn Anh Tuấn (Tuấn Tử Tế)</div>
+          </div>
+          <div class="coach-box emerald">
+            <div>
+              <div class="coach-label" style="color:#34d399;">🏃‍♂️ Thực Hành Ban Ngày &amp; Vrace 5h30</div>
+              <p class="coach-text" style="margin-top:8px;">${item.vrace_action}</p>
+            </div>
+            <button class="hud-btn" style="align-self:flex-start;border-color:#10b981;color:#6ee7b7;" onclick="copyText(${JSON.stringify(item.vrace_action)}, 'Đã sao chép hành động gửi Zalo!')">📋 Chép Gửi Zalo Nhóm</button>
+          </div>
+          <div class="coach-box cyan">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="coach-label" style="color:#38bdf8;">⚡ Prompt Thực Chiến xAI</span>
+                <button class="hud-btn active" style="padding:3px 10px;font-size:0.72rem;" onclick="copyText(${JSON.stringify(item.ai_prompt)}, 'Đã sao chép Prompt xAI!')">📋 Copy 1-Click</button>
+              </div>
+              <div class="prompt-pre" style="margin-top:8px;">${item.ai_prompt}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function updateHeaderMeta(idx) {
+      const item = ITEMS[idx];
+      if (!item) return;
+      document.getElementById('slideTitle').textContent = `${String(item.index).padStart(2, '0')}. ${item.title}`;
+      document.getElementById('counterLabel').textContent = `${String(item.index).padStart(2, '0')} / ${ITEMS.length}`;
+      document.getElementById('progressFill').style.width = `${Math.round((item.index / ITEMS.length) * 100)}%`;
+      document.getElementById('slideSelect').value = String(idx);
+      document.getElementById('btnPrev').disabled = idx === 0;
+      document.getElementById('btnNext').disabled = idx === ITEMS.length - 1;
+      const picked = reflections[item.index];
+      document.getElementById('btnPickLeft').className = 'reflect-btn' + (picked === 'left' ? ' picked-left' : '');
+      document.getElementById('btnPickRight').className = 'reflect-btn' + (picked === 'right' ? ' picked-right' : '');
+      updateReflectionScore();
+    }
+
+    function renderSlide() {
+      const item = ITEMS[currentIdx];
+      if (!item) return;
+      updateHeaderMeta(currentIdx);
+
+      const wheelBtn = document.getElementById('btnWheelFlip');
+      if (wheelBtn) {
+        wheelBtn.style.display = ['split', 'wipe', 'coach'].includes(viewMode) ? 'inline-flex' : 'none';
+      }
+      const alignBtn = document.getElementById('btnLayoutAlign');
+      if (alignBtn) {
+        alignBtn.style.display = ['split', 'vertical', 'horizontal', 'wipe'].includes(viewMode) ? 'inline-flex' : 'none';
+        alignBtn.textContent = layoutAlign === 'beside' ? '◫ Bố Cục: Ngang Ảnh' : '⬓ Bố Cục: Dưới Ảnh';
+      }
+
+      const body = document.getElementById('stageBody');
+
+      if (viewMode === 'vertical') {
+        document.getElementById('reflectionCluster').style.display = 'none';
+        body.innerHTML = `
+          <div class="v-scroll-feed" id="vScrollFeed">
+            ${ITEMS.map((it, idx) => {
+              const pk = reflections[it.index];
+              return `
+                <article class="v-card-section" id="v-slide-${idx}" data-sidx="${idx}">
+                  <div class="v-card-head">
+                    <h2 class="v-card-title">${String(it.index).padStart(2,'0')}. ${it.title}</h2>
+                    <div class="hud-group">
+                      <button class="hud-btn" onclick="speakItem(${idx})">🔊 Nghe</button>
+                      <button class="reflect-btn ${pk === 'left' ? 'picked-left' : ''}" onclick="markSelfItem(${idx}, 'left')">🌧️ Bên Trái/Dưới</button>
+                      <button class="reflect-btn ${pk === 'right' ? 'picked-right' : ''}" onclick="markSelfItem(${idx}, 'right')">☀️ Chọn Trên/Phải</button>
+                    </div>
+                  </div>
+                  ${buildPairBlock(it, 'split')}
+                  ${buildCoachDrawer(it)}
+                </article>`;
+            }).join('')}
+          </div>
+          <nav class="v-dots-rail" aria-label="Mục lục cuộn dọc">
+            ${ITEMS.map((it, idx) => `<button class="v-dot ${idx === currentIdx ? 'active' : ''}" title="#${it.index}: ${it.title}" onclick="scrollToVertical(${idx})"></button>`).join('')}
+          </nav>`;
+        setupVerticalObserver();
+        return;
+      }
+
+      if (viewMode === 'horizontal') {
+        document.getElementById('reflectionCluster').style.display = 'none';
+        body.innerHTML = `
+          <div class="h-scroll-shell">
+            <div class="h-scroll-hint">
+              <span>🖱️ <strong>Mẹo máy tính:</strong> Cuộn con lăn chuột lên/xuống ngay trên màn hình để lướt ngang qua từng trang cực mượt!</span>
+              <div class="hud-group">
+                <button class="hud-btn" onclick="scrollHorizontalBy(-1)">◀ Trái</button>
+                <button class="hud-btn" onclick="scrollHorizontalBy(1)">Phải ▶</button>
+              </div>
+            </div>
+            <div class="h-scroll-track" id="hScrollTrack">
+              ${ITEMS.map((it, idx) => {
+                const pk = reflections[it.index];
+                return `
+                  <article class="h-slide-panel" id="h-slide-${idx}" data-sidx="${idx}">
+                    <div class="v-card-head">
+                      <h2 class="v-card-title">${String(it.index).padStart(2,'0')}. ${it.title}</h2>
+                      <div class="hud-group">
+                        <button class="hud-btn" onclick="speakItem(${idx})">🔊 Nghe</button>
+                        <button class="reflect-btn ${pk === 'left' ? 'picked-left' : ''}" onclick="markSelfItem(${idx}, 'left')">🌧️ Trái/Dưới</button>
+                        <button class="reflect-btn ${pk === 'right' ? 'picked-right' : ''}" onclick="markSelfItem(${idx}, 'right')">☀️ Trên/Phải</button>
+                      </div>
+                    </div>
+                    ${buildPairBlock(it, 'split')}
+                  </article>`;
+              }).join('')}
+            </div>
+          </div>`;
+        setupHorizontalTrack();
+        return;
+      }
+
+      if (viewMode === 'gallery') {
+        document.getElementById('reflectionCluster').style.display = 'none';
+        body.innerHTML = `
+          <div class="gallery-grid">
+            ${ITEMS.map((it, idx) => `
+              <article class="gallery-card" onclick="openFromGallery(${idx})">
+                <div class="gallery-thumb">${getVisualNodeHtml(it)}</div>
+                <div class="gallery-body">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-size:0.72rem;font-weight:800;color:#fbbf24;text-transform:uppercase;">#${String(it.index).padStart(2,'0')} • ${it.pillar}</span>
+                    <span>${reflections[it.index] === 'right' ? '☀️' : (reflections[it.index] === 'left' ? '🌧️' : '')}</span>
+                  </div>
+                  <h3 style="margin:0;font-size:1rem;font-weight:800;color:#fff;">${it.title}</h3>
+                  <div class="gallery-mini-split">
+                    <div class="mini-left">❌ ${it.left_quote}</div>
+                    <div class="mini-right">✅ ${it.right_quote}</div>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>`;
+        return;
+      }
+
+      document.getElementById('reflectionCluster').style.display = 'flex';
+      if (viewMode === 'coach') {
+        body.innerHTML = buildContrastCards(item) + buildCoachDrawer(item);
+      } else {
+        body.innerHTML = buildPairBlock(item, viewMode);
+      }
+    }
+
+    function toggleLayoutAlign() {
+      layoutAlign = layoutAlign === 'beside' ? 'stacked' : 'beside';
+      renderSlide();
+      showToast(layoutAlign === 'beside' ? '◫ Đã xếp Khối Chữ ngang hàng bên cạnh Hình Ảnh!' : '⬓ Đã xếp Khối Chữ ngay dưới Hình Ảnh!');
+    }
+
+    let vObserver = null;
+    function setupVerticalObserver() {
+      if (vObserver) vObserver.disconnect();
+      vObserver = new IntersectionObserver((entries) => {
+        for (const ent of entries) {
+          if (ent.isIntersecting) {
+            const idx = parseInt(ent.target.dataset.sidx || '0', 10);
+            currentIdx = idx;
+            updateHeaderMeta(idx);
+            document.querySelectorAll('.v-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
+          }
+        }
+      }, { threshold: 0.45 });
+      document.querySelectorAll('.v-card-section').forEach(el => vObserver.observe(el));
+    }
+
+    function scrollToVertical(idx) {
+      currentIdx = idx;
+      document.getElementById(`v-slide-${idx}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setupHorizontalTrack() {
+      const track = document.getElementById('hScrollTrack');
+      if (!track) return;
+      const targetPanel = document.getElementById(`h-slide-${currentIdx}`);
+      if (targetPanel) track.scrollLeft = targetPanel.offsetLeft - 12;
+
+      track.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaY) >= Math.abs(e.deltaX)) {
+          e.preventDefault();
+          track.scrollLeft += e.deltaY * 1.45;
+        }
+      }, { passive: false });
+
+      track.addEventListener('scroll', () => {
+        const panels = Array.from(track.querySelectorAll('.h-slide-panel'));
+        const mid = track.scrollLeft + track.clientWidth / 2;
+        let best = 0, bestDist = Infinity;
+        panels.forEach((p, i) => {
+          const dist = Math.abs((p.offsetLeft + p.offsetWidth / 2) - mid);
+          if (dist < bestDist) { bestDist = dist; best = i; }
+        });
+        if (best !== currentIdx) {
+          currentIdx = best;
+          updateHeaderMeta(best);
+        }
+      }, { passive: true });
+    }
+
+    function scrollHorizontalBy(dir) {
+      const track = document.getElementById('hScrollTrack');
+      if (!track) return;
+      const step = Math.min(window.innerWidth * 0.85, 1100);
+      track.scrollBy({ left: dir * step, behavior: 'smooth' });
+    }
+
+    function toggleWheelFlip() {
+      wheelFlipEnabled = !wheelFlipEnabled;
+      document.getElementById('btnWheelFlip').textContent = wheelFlipEnabled ? '🖱️ Lăn Chuột: BẬT' : '🖱️ Lăn Chuột: TẮT';
+      showToast(wheelFlipEnabled ? '🖱️ Đã bật lăn con lăn chuột để đổi trang!' : '🖱️ Đã tắt lăn chuột đổi trang');
+    }
+
+    /* Desktop Mouse-Wheel Support across Single-Slide & Horizontal Modes */
+    window.addEventListener('wheel', (e) => {
+      if (e.target.closest('select, textarea, input, .prompt-pre')) return;
+      if (viewMode === 'horizontal') {
+        const track = document.getElementById('hScrollTrack');
+        if (track && !e.target.closest('.h-scroll-track') && Math.abs(e.deltaY) > 0) {
+          e.preventDefault();
+          track.scrollLeft += e.deltaY * 1.45;
+        }
+        return;
+      }
+      if (!wheelFlipEnabled || !['split', 'wipe', 'coach'].includes(viewMode)) return;
+      const now = Date.now();
+      if (now - wheelCooldown < 380 || Math.abs(e.deltaY) < 18) return;
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 16);
+      const atTop = window.scrollY <= 16;
+      if (e.deltaY > 0 && atBottom && currentIdx < ITEMS.length - 1) {
+        wheelCooldown = now;
+        nextSlide();
+      } else if (e.deltaY < 0 && atTop && currentIdx > 0) {
+        wheelCooldown = now;
+        prevSlide();
+      }
+    }, { passive: false });
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.setAttribute('aria-selected', String(btn.dataset.view === mode));
+      });
+      renderSlide();
+    }
+
+    function openFromGallery(idx) {
+      currentIdx = idx;
+      setViewMode('split');
+    }
+
+    function goTo(idx) {
+      stopSpeak();
+      currentIdx = Math.max(0, Math.min(ITEMS.length - 1, idx));
+      if (viewMode === 'vertical') { scrollToVertical(currentIdx); return; }
+      if (viewMode === 'horizontal') {
+        const track = document.getElementById('hScrollTrack');
+        const panel = document.getElementById(`h-slide-${currentIdx}`);
+        if (track && panel) { track.scrollTo({ left: panel.offsetLeft - 12, behavior: 'smooth' }); updateHeaderMeta(currentIdx); return; }
+      }
+      renderSlide();
+    }
+    function prevSlide() { goTo(currentIdx - 1); }
+    function nextSlide() { goTo(currentIdx + 1); }
+
+    function markSelf(side) { markSelfItem(currentIdx, side); }
+    function markSelfItem(idx, side) {
+      const item = ITEMS[idx];
+      if (!item) return;
+      reflections[item.index] = side;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reflections)); } catch {}
+      if (viewMode === 'vertical' || viewMode === 'horizontal') {
+        const sec = document.getElementById(viewMode === 'vertical' ? `v-slide-${idx}` : `h-slide-${idx}`);
+        if (sec) {
+          const btns = sec.querySelectorAll('.reflect-btn');
+          if (btns[0]) btns[0].className = 'reflect-btn' + (side === 'left' ? ' picked-left' : '');
+          if (btns[1]) btns[1].className = 'reflect-btn' + (side === 'right' ? ' picked-right' : '');
+        }
+        updateHeaderMeta(currentIdx);
+      } else {
+        renderSlide();
+      }
+      if (side === 'right') {
+        triggerCelebration();
+        showToast('🌟 Tuyệt vời! Bạn đã chọn đứng Trên Dòng Kẻ & Tư Duy Thịnh Vượng xAI!');
+      } else {
+        showToast('🌧️ Ghi nhận trung thực là bước đầu tiên để bước qua dòng kẻ!');
+      }
+    }
+
+    function updateReflectionScore() {
+      const rightCnt = Object.values(reflections).filter(v => v === 'right').length;
+      document.getElementById('transformedCount').textContent = String(rightCnt);
+      document.getElementById('totalCount').textContent = String(ITEMS.length);
+    }
+
+    function copyText(txt, toastMsg) {
+      navigator.clipboard?.writeText(txt).then(() => showToast(toastMsg)).catch(() => showToast(toastMsg));
+    }
+
+    function exportSummaryCard() {
+      const rightCnt = Object.values(reflections).filter(v => v === 'right').length;
+      const item = ITEMS[currentIdx];
+      const msg = [
+        `✈️ BÁO CÁO CHUYỂN HÓA KTCS xAI (${DECK.title})`,
+        `🌟 Chỉ số Tư duy Thịnh vượng: ${rightCnt}/${ITEMS.length} điểm chuyển hóa`,
+        `🎯 Bài học tâm đắc nhất hôm nay (#${item.index}): ${item.title}`,
+        `☀️ Tuyên ngôn chọn lựa: "${item.right_quote}"`,
+        `🏃‍♂️ Cam kết 5h30 Vrace ngày mai: ${item.vrace_action}`,
+        `#KTCSxAI #TuanTuTe #Vrace5h30`
+      ].join('\n');
+      copyText(msg, '📝 Đã sao chép Thẻ Cam Kết! Hãy dán ngay vào nhóm Zalo / Facebook!');
+      triggerCelebration();
+    }
+
+    /* Voice & Edge TTS */
+    function setVoice(g) {
+      voiceGender = g;
+      document.getElementById('btnVoiceMale').classList.toggle('active', g === 'male');
+      document.getElementById('btnVoiceFemale').classList.toggle('active', g === 'female');
+    }
+
+    function stopSpeak() {
+      if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+      window.speechSynthesis?.cancel();
+      isSpeaking = false;
+      document.getElementById('btnSpeak').textContent = '▶ Đọc Trang';
+      document.getElementById('quickSpeakBtn').textContent = '🔊 Nghe Giảng';
+    }
+
+    function speakItem(idx) {
+      stopSpeak();
+      currentIdx = idx;
+      toggleSpeak();
+    }
+
+    function toggleSpeak() {
+      if (isSpeaking) { stopSpeak(); return; }
+      const item = ITEMS[currentIdx];
+      const leftIntro = SPLIT_AXIS === 'horizontal' ? 'Ở dưới dòng kẻ thường nghĩ' : 'Bên trái, tư duy lối mòn thường nghĩ';
+      const rightIntro = SPLIT_AXIS === 'horizontal' ? 'Bước lên trên dòng kẻ, tư duy kiến tạo cuộc sống ích ây ai khẳng định' : 'Ngược lại bên phải, tư duy kiến tạo cuộc sống ích ây ai khẳng định';
+      const spoken = `Trang ${item.index}: ${item.title}. ${leftIntro}: ${item.left_quote}. ${rightIntro}: ${item.right_quote}. ${item.coach_insight}`;
+      isSpeaking = true;
+      document.getElementById('btnSpeak').textContent = '⏹ Dừng Đọc';
+      document.getElementById('quickSpeakBtn').textContent = '⏹ Đang Đọc...';
+
+      if (IS_LOCAL_API) {
+        const v = voiceGender === 'male' ? 'namminh' : 'hoaimy';
+        const url = `/api/edge-tts?voice=${v}&text=${encodeURIComponent(spoken)}`;
+        currentAudio = new Audio(url);
+        currentAudio.onended = stopSpeak;
+        currentAudio.onerror = () => speakBrowserFallback(spoken);
+        currentAudio.play().catch(() => speakBrowserFallback(spoken));
+      } else {
+        speakBrowserFallback(spoken);
+      }
+    }
+
+    function speakBrowserFallback(text) {
+      if (!('speechSynthesis' in window)) { stopSpeak(); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'vi-VN';
+      u.onend = stopSpeak;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* Fireworks / Golden Particles Celebration */
+    function triggerCelebration() {
+      const cvs = document.getElementById('fxCanvas');
+      const ctx = cvs.getContext('2d');
+      cvs.width = window.innerWidth;
+      cvs.height = window.innerHeight;
+      const parts = [];
+      const colors = ['#f59e0b', '#fde68a', '#10b981', '#38bdf8', '#fb7185'];
+      for (let b = 0; b < 3; b++) {
+        const cx = cvs.width * (0.25 + b * 0.25);
+        const cy = cvs.height * (0.28 + (b % 2) * 0.14);
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42;
+          const spd = 2.5 + Math.random() * 5.5;
+          parts.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.5, life: 1, col: colors[i % colors.length] });
+        }
+      }
+      function tick() {
+        ctx.clearRect(0, 0, cvs.width, cvs.height);
+        let alive = false;
+        for (const p of parts) {
+          if (p.life <= 0) continue;
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.11;
+          p.life -= 0.018;
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.col;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (alive) requestAnimationFrame(tick);
+        else ctx.clearRect(0, 0, cvs.width, cvs.height);
+      }
+      requestAnimationFrame(tick);
+    }
+
+    /* Keyboard Shortcuts */
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      else if (e.key.toLowerCase() === 'f') toggleFullscreen();
+      else if (e.key.toLowerCase() === 'm') toggleMenuPin();
+      else if (e.key.toLowerCase() === 's') {
+        const order = ['split', 'vertical', 'horizontal', 'wipe', 'coach', 'gallery'];
+        setViewMode(order[(order.indexOf(viewMode) + 1) % order.length]);
+      }
+    });
+
+    /* Init Dropdown & Stage */
+    (function init() {
+      const sel = document.getElementById('slideSelect');
+      sel.innerHTML = ITEMS.map((it, idx) => `<option value="${idx}">${String(it.index).padStart(2,'0')}. ${it.title}</option>`).join('');
+      renderSlide();
+    })();
+  </script>
+</body>
+</html>

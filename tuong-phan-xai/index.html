@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kho Bài Giảng Tương Phản Thị Giác KTCS xAI | Tuấn Tử Tế (TuanTuTe.life)</title>
+  <meta name="description" content="Tuyển tập 10 bộ bài giảng tương phản thị giác tương tác KTCS xAI (125 trang tranh minh họa & văn phong danh ngôn cho tuổi trung niên Việt Nam 38–58) của Nguyễn Anh Tuấn (Tuấn Tử Tế)." />
+  <link rel="canonical" href="https://tuantute.life/tuong-phan-xai/" />
+  <link rel="icon" type="image/jpeg" href="../avatar.jpg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tuantute.life/tuong-phan-xai/" />
+  <meta property="og:title" content="Kho Bài Giảng Tương Phản Thị Giác KTCS xAI | Tuấn Tử Tế" />
+  <meta property="og:description" content="10 Bộ Bài Giảng Tương Phản Thị Giác (125 Trang Tương Tác Trên/Dưới & Trái/Phải) — Dễ hiểu, nhớ sâu, áp dụng ngay vào cuộc sống & công việc." />
+  <meta property="og:image" content="https://tuantute.life/tuong-phan-xai/mang-tien-ve-cho-me/img/contrast_01.webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #030712;
+      --bg-card: rgba(15, 23, 42, 0.86);
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --emerald: #10b981;
+      --emerald-light: #6ee7b7;
+      --border: rgba(245, 158, 11, 0.28);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: #f8fafc;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(245, 158, 11, 0.16), transparent 42%),
+        radial-gradient(circle at 84% 16%, rgba(16, 185, 129, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(56, 189, 248, 0.10), transparent 45%),
+        linear-gradient(165deg, #020617 0%, #0b1120 52%, #030712 100%);
+      overflow-x: hidden;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.24);
+    }
+    .top-bar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid #fbbf24;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
+    }
+    .brand-name { font-weight: 800; font-size: 0.98rem; color: #fef3c7; line-height: 1.2; }
+    .brand-sub { font-size: 0.74rem; color: #94a3b8; }
+    .nav-links { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: #e2e8f0;
+      background: rgba(30, 41, 59, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      transition: all 0.2s ease;
+    }
+    .nav-pill:hover { border-color: #fbbf24; color: #fff; transform: translateY(-1px); }
+    .nav-pill.gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #020617;
+      border-color: #fde68a;
+      font-weight: 800;
+    }
+
+    .shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px 22px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Hero Banner */
+    .hero-box {
+      position: relative;
+      border-radius: 26px;
+      padding: 32px 28px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.13) 0%, rgba(15, 23, 42, 0.92) 48%, rgba(16, 185, 129, 0.14) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 15px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fde68a;
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.42);
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.75rem, 3.2vw, 2.85rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      background: linear-gradient(95deg, #fef08a 0%, #ffffff 36%, #fcd34d 68%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 16px rgba(251, 191, 36, 0.25));
+    }
+    .hero-desc {
+      margin: 0;
+      max-width: 860px;
+      font-size: clamp(0.95rem, 1.25vw, 1.08rem);
+      line-height: 1.58;
+      color: #cbd5e1;
+    }
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .stat-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      color: #f8fafc;
+    }
+    .stat-pill strong { color: #fcd34d; }
+
+    /* Filter & Search Bar */
+    .controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 18px;
+      padding: 12px 16px;
+    }
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(30, 41, 59, 0.75);
+      color: #cbd5e1;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .filter-btn:hover { border-color: #fbbf24; color: #fff; }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #f59e0b, #eab308);
+      color: #020617;
+      border-color: #fef08a;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+      max-width: 380px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 9px 16px 9px 38px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(2, 6, 23, 0.85);
+      color: #f8fafc;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-input:focus { border-color: #fbbf24; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16); }
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    /* Lectures Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .lecture-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+      box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.6);
+    }
+    .lecture-card:hover {
+      transform: translateY(-5px);
+      border-color: #fbbf24;
+      box-shadow: 0 24px 54px -16px rgba(245, 158, 11, 0.28);
+    }
+    .card-thumb-link {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #020617;
+    }
+    .card-thumb-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .lecture-card:hover .card-thumb-link img { transform: scale(1.04); }
+    .thumb-badges {
+      position: absolute;
+      inset: 10px 12px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .thumb-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+    }
+    .thumb-pill.gold { background: rgba(245, 158, 11, 0.92); color: #020617; border: 1px solid #fef08a; }
+    .thumb-pill.dark { background: rgba(2, 6, 23, 0.82); color: #e2e8f0; border: 1px solid rgba(148, 163, 184, 0.4); }
+
+    .card-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+    .card-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+    .card-title {
+      margin: 6px 0 6px;
+      font-size: 1.06rem;
+      font-weight: 800;
+      line-height: 1.35;
+      color: #fef3c7;
+    }
+    .card-title a { color: inherit; text-decoration: none; }
+    .card-title a:hover { color: #fbbf24; }
+    .card-tagline {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .btn-open {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #f59e0b, #10b981);
+      color: #020617;
+      font-size: 0.84rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+    .btn-open:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-copy {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: rgba(30, 41, 59, 0.85);
+      color: #fde68a;
+      font-size: 0.8rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .btn-copy:hover { background: rgba(245, 158, 11, 0.2); border-color: #fbbf24; }
+    .btn-copy.done { background: rgba(16, 185, 129, 0.28); border-color: #34d399; color: #a7f3d0; }
+
+    .footer-note {
+      text-align: center;
+      padding: 18px;
+      color: #94a3b8;
+      font-size: 0.84rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .footer-note a { color: #fcd34d; text-decoration: none; font-weight: 700; }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(6, 78, 59, 0.96);
+      border: 1px solid #34d399;
+      color: #ecfdf5;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1120px) { .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 680px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero-box { padding: 24px 18px; }
+      .controls-bar { flex-direction: column; align-items: stretch; }
+      .search-box { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <a class="brand-link" href="../index.html">
+        <img class="brand-avatar" src="../avatar.jpg" alt="Tuấn Tử Tế" />
+        <div>
+          <div class="brand-name">Tuấn Tử Tế • Kiến Tạo Cuộc Sống xAI</div>
+          <div class="brand-sub">tuantute.life/tuong-phan-xai/</div>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-pill" href="../index.html">🏠 Trang Chủ TuanTuTe.life</a>
+        <a class="nav-pill" href="../dao-tao-se-chia/">📚 Kho Bài Giảng 4D (22 Bài)</a>
+        <a class="nav-pill gold" href="./mang-tien-ve-cho-me/">⭐ Mở Bài Mới Nhất</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero-box">
+      <span class="hero-badge">🎭 Chuyên Mục Đặc Biệt • Trực Quan • Danh Ngôn • Đa Giác Quan</span>
+      <h1 class="hero-title">Kho Bài Giảng Tương Phản Thị Giác KTCS xAI</h1>
+      <p class="hero-desc">
+        Tuyển tập <strong>10 bộ bài giảng tương phản thị giác</strong> được biên soạn riêng cho học viên trung niên Việt Nam (38–58 tuổi) —
+        ảnh minh họa 16:9 sắc nét, văn phong danh ngôn có vần có điệu, bấm chạm trực tiếp để sao chép, nghe đọc và áp dụng ngay vào công việc &amp; cuộc sống.
+      </p>
+      <div class="hero-stats">
+        <span class="stat-pill">📚 <strong>10</strong> Bộ Bài Giảng</span>
+        <span class="stat-pill">🎨 <strong>125</strong> Trang Tương Phản 16:9</span>
+        <span class="stat-pill">🖱️ Hỗ trợ <strong>Từng Trang • Cuộn Dọc • Cuộn Ngang • Kéo So Sánh</strong></span>
+        <span class="stat-pill">🔊 <strong>Đọc Trang &amp; Âm Thanh Tương Tác</strong></span>
+      </div>
+    </section>
+
+    <section class="controls-bar" aria-label="Tìm kiếm và lọc chủ đề">
+      <div class="filter-pills" id="filterPills">
+        <button class="filter-btn active" data-cat="all">✨ Tất Cả (10)</button>
+        <button class="filter-btn" data-cat="gia-dinh">❤️ Gia Đình &amp; Tình Nghĩa</button>
+        <button class="filter-btn" data-cat="tu-chu">👑 Tự Chủ &amp; Bản Lĩnh</button>
+        <button class="filter-btn" data-cat="hanh-dong">🚀 Hành Động &amp; Cơ Hội</button>
+      </div>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="searchInput" type="search" placeholder="Tìm chủ đề: Mẹ, Cơ hội, EQ, Hành động..." />
+      </div>
+    </section>
+
+    <section class="cards-grid" id="cardsGrid"></section>
+
+    <footer class="footer-note">
+      Biên soạn bởi <strong>Nguyễn Anh Tuấn (Tuấn Tử Tế)</strong> • Hệ Sinh Thái Kiến Tạo Cuộc Sống xAI •
+      <a href="../index.html">Quay về trang chủ TuanTuTe.life</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toastBox">✅ Đã sao chép đường link bài giảng!</div>
+
+  <script>
+    const LECTURES = [{"slug": "mang-tien-ve-cho-me", "src_folder": "KTCSxAI_12_Tuong_Phan_Mang_Tien_Ve_Cho_Me", "title": "Mang Tiền Về Cho Mẹ, Chứ Không Mang Phiền Về Cho Mẹ", "tagline": "Mang tiền sạch, thân khỏe, tâm an về cho Mẹ — chứ tuyệt đối không mang nỗi phiền về nhà!", "category": "gia-dinh", "category_label": "❤️ Gia Đình & Tình Nghĩa", "date": "19/12/2026", "slides": 12, "badge": "⭐ Mới Nhất • Chuẩn V4", "axis": "Trên / Dưới", "cover": "./mang-tien-ve-cho-me/img/contrast_01.webp", "size_mb": 1.85}, {"slug": "tang-tuong-tac-tao-tuyet-tac", "src_folder": "KTCSxAI_12_Tuong_Phan_Tang_Tuong_Tac_Tao_Tuyet_Tac", "title": "Đường Không Đi Đường Thành Cỏ Dại • Người Không Qua Lại Người Thành Người Dưng", "tagline": "Tăng tương tác chân thành mỗi ngày — kiến tạo tuyệt tác tình nghĩa & sự nghiệp!", "category": "gia-dinh", "category_label": "❤️ Gia Đình & Tình Nghĩa", "date": "17/12/2026", "slides": 12, "badge": "🔥 Chuẩn V4 • Danh Ngôn", "axis": "Trên / Dưới", "cover": "./tang-tuong-tac-tao-tuyet-tac/img/contrast_01.webp", "size_mb": 1.75}, {"slug": "thay-co-hoi-trong-kho-khan", "src_folder": "KTCSxAI_12_Tuong_Phan_Thay_Co_Hoi_Trong_Kho_Khan", "title": "Người Thành Công Thấy Cơ Hội Trong Khó Khăn — Kẻ Thất Bại Thấy Khó Khăn Trong Cơ Hội", "tagline": "Đổi lăng kính tư duy khi gặp biến cố: Biến rác thành hoa, biến áp lực thành kim cương!", "category": "hanh-dong", "category_label": "🚀 Hành Động & Cơ Hội", "date": "16/12/2026", "slides": 12, "badge": "🔥 Chuẩn V4", "axis": "Trên / Dưới", "cover": "./thay-co-hoi-trong-kho-khan/img/contrast_01.webp", "size_mb": 1.41}, {"slug": "co-hoi-khong-ro-rang", "src_folder": "KTCSxAI_12_Tuong_Phan_Co_Hoi_Khong_Ro_Rang", "title": "Cơ Hội Thường Không Rõ Ràng — Nếu Rõ Ràng Không Còn Là Cơ Hội", "tagline": "Tư duy tiên phong tuổi 38–58: Quy tắc 70%, thử nhỏ an toàn & đón sóng kỷ nguyên xAI!", "category": "hanh-dong", "category_label": "🚀 Hành Động & Cơ Hội", "date": "16/12/2026", "slides": 12, "badge": "🔥 Chuẩn V4", "axis": "Trên / Dưới", "cover": "./co-hoi-khong-ro-rang/img/contrast_01.webp", "size_mb": 1.36}, {"slug": "hanh-dong-va-tri-hoan", "src_folder": "KTCSxAI_12_Tuong_Phan_Hanh_Dong_Va_Tri_Hoan_Moi", "title": "Hành Động Ngay vs. Trì Hoãn — Đánh Thức Sức Mạnh Thực Thi Kỷ Nguyên xAI", "tagline": "Quy tắc 5 giây, hoàn thành hơn hoàn hảo, ăn con ếch đầu ngày & lãi kép 1% mỗi sáng!", "category": "hanh-dong", "category_label": "🚀 Hành Động & Cơ Hội", "date": "16/12/2026", "slides": 12, "badge": "🔥 Chuẩn V4", "axis": "Trên / Dưới", "cover": "./hanh-dong-va-tri-hoan/img/contrast_01.webp", "size_mb": 1.21}, {"slug": "day-do-doi-dech-de-doi-do", "src_folder": "KTCSxAI_12_Tuong_Phan_Day_Do_Doi_Dech_De_Doi_Do", "title": "Đây Đo Đời Đếch Để Đời Đo — Tự Làm Chủ Mọi Gán Nghĩa & Vận Mệnh", "tagline": "Làm Cơ Trưởng cuộc đời mình: Tự gán nghĩa kiến tạo, tự định giá bằng nội lực!", "category": "tu-chu", "category_label": "👑 Tự Chủ & Bản Lĩnh", "date": "16/12/2026", "slides": 12, "badge": "🔥 Chuẩn V4", "axis": "Trên / Dưới", "cover": "./day-do-doi-dech-de-doi-do/img/contrast_01.webp", "size_mb": 1.26}, {"slug": "eq-va-giao-tiep-tinh-thuc", "src_folder": "KTCSxAI_12_Tuong_Phan_EQ_Va_Giao_Tiep_Tinh_Thuc", "title": "12 Tương Phản Trí Tuệ Cảm Xúc (EQ) & Giao Tiếp Tỉnh Thức Kỷ Nguyên AI", "tagline": "Khoảng lặng 3 giây, lắng nghe thấu cảm, ái ngữ chữa lành & kết nối sâu gia đình!", "category": "gia-dinh", "category_label": "❤️ Gia Đình & Tình Nghĩa", "date": "16/12/2026", "slides": 12, "badge": "🔥 Chuẩn V4", "axis": "Trên / Dưới", "cover": "./eq-va-giao-tiep-tinh-thuc/img/contrast_01.webp", "size_mb": 1.38}, {"slug": "tuoi-trung-nien-tu-chu-ai", "src_folder": "KTCSxAI_12_Tuong_Phan_Tuoi_Trung_Nien_Tu_Chu_AI", "title": "12 Tương Phản Sống Tự Chủ Tuổi Trung Niên Kỷ Nguyên AI (38–58 Tuổi)", "tagline": "Sức khỏe 5h30 • Tài chính dưỡng già • Khiên chắn số • Kiến tạo Mùa Xuân Thứ Hai!", "category": "tu-chu", "category_label": "👑 Tự Chủ & Bản Lĩnh", "date": "16/12/2026", "slides": 12, "badge": "✨ Chuyên Đề Hot", "axis": "Trái / Phải", "cover": "./tuoi-trung-nien-tu-chu-ai/img/contrast_01.webp", "size_mb": 1.7}, {"slug": "tren-dong-ke-va-duoi-dong-ke", "src_folder": "KTCSxAI_Tren_Dong_Ke_Va_Duoi_Dong_Ke", "title": "Sống Trên Dòng Kẻ & Dưới Dòng Kẻ (OAR-BED) Trong Kỷ Nguyên xAI", "tagline": "Chịu trách nhiệm – Làm chủ – Kiến tạo vs. Đổ lỗi – Bao biện – Phủ nhận!", "category": "tu-chu", "category_label": "👑 Tự Chủ & Bản Lĩnh", "date": "15/12/2026", "slides": 12, "badge": "🧭 Nền Tảng OAR-BED", "axis": "Trên / Dưới", "cover": "./tren-dong-ke-va-duoi-dong-ke/img/contrast_01.webp", "size_mb": 1.39}, {"slug": "17-khac-biet-tu-duy-thinh-vuong", "src_folder": "KTCSxAI_17_Khac_Biet_Tu_Duy_Thinh_Vuong", "title": "17 Khác Biệt Trong Tư Duy Thịnh Vượng & Lối Sống Kỷ Nguyên xAI", "tagline": "17 lát cắt kinh điển chuyển hóa tư duy giàu có nhiều mặt cho người Việt 38–58 tuổi!", "category": "hanh-dong", "category_label": "🚀 Hành Động & Cơ Hội", "date": "15/12/2026", "slides": 17, "badge": "💎 Bộ 17 Trang", "axis": "Trái / Phải", "cover": "./17-khac-biet-tu-duy-thinh-vuong/img/contrast_01.webp", "size_mb": 2.2}];
+    let activeCat = 'all';
+    let searchQuery = '';
+
+    function showToast(msg) {
+      const t = document.getElementById('toastBox');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function copyShareLink(btn, slug, title) {
+      const url = new URL('./' + slug + '/', location.href).href;
+      const text = `🎭 ${title}\n👉 Bấm mở xem trực tiếp: ${url}`;
+      navigator.clipboard?.writeText(text).catch(() => {});
+      btn.classList.add('done');
+      const old = btn.textContent;
+      btn.textContent = '✅ Đã chép!';
+      showToast('✅ Đã chép link gửi Zalo / Facebook!');
+      setTimeout(() => { btn.classList.remove('done'); btn.textContent = old; }, 2200);
+    }
+
+    function renderGrid() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = LECTURES.filter(it => {
+        const matchCat = activeCat === 'all' || it.category === activeCat;
+        const matchQ = !q || (it.title + ' ' + it.tagline + ' ' + it.category_label).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      const grid = document.getElementById('cardsGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:42px;color:#94a3b8;font-weight:600;">Không tìm thấy bài giảng phù hợp. Hãy thử từ khóa khác nhé!</div>';
+        return;
+      }
+      grid.innerHTML = filtered.map((it, i) => `
+        <article class="lecture-card">
+          <a class="card-thumb-link" href="./${it.slug}/">
+            <img src="${it.cover}" alt="${it.title}" loading="${i < 3 ? 'eager' : 'lazy'}" />
+            <div class="thumb-badges">
+              <span class="thumb-pill gold">${it.badge}</span>
+              <span class="thumb-pill dark">${it.slides} Trang • ${it.axis}</span>
+            </div>
+          </a>
+          <div class="card-body">
+            <div>
+              <div class="card-meta-row">
+                <span>${it.category_label}</span>
+                <span style="color:#94a3b8;">${it.date}</span>
+              </div>
+              <h2 class="card-title"><a href="./${it.slug}/">${it.title}</a></h2>
+              <p class="card-tagline">${it.tagline}</p>
+            </div>
+            <div class="card-actions">
+              <a class="btn-open" href="./${it.slug}/">👉 Mở Bài Giảng Ngay</a>
+              <button class="btn-copy" onclick="copyShareLink(this, '${it.slug}', ${JSON.stringify(it.title)})">🔗 Chép Link</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.getElementById('filterPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderGrid();
+    });
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value || '';
+      renderGrid();
+    });
+    renderGrid();
+  </script>
+</body>
+</html>
