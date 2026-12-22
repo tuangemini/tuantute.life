@@ -1,5 +1,14 @@
 [
   {
+    "id": "lecture-00",
+    "date": "21/12/2026",
+    "title": "KTCSxAI Mới Nhất (21/12): Tư Duy Làm Chủ AI & Kéo Kho Mã Nguồn Mở GitHub (18 Trang 4D)",
+    "group": "Diamond xAI 2027",
+    "slides": 18,
+    "path": "./ktcs-lam-chu-ai-github-18-trang/",
+    "quote": "Công cụ càng thông minh, con người càng phải tỉnh thức — quen AI nào cứ dùng AI nấy, quan trọng là bản nhạc chuẩn trong tay."
+  },
+  {
     "id": "lecture-01",
     "date": "19/12/2026",
     "title": "KTCSxAI Mới Nhất (19/12): Tư Duy Mã Nguồn Mở, Kho kc2027.life & 6 Tinh Hoa Toàn Cầu (22 Trang 4D)",

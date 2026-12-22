@@ -1,0 +1,601 @@
+/* ============================================================================
+   KTCS xAI — V18 UPGRADES CSS (KHÔNG SỬA CORE ENGINE)
+   1. Thanh đáy 36px sạch 100% + Vòng lật thẻ 3D chậm 5 lớp (kèm Typography nền mờ)
+   2. Chế độ lật chậm tuần tự thẻ nội dung (tạm dừng khi rê chuột)
+   3. Xưởng Vẽ Canvas Khổng Lồ Trang 18 (Antigravity-Ready, >=88% viewport / 100vw)
+   ============================================================================ */
+
+/* --- 1. KHUNG MEDIA 16:9 SẠCH & HIỆU ỨNG LẬT THẺ 3D MƯỢT CHẬM (1.0s) --- */
+#leftVisualBox {
+  perspective: 1400px !important;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  position: relative;
+}
+
+.ktcs-media-3d-shell {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+
+.ktcs-media-3d-flip-in {
+  animation: ktcsMediaFlip3DSlow 1.0s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+@keyframes ktcsMediaFlip3DSlow {
+  0% {
+    transform: perspective(1400px) rotateY(-88deg) scale(0.94);
+    opacity: 0.18;
+    filter: brightness(0.75);
+  }
+  52% {
+    transform: perspective(1400px) rotateY(8deg) scale(1.01);
+    opacity: 0.96;
+    filter: brightness(1.04);
+  }
+  100% {
+    transform: perspective(1400px) rotateY(0deg) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+/* --- THANH ĐÁY ĐƠN MẢNH 36px (KHÔNG XUỐNG DÒNG, KHÔNG CHỒNG LẤN, KHÔNG NÚT ĐÈ ĐỈNH MEDIA) --- */
+#ktcsSingleVideoDock.ktcs-single-dock {
+  height: 36px !important;
+  min-height: 36px !important;
+  max-height: 36px !important;
+  padding: 0 6px !important;
+  flex-wrap: nowrap !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+}
+
+#ktcsSingleVideoDock .dock-group-left,
+#ktcsSingleVideoDock .dock-group-center,
+#ktcsSingleVideoDock .dock-group-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex-wrap: nowrap !important;
+  white-space: nowrap !important;
+}
+
+#ktcsSingleVideoDock .dock-group-left {
+  order: 1 !important;
+  flex: 0 0 auto !important;
+}
+
+#ktcsSingleVideoDock .dock-group-center {
+  order: 2 !important;
+  flex: 1 1 auto !important;
+  justify-content: center !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+}
+
+#ktcsSingleVideoDock .dock-group-right {
+  order: 3 !important;
+  flex: 0 0 auto !important;
+}
+
+#ktcsSingleVideoDock .vid-speed-slider-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  padding: 0 2px !important;
+}
+
+#ktcsSingleVideoDock #vidSpeedRange {
+  width: 50px !important;
+  min-width: 46px !important;
+  max-width: 54px !important;
+  cursor: pointer;
+}
+
+#ktcsSingleVideoDock #vidSpeedVal {
+  font-size: 0.63rem !important;
+  font-weight: 800 !important;
+  min-width: 28px !important;
+  text-align: left !important;
+}
+
+#ktcsSingleVideoDock .cycle-dot-btn,
+#ktcsSingleVideoDock .dock-icon-btn,
+#ktcsSingleVideoDock .dock-nav-btn,
+#ktcsSingleVideoDock #btnCycleToggle {
+  height: 24px !important;
+  line-height: 22px !important;
+  padding: 0 4px !important;
+  font-size: 0.62rem !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  border-radius: 6px !important;
+  flex-shrink: 0 !important;
+  letter-spacing: -0.01em !important;
+}
+
+#ktcsSingleVideoDock .cycle-dot-btn.cycle-active {
+  background: linear-gradient(135deg, rgba(245, 208, 97, 0.28), rgba(56, 189, 248, 0.24)) !important;
+  border-color: #f5d061 !important;
+  color: #fde047 !important;
+  box-shadow: 0 0 10px rgba(245, 208, 97, 0.28) !important;
+}
+
+#ktcsSingleVideoDock .cycle-dot-btn.layer-hidden {
+  display: none !important;
+}
+
+#ktcsSingleVideoDock .dock-page-badge {
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  padding: 0 2px !important;
+  white-space: nowrap !important;
+}
+
+/* Cho phép 3 thẻ chuyển hóa hiển thị đầy đủ trên màn hình 1440x900 */
+.flip-deck-grid .flip-card-text {
+  font-size: clamp(0.86rem, 1.05vw, 1.08rem) !important;
+  line-height: 1.32 !important;
+}
+
+/* --- LỚP 3: TYPOGRAPHY DANH NGÔN TRÊN ẢNH ĐIỆN ẢNH MỜ DỊU --- */
+.ktcs-typo-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #040a1a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.ktcs-typo-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(6px) brightness(0.52);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.ktcs-typo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(4, 10, 26, 0.35) 0%, rgba(4, 10, 26, 0.48) 50%, rgba(4, 10, 26, 0.40) 100%);
+  pointer-events: none;
+}
+
+.ktcs-typo-frame {
+  position: relative;
+  z-index: 2;
+  max-width: 88%;
+  padding: 26px 32px;
+  border-radius: 20px;
+  border: 1.5px solid rgba(245, 208, 97, 0.42);
+  background: rgba(4, 10, 26, 0.28);
+  backdrop-filter: blur(4px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.38);
+}
+
+.ktcs-typo-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 208, 97, 0.92);
+  margin-bottom: 12px;
+}
+
+.ktcs-typo-quote {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: clamp(1.35rem, 2.35vw, 2.3rem);
+  font-weight: 900;
+  line-height: 1.38;
+  color: #FFFFFF;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.62);
+}
+
+.ktcs-typo-quote .typo-gold {
+  color: #F5D061;
+  text-shadow: 0 0 18px rgba(245, 208, 97, 0.35), 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.ktcs-typo-quote .typo-cyan {
+  color: #38BDF8;
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 4px 18px rgba(0, 0, 0, 0.6);
+}
+
+.ktcs-typo-sig {
+  margin-top: 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-style: italic;
+  color: #F5D061;
+  letter-spacing: 0.04em;
+}
+
+/* --- LỚP 4: SƠ ĐỒ QUY TRÌNH 16:9 SẮC NÉT (KHÔNG LÀM MỜ) --- */
+.ktcs-diagram-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #07142B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.ktcs-diagram-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* --- NÚT LẬT CHẬM THẺ NỘI DUNG --- */
+#btnAutoFlipCards.active-auto {
+  border-color: #f5d061 !important;
+  background: rgba(245, 208, 97, 0.22) !important;
+  color: #fde047 !important;
+}
+
+.flip-card.ktcs-slow-focus-ring {
+  box-shadow: 0 0 0 2px #f5d061, 0 10px 28px rgba(245, 208, 97, 0.25) !important;
+}
+
+/* --- 3. XƯỞNG VẼ CANVAS KHỔNG LỒ TRANG 18 (ANTIGRAVITY-READY) --- */
+#ktcsGiantCanvasStudio {
+  display: none;
+  position: fixed;
+  top: 3.5dvh;
+  left: 1.5vw;
+  width: 97vw;
+  height: 93dvh;
+  z-index: 88000;
+  background: linear-gradient(160deg, #050d1e 0%, #07142b 55%, #091a36 100%);
+  border: 2px solid rgba(245, 208, 97, 0.72);
+  border-radius: 18px;
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.72);
+  flex-direction: column;
+  overflow: hidden;
+  font-family: 'Be Vietnam Pro', sans-serif;
+}
+
+#ktcsGiantCanvasStudio.open {
+  display: flex;
+}
+
+#ktcsGiantCanvasStudio.giant-fs {
+  top: 1.5dvh !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 96dvh !important;
+  border-radius: 0 !important;
+  border-left: none;
+  border-right: none;
+}
+
+.gc-topbar {
+  height: 44px;
+  min-height: 44px;
+  padding: 0 8px;
+  background: rgba(4, 10, 26, 0.94);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.gc-top-left,
+.gc-top-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+}
+
+.gc-title-pill {
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #fde047;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+.gc-btn {
+  height: 29px;
+  padding: 0 7px;
+  border-radius: 7px;
+  border: 1px solid rgba(148, 163, 184, 0.42);
+  background: rgba(15, 31, 62, 0.92);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: transform 0.12s, background 0.15s, border-color 0.15s;
+}
+
+.gc-btn:hover {
+  border-color: #38bdf8;
+  background: rgba(30, 58, 108, 0.96);
+}
+
+.gc-btn.gold {
+  background: linear-gradient(135deg, #f5d061, #d97706);
+  color: #0f172a;
+  border-color: #fde047;
+}
+
+.gc-btn.cyan {
+  background: rgba(14, 116, 144, 0.88);
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.gc-btn.emerald {
+  background: rgba(5, 122, 85, 0.88);
+  border-color: #34d399;
+  color: #d1fae5;
+}
+
+.gc-btn.active {
+  background: #f5d061 !important;
+  color: #0f172a !important;
+  border-color: #fde047 !important;
+}
+
+.gc-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  position: relative;
+}
+
+.gc-sidebar {
+  width: 196px;
+  min-width: 196px;
+  background: rgba(4, 11, 27, 0.92);
+  border-right: 1px solid rgba(56, 189, 248, 0.25);
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: width 0.2s, min-width 0.2s, padding 0.2s;
+}
+
+.gc-sidebar.collapsed {
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  border-right: none;
+}
+
+.gc-group-title {
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  padding: 2px 2px 4px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+}
+
+.gc-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+}
+
+.gc-icon-chip {
+  background: rgba(15, 31, 64, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 9px;
+  padding: 5px 4px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #e2e8f0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.gc-icon-chip:hover {
+  border-color: #f5d061;
+  background: rgba(30, 58, 108, 0.9);
+  transform: translateY(-1px);
+}
+
+.gc-icon-chip img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.gc-stage-wrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(245, 208, 97, 0.07), transparent 40%),
+    linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    #061229;
+  background-size: auto, auto, 36px 36px, 36px 36px, auto;
+}
+
+#gcEdgeLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+#gcNodeLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.gc-node {
+  position: absolute;
+  min-width: 120px;
+  min-height: 76px;
+  background: rgba(11, 27, 58, 0.94);
+  border: 2px solid #f5d061;
+  border-radius: 14px;
+  padding: 10px 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  color: #f8fafc;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  cursor: grab;
+  user-select: none;
+}
+
+.gc-node.selected {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.85), 0 14px 32px rgba(0, 0, 0, 0.55);
+}
+
+.gc-node.connect-src {
+  box-shadow: 0 0 0 3px #34d399, 0 0 24px rgba(52, 211, 153, 0.55);
+}
+
+.gc-node-step {
+  position: absolute;
+  top: -11px;
+  left: -9px;
+  background: #f5d061;
+  color: #0f172a;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 2px 7px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.gc-node-del {
+  position: absolute;
+  top: -10px;
+  right: -9px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid #fb7185;
+  background: #881337;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.gc-node.selected .gc-node-del,
+.gc-node:hover .gc-node-del {
+  display: flex;
+}
+
+.gc-node img {
+  max-width: 100%;
+  max-height: 62%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.gc-node-label {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.25;
+  word-break: break-word;
+  outline: none;
+  cursor: text;
+  min-width: 60px;
+}
+
+.gc-resize-h {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  right: -5px;
+  bottom: -5px;
+  border-radius: 3px;
+  background: #38bdf8;
+  border: 1.5px solid #fff;
+  cursor: nwse-resize;
+  display: none;
+}
+
+.gc-node.selected .gc-resize-h,
+.gc-node:hover .gc-resize-h {
+  display: block;
+}
+
+.gc-statusbar {
+  height: 30px;
+  min-height: 30px;
+  background: rgba(4, 10, 26, 0.94);
+  border-top: 1px solid rgba(56, 189, 248, 0.28);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+#gcExportModal .modal-card {
+  max-width: 980px;
+  width: 95vw;
+}
+
+#gcExportText {
+  width: 100%;
+  min-height: 320px;
+  background: #020617;
+  color: #e2e8f0;
+  border: 1.5px solid #f5d061;
+  border-radius: 12px;
+  padding: 12px;
+  font-family: Consolas, monospace;
+  font-size: 0.82rem;
+  line-height: 1.48;
+}
